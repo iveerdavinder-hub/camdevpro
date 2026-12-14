@@ -2250,10 +2250,11 @@ body.announce-hidden .hero { padding-top: 72px; }
 
 .cat-section { background: hsl(var(--background)); padding: 96px 60px 0; }
 .cat-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
-.cat-tile { position: relative; display: block; border-radius: 20px; overflow: hidden; background: transparent; text-decoration: none; }
-.cat-tile img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+.cat-tile { position: relative; display: block; aspect-ratio: 4/3; border-radius: 20px; overflow: hidden; background: hsl(var(--dark-green)); text-decoration: none; }
+.cat-tile::before { content: ""; position: absolute; inset: 0; background-image: var(--tile-bg); background-size: cover; background-position: center; filter: blur(18px); transform: scale(1.18); }
+.cat-tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .5s ease; }
 .cat-tile:hover img { transform: scale(1.06); }
-.cat-tile .cat-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 20px 18px; background: linear-gradient(transparent, rgba(10,26,20,.85)); color: hsl(var(--ivory)); }
+.cat-tile .cat-label { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 46px 20px 18px; background: linear-gradient(transparent, rgba(10,26,20,.85)); color: hsl(var(--ivory)); }
 .cat-tile .cat-name { display: block; font-family: 'Anton', sans-serif; font-size: 21px; text-transform: uppercase; letter-spacing: .02em; }
 .cat-tile .cat-sub { display: block; font-size: 13px; font-weight: 300; opacity: .85; margin-top: 3px; }
 .cat-tile:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
@@ -2465,27 +2466,27 @@ body.announce-hidden .hero { padding-top: 72px; }
     <h2 id="catTitle">Browse by need</h2>
   </div>
   <div class="cat-grid">
-    <a class="cat-tile" href="#products" data-mega-filter="Sexual Wellness">
+    <a class="cat-tile" href="#products" data-mega-filter="Sexual Wellness" style="--tile-bg:url('/images/camdev-pro/sunrise-benefits.jpg')">
       <img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Sexual Wellness</span><span class="cat-sub">CAMDEV PRO · 20 Capsules</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="Immunity">
+    <a class="cat-tile" href="#products" data-mega-filter="Immunity" style="--tile-bg:url('/images/kiran-plus/stronger-immunity-lifestyle.jpg')">
       <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Immunity</span><span class="cat-sub">KIRAN PLUS · General Wellness</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="Stamina &amp; Immunity">
+    <a class="cat-tile" href="#products" data-mega-filter="Stamina &amp; Immunity" style="--tile-bg:url('/images/alfa-plus/lifestyle.jpg')">
       <img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Stamina &amp; Immunity</span><span class="cat-sub">ALFA PLUS · 30 Capsules</span></span>
     </a>
-    <a class="cat-tile" href="#about">
+    <a class="cat-tile" href="#about" style="--tile-bg:url('/images/about/ashwagandha-cinematic.jpg')">
       <img src="/images/about/ashwagandha-cinematic.jpg" alt="Ashwagandha roots with fresh green leaves on a stone surface" width="1200" height="670" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Botanicals</span><span class="cat-sub">Six key botanicals in ALFA PLUS</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="all">
+    <a class="cat-tile" href="#products" data-mega-filter="all" style="--tile-bg:url('/images/camdev-pro/product-bottle.jpg')">
       <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Capsule Packs</span><span class="cat-sub">20 &amp; 30 capsule packs</span></span>
     </a>
-    <a class="cat-tile" href="/deals">
+    <a class="cat-tile" href="/deals" style="--tile-bg:url('/images/alfa-plus-hd.jpg')">
       <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Flash Deals</span><span class="cat-sub">Limited-time offers, ends tonight</span></span>
     </a>
