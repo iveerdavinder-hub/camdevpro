@@ -502,9 +502,19 @@ button { cursor: pointer; }
   outline: 2px solid hsl(var(--accent-pink));
   outline-offset: 3px;
 }
-.route-card > img {
+.route-media {
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid hsl(var(--border));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.route-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 .route-body {
@@ -965,10 +975,11 @@ button { cursor: pointer; }
   position: relative;
   display: block;
   width: 100%;
-  padding: 0;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
   border-radius: 16px;
   overflow: hidden;
-  background: transparent;
+  background: #ffffff;
   margin-bottom: 18px;
   border: 1px solid hsl(var(--border));
   cursor: pointer;
@@ -976,7 +987,8 @@ button { cursor: pointer; }
 }
 .card-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
   transition: transform 0.35s ease;
 }
@@ -1717,8 +1729,8 @@ body.modal-open { overflow: hidden; }
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: rgba(12, 23, 12, 0.55);
-  backdrop-filter: blur(3px);
+  background: rgba(12, 23, 12, 0.74);
+  backdrop-filter: blur(8px);
 }
 .product-modal.show { display: flex; animation: pmFade 0.25s ease; }
 @keyframes pmFade { from { opacity: 0; } to { opacity: 1; } }
@@ -2243,6 +2255,7 @@ body.announce-hidden .hero { padding-top: 72px; }
   opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease;
 }
 .cart-wrap:hover .mini-cart, .cart-wrap:focus-within .mini-cart { opacity: 1; pointer-events: auto; transform: translateY(0); }
+body.bag-open .mini-cart { opacity: 0 !important; pointer-events: none !important; }
 .mini-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid hsl(var(--border)); font-size: 13.5px; }
 .mini-row:first-of-type { border-top: 0; }
 .mini-row img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid hsl(var(--border)); }
@@ -2250,9 +2263,10 @@ body.announce-hidden .hero { padding-top: 72px; }
 
 .cat-section { background: hsl(var(--background)); padding: 96px 60px 0; }
 .cat-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
-.cat-tile { position: relative; display: block; aspect-ratio: 4/3; border-radius: 20px; overflow: hidden; background: hsl(var(--dark-green)); text-decoration: none; }
-.cat-tile::before { content: ""; position: absolute; inset: 0; background-image: var(--tile-bg); background-size: cover; background-position: center; filter: blur(18px); transform: scale(1.18); }
-.cat-tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .5s ease; }
+.cat-tile { position: relative; display: block; aspect-ratio: 5/4; border-radius: 20px; overflow: hidden; background: hsl(var(--dark-green)); text-decoration: none; }
+.cat-tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 5%; display: block; transition: transform .5s ease; }
+.cat-tile:nth-child(4) img, .cat-tile:nth-child(5) img { object-position: center; }
+.cat-tile:nth-child(6) img { object-position: 49% center; }
 .cat-tile:hover img { transform: scale(1.06); }
 .cat-tile .cat-label { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 46px 20px 18px; background: linear-gradient(transparent, rgba(10,26,20,.85)); color: hsl(var(--ivory)); }
 .cat-tile .cat-name { display: block; font-family: 'Anton', sans-serif; font-size: 21px; text-transform: uppercase; letter-spacing: .02em; }
@@ -2287,8 +2301,12 @@ body.announce-hidden .hero { padding-top: 72px; }
 @media (max-width: 1024px) { .new-track { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .new-track { grid-template-columns: 1fr; } }
 .new-card { min-width: 0; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 18px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
-.new-card img { width: 100%; height: auto; display: block; }
-.new-badge { position: absolute; top: 12px; left: 12px; background: hsl(var(--accent-pink)); color: hsl(340 45% 32%); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.new-media { width: 100%; aspect-ratio: 10/9; overflow: hidden; background: hsl(var(--dark-green)); flex-shrink: 0; }
+.new-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .4s ease; }
+.new-card:hover .new-media img { transform: scale(1.04); }
+.new-card:first-child .new-media img { object-position: center 2%; }
+.new-card:nth-child(2) .new-media img { object-position: center 6%; }
+.new-badge { align-self: flex-start; margin-bottom: 4px; background: hsl(var(--accent-pink)); color: hsl(340 45% 32%); border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .new-body { padding: 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
 .new-body h3 { font-size: 19px; }
 .new-body p { margin: 0; font-size: 13.5px; font-weight: 300; color: hsl(var(--muted-foreground)); }
@@ -2319,6 +2337,7 @@ body.announce-hidden .hero { padding-top: 72px; }
   .promo-box { width: 52px; height: 52px; font-size: 21px; }
 }
 </style>
+<script type="module" src="/speed-insights-init.js"></script>
 </head>
 <body>
 
@@ -2381,7 +2400,7 @@ body.announce-hidden .hero { padding-top: 72px; }
       </button>
       <span class="mini-cart" id="miniCartPreview" aria-hidden="true"></span>
     </span>
-    <a class="nav-cta" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="nav-cta" href="https://wa.me/919814714714?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
     <button type="button" class="hamburger" id="openMenuBtn" aria-label="Open menu">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
@@ -2405,7 +2424,7 @@ body.announce-hidden .hero { padding-top: 72px; }
       <a href="#contact">Contact</a>
     </div>
   </div>
-  <a class="btn-primary" style="width:100%" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+  <a class="btn-primary" style="width:100%" href="https://wa.me/919814714714?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
 </div>
 
 <main id="top">
@@ -2443,8 +2462,8 @@ body.announce-hidden .hero { padding-top: 72px; }
     <div class="hero-image">
       <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="eager" decoding="async" draggable="false">
       <div class="hero-thumbs" aria-hidden="true">
-        <img src="/images/camdev-pro/product-bottle.jpg" alt="" width="419" height="375" loading="lazy" decoding="async" draggable="false">
-        <img src="/images/kiran-plus/product-box-sachet.jpg" alt="" width="600" height="531" loading="lazy" decoding="async" draggable="false">
+        <img src="/images/camdev-pro/product-bottle.jpg" alt="" width="419" height="375" loading="eager" decoding="async" draggable="false">
+        <img src="/images/kiran-plus/product-box-sachet.jpg" alt="" width="600" height="531" loading="eager" decoding="async" draggable="false">
       </div>
     </div>
   </div>
@@ -2466,27 +2485,27 @@ body.announce-hidden .hero { padding-top: 72px; }
     <h2 id="catTitle">Browse by need</h2>
   </div>
   <div class="cat-grid">
-    <a class="cat-tile" href="#products" data-mega-filter="Sexual Wellness" style="--tile-bg:url('/images/camdev-pro/sunrise-benefits.jpg')">
+    <a class="cat-tile" href="#products" data-mega-filter="Sexual Wellness">
       <img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Sexual Wellness</span><span class="cat-sub">CAMDEV PRO · 20 Capsules</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="Immunity" style="--tile-bg:url('/images/kiran-plus/stronger-immunity-lifestyle.jpg')">
+    <a class="cat-tile" href="#products" data-mega-filter="Immunity">
       <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Immunity</span><span class="cat-sub">KIRAN PLUS · General Wellness</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="Stamina &amp; Immunity" style="--tile-bg:url('/images/alfa-plus/lifestyle.jpg')">
+    <a class="cat-tile" href="#products" data-mega-filter="Stamina &amp; Immunity">
       <img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Stamina &amp; Immunity</span><span class="cat-sub">ALFA PLUS · 30 Capsules</span></span>
     </a>
-    <a class="cat-tile" href="#about" style="--tile-bg:url('/images/about/ashwagandha-cinematic.jpg')">
+    <a class="cat-tile" href="#about">
       <img src="/images/about/ashwagandha-cinematic.jpg" alt="Ashwagandha roots with fresh green leaves on a stone surface" width="1200" height="670" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Botanicals</span><span class="cat-sub">Six key botanicals in ALFA PLUS</span></span>
     </a>
-    <a class="cat-tile" href="#products" data-mega-filter="all" style="--tile-bg:url('/images/camdev-pro/product-bottle.jpg')">
+    <a class="cat-tile" href="#products" data-mega-filter="all">
       <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Capsule Packs</span><span class="cat-sub">20 &amp; 30 capsule packs</span></span>
     </a>
-    <a class="cat-tile" href="/deals" style="--tile-bg:url('/images/alfa-plus-hd.jpg')">
+    <a class="cat-tile" href="/deals">
       <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="lazy" decoding="async">
       <span class="cat-label"><span class="cat-name">Flash Deals</span><span class="cat-sub">Limited-time offers, ends tonight</span></span>
     </a>
@@ -2502,7 +2521,7 @@ body.announce-hidden .hero { padding-top: 72px; }
   </div>
   <div class="routes-grid">
     <a class="route-card" href="#products">
-      <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async">
+      <div class="route-media"><img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async"></div>
       <div class="route-body">
         <span class="route-pack">20 Capsules</span>
         <h3>CAMDEV PRO</h3>
@@ -2511,7 +2530,7 @@ body.announce-hidden .hero { padding-top: 72px; }
       </div>
     </a>
     <a class="route-card" href="#products">
-      <img src="/images/kiran-plus/product-box-sachet.jpg" alt="KIRAN PLUS health and immunity enhancer box with a sachet" width="600" height="531" loading="lazy" decoding="async">
+      <div class="route-media"><img src="/images/kiran-plus/product-box-sachet.jpg" alt="KIRAN PLUS health and immunity enhancer box with a sachet" width="600" height="531" loading="lazy" decoding="async"></div>
       <div class="route-body">
         <span class="route-pack">General Wellness</span>
         <h3>KIRAN PLUS</h3>
@@ -2520,7 +2539,7 @@ body.announce-hidden .hero { padding-top: 72px; }
       </div>
     </a>
     <a class="route-card" href="#products">
-      <img src="/images/alfa-plus/product.jpg" alt="ALFA PLUS capsules box and bottle with golden capsules" width="1000" height="667" loading="lazy" decoding="async">
+      <div class="route-media"><img src="/images/alfa-plus/product.jpg" alt="ALFA PLUS capsules box and bottle with golden capsules" width="1000" height="667" loading="lazy" decoding="async"></div>
       <div class="route-body">
         <span class="route-pack">30 Capsules</span>
         <h3>ALFA PLUS</h3>
@@ -2587,36 +2606,36 @@ body.announce-hidden .hero { padding-top: 72px; }
   </div>
   <div class="new-track" id="newTrack">
     <article class="new-card">
-      <img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async">
-      <span class="new-badge">New</span>
+      <div class="new-media"><img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async"></div>
       <div class="new-body">
+        <span class="new-badge">New</span>
         <h3>CAMDEV PRO</h3>
         <p>20 capsules · Male &amp; female sexual wellness</p>
         <button type="button" class="btn-primary btn-small" data-open-new="camdev-pro" style="margin-top:14px">View Product</button>
       </div>
     </article>
     <article class="new-card">
-      <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async">
-      <span class="new-badge">New</span>
+      <div class="new-media"><img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async"></div>
       <div class="new-body">
+        <span class="new-badge">New</span>
         <h3>KIRAN PLUS</h3>
         <p>General health &amp; immunity supplement</p>
         <button type="button" class="btn-primary btn-small" data-open-new="kiran-plus" style="margin-top:14px">View Product</button>
       </div>
     </article>
     <article class="new-card">
-      <img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async">
-      <span class="new-badge">New</span>
+      <div class="new-media"><img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async"></div>
       <div class="new-body">
+        <span class="new-badge">New</span>
         <h3>ALFA PLUS</h3>
         <p>30 capsules · Vigour, stamina, power &amp; immunity</p>
         <button type="button" class="btn-primary btn-small" data-open-new="alfa-plus" style="margin-top:14px">View Product</button>
       </div>
     </article>
     <article class="new-card">
-      <img src="/images/about/guduchi-cinematic.jpg" alt="Guduchi stems and heart-shaped leaves with dew drops" width="1200" height="670" loading="lazy" decoding="async">
-      <span class="new-badge">New</span>
+      <div class="new-media"><img src="/images/about/guduchi-cinematic.jpg" alt="Guduchi stems and heart-shaped leaves with dew drops" width="1200" height="670" loading="lazy" decoding="async"></div>
       <div class="new-body">
+        <span class="new-badge">New</span>
         <h3>Botanicals</h3>
         <p>Six key botanicals inside ALFA PLUS</p>
         <a class="btn-primary btn-small" href="#about" style="margin-top:14px;text-decoration:none">Explore Botanicals</a>
@@ -2645,7 +2664,7 @@ body.announce-hidden .hero { padding-top: 72px; }
     <div class="promise-card">
       <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
       <h3>Direct WhatsApp support</h3>
-      <p>Direct support on WhatsApp at +91 97797 18814 to confirm product details and delivery before you order.</p>
+      <p>Direct support on WhatsApp at +91 98147 14714 to confirm product details and delivery before you order.</p>
     </div>
     <div class="promise-card">
       <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
@@ -2690,14 +2709,14 @@ body.announce-hidden .hero { padding-top: 72px; }
     <div class="tag-eyebrow" style="margin:0">About Camdev Pro</div>
     <h2>Botanical care built for <em>everyday balance.</em></h2>
     <p>Camdev Pro brings together three targeted formulations — CAMDEV PRO, KIRAN PLUS, and ALFA PLUS — presented with clear pack sizes, straightforward ingredient information, and direct customer support.</p>
-    <p>Whether you are looking at sexual wellness, general health and immunity, or vigour and physical stamina, our team is available directly on WhatsApp at +91 97797 18814 to confirm product details and delivery before you order.</p>
+    <p>Whether you are looking at sexual wellness, general health and immunity, or vigour and physical stamina, our team is available directly on WhatsApp at +91 98147 14714 to confirm product details and delivery before you order.</p>
 
     <div class="chips-row">
       <span class="chip">CAMDEV PRO · 20 Capsules</span>
       <span class="chip">KIRAN PLUS · General Wellness</span>
       <span class="chip">ALFA PLUS · 30 Capsules</span>
       <span class="chip">Ashwagandha · Shilajit</span>
-      <span class="chip">WhatsApp +91 97797 18814</span>
+      <span class="chip">WhatsApp +91 98147 14714</span>
     </div>
 
     <a class="about-link" href="#products">View all 3 products →</a>
@@ -2745,7 +2764,7 @@ body.announce-hidden .hero { padding-top: 72px; }
     <div class="accent-line" aria-hidden="true"></div>
     <h2>Questions, <em>answered.</em></h2>
     <p>Everything you need to know about CAMDEV PRO, KIRAN PLUS, ALFA PLUS, and how to place an order.</p>
-    <a class="btn-primary" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener">Ask on WhatsApp →</a>
+    <a class="btn-primary" href="https://wa.me/919814714714?text=Hello%20Camdev%20Pro%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener">Ask on WhatsApp →</a>
   </div>
 
   <div class="faq-list" id="faqList">
@@ -2763,7 +2782,7 @@ body.announce-hidden .hero { padding-top: 72px; }
     </div>
     <div class="faq-item">
       <button type="button" class="faq-trigger" aria-expanded="false"><span>How do I place an order?</span><span class="faq-icon">+</span></button>
-      <div class="faq-panel"><p>Add your selected products to the Bag and click "Order via WhatsApp" to send a pre-filled enquiry to +91 97797 18814, or use Razorpay online checkout once prices are configured.</p></div>
+      <div class="faq-panel"><p>Add your selected products to the Bag and click "Order via WhatsApp" to send a pre-filled enquiry to +91 98147 14714, or use Razorpay online checkout once prices are configured.</p></div>
     </div>
     <div class="faq-item">
       <button type="button" class="faq-trigger" aria-expanded="false"><span>Are herbal products suitable for everyone?</span><span class="faq-icon">+</span></button>
@@ -2777,9 +2796,9 @@ body.announce-hidden .hero { padding-top: 72px; }
   <div class="cta-inner">
     <div class="cta-copy">
       <h2>Ready to explore <em>our collection?</em></h2>
-      <p>Message our team on WhatsApp at +91 97797 18814 for product details, pricing, and delivery, or review your selected items in your Bag.</p>
+      <p>Message our team on WhatsApp at +91 98147 14714 for product details, pricing, and delivery, or review your selected items in your Bag.</p>
       <div class="cta-btns">
-        <a class="btn-white" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20order%20your%20products." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn-white" href="https://wa.me/919814714714?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20order%20your%20products." target="_blank" rel="noopener">Chat on WhatsApp</a>
         <button type="button" class="btn-outline-white" id="ctaOpenBagBtn">Open Your Bag →</button>
       </div>
       <div class="cta-trust">
@@ -2843,8 +2862,8 @@ body.announce-hidden .hero { padding-top: 72px; }
     <div class="footer-col">
       <h4>Contact</h4>
       <div class="footer-links">
-        <a href="https://wa.me/919779718814" target="_blank" rel="noopener">+91 97797 18814</a>
-        <a href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+        <a href="https://wa.me/919814714714" target="_blank" rel="noopener">+91 98147 14714</a>
+        <a href="https://wa.me/919814714714?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">WhatsApp Enquiry</a>
         <a href="#contact">Order Support</a>
       </div>
     </div>
@@ -2977,7 +2996,7 @@ body.announce-hidden .hero { padding-top: 72px; }
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
-const WA_NUMBER = "919779718814";
+const WA_NUMBER = "919814714714";
 let products = [];
 const CART_KEY = "camdev_cart_v1";
 function loadCart() {
@@ -3241,7 +3260,7 @@ function openProduct(id) {
 
   pmThumbs.innerHTML = gallery.map((item, i) => `
     <button type="button" class="pm-thumb" data-pm-index="${i}" aria-label="Show image ${i + 1}${item.label ? `: ${esc(item.label)}` : ""}" aria-current="${i === 0}">
-      <img src="${esc(item.src)}" alt="" loading="lazy">
+      <img src="${esc(item.src)}" alt="" loading="eager" decoding="async">
     </button>
   `).join("");
   pmThumbs.hidden = gallery.length < 2;
@@ -3385,10 +3404,16 @@ function changeQty(id, delta) {
 function renderCart() {
   const count = cart.reduce((s, x) => s + x.quantity, 0);
   document.getElementById("bagCount").textContent = count;
+  const rpBtn = document.getElementById("rpCheckoutBtn");
   const el = document.getElementById("cartItems");
   if (!cart.length) {
     el.innerHTML = '<div class="cart-empty">Your bag is empty.<br><br>Add CAMDEV PRO, KIRAN PLUS, or ALFA PLUS to start an order enquiry.</div>';
     document.getElementById("cartTotal").textContent = "Total: —";
+    if (rpBtn) {
+      rpBtn.disabled = true;
+      rpBtn.style.opacity = "0.55";
+      rpBtn.textContent = "Pay Online with Razorpay";
+    }
     const miniEmpty = document.getElementById("miniCartPreview");
     if (miniEmpty) miniEmpty.innerHTML = '<div style="padding:6px 2px;font-weight:300;color:hsl(var(--muted-foreground))">Your bag is empty.</div>';
     return;
@@ -3415,6 +3440,14 @@ function renderCart() {
   const priced = cart.every((x) => products.find((p) => p.id === x.id)?.priceConfigured);
   const sum = cart.reduce((s, x) => s + (products.find((p) => p.id === x.id)?.pricePaise || 0) * x.quantity, 0);
   document.getElementById("cartTotal").textContent = priced ? `Total: ${money(sum)}` : "Total: To be confirmed";
+  if (rpBtn) {
+    const canPay = Boolean(config.razorpayEnabled) && priced;
+    rpBtn.disabled = !canPay;
+    rpBtn.style.opacity = canPay ? "" : "0.55";
+    rpBtn.textContent = !config.razorpayEnabled
+      ? "Online Pay via WhatsApp Only"
+      : (priced ? "Pay Online with Razorpay" : "Online Pay Unavailable (Price on request)");
+  }
   const mini = document.getElementById("miniCartPreview");
   if (mini) {
     mini.innerHTML =
@@ -3439,10 +3472,12 @@ document.getElementById("cartItems").addEventListener("click", (e) => {
 function openBag() {
   document.getElementById("drawer").classList.add("open");
   document.getElementById("overlay").classList.add("show");
+  document.body.classList.add("bag-open");
 }
 function closeBag() {
   document.getElementById("drawer").classList.remove("open");
   document.getElementById("overlay").classList.remove("show");
+  document.body.classList.remove("bag-open");
 }
 
 document.getElementById("openBagBtn").addEventListener("click", openBag);
@@ -3543,18 +3578,41 @@ document.getElementById("startPaymentBtn").addEventListener("click", async () =>
   }
 });
 
-// Scroll Reveals
+// Scroll Reveals (plus immediate reveal on hash navigation or fast scroll)
+const revealEls = [...document.querySelectorAll(".reveal")];
+function revealVisibleSections() {
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  revealEls.forEach((el) => {
+    if (!el.classList.contains("in-view") && el.getBoundingClientRect().top < vh + 120) {
+      el.classList.add("in-view");
+    }
+  });
+}
+function revealHashTarget(hash) {
+  if (!hash || !hash.startsWith("#") || hash.length < 2) return;
+  const target = document.getElementById(hash.slice(1));
+  const section = target?.closest(".reveal") || (target?.classList.contains("reveal") ? target : null);
+  if (section) section.classList.add("in-view");
+}
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add("in-view");
     observer.unobserve(entry.target);
   });
-}, { rootMargin: "80px 0px", threshold: 0.01 });
+}, { rootMargin: "120px 0px", threshold: 0.01 });
 
-document.querySelectorAll(".reveal").forEach((el) => {
-  observer.observe(el);
-  if (el.getBoundingClientRect().top < window.innerHeight + 80) el.classList.add("in-view");
+revealEls.forEach((el) => observer.observe(el));
+revealVisibleSections();
+revealHashTarget(location.hash);
+window.addEventListener("scroll", revealVisibleSections, { passive: true });
+window.addEventListener("hashchange", () => {
+  revealHashTarget(location.hash);
+  revealVisibleSections();
+});
+document.addEventListener("click", (e) => {
+  const anchor = e.target.closest('a[href^="#"]');
+  if (anchor) revealHashTarget(anchor.getAttribute("href"));
 });
 
 function initAboutCarousel() {

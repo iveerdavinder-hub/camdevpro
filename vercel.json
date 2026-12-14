@@ -11,10 +11,11 @@
     { "source": "/account", "destination": "/public/account/index.html" },
     { "source": "/admin", "destination": "/public/admin/index.html" },
     { "source": "/checkout", "destination": "/public/checkout/index.html" },
-    { "source": "/track", "destination": "/tracking/index.html" },
+    { "source": "/track", "destination": "/public/tracking/index.html" },
+    { "source": "/tracking", "destination": "/public/tracking/index.html" },
     { "source": "/wishlist", "destination": "/public/wishlist/index.html" },
     { "source": "/search", "destination": "/public/search/index.html" },
     { "source": "/deals", "destination": "/public/deals/index.html" },
-    { "source": "/product/:id", "destination": "/product/index.html" }
+    { "source": "/product/:id", "destination": "/public/product/index.html" }
   ]
 }

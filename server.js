@@ -11,6 +11,7 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
 function openDatabase() {
@@ -147,7 +148,7 @@ try {
 } catch {
   products = require("./products.json");
 }
-const whatsappNumber = process.env.WHATSAPP_NUMBER || "919779718814";
+const whatsappNumber = process.env.WHATSAPP_NUMBER || "919814714714";
 
 const razorpayConfigured =
   Boolean(process.env.RAZORPAY_KEY_ID) &&
@@ -225,6 +226,10 @@ app.post("/api/razorpay-webhook", express.raw({ type: "application/json" }), (re
 
 app.use(express.json({ limit: "30kb" }));
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(ROOT, "public", "index.html"));
+});
+
 app.get("/admin", (req, res) => {
   res.set("Cache-Control", "no-store");
   res.set("X-Robots-Tag", "noindex, nofollow");
@@ -285,16 +290,18 @@ function loadAdminPassword() {
     console.warn("ADMIN_PASSWORD in .env still contains a placeholder; a random password was generated instead.");
   }
 
-  // Generate a strong password on first run and persist it so restarts keep the same login.
+  // Generate a strong password on first run and persist it locally so restarts keep the same login.
   const generated = crypto.randomBytes(9).toString("base64url");
-  try {
-    fs.appendFileSync(
-      path.join(ROOT, ".env"),
-      `\n# Auto-generated the first time the admin console started.\n# Change this to your own strong password.\nADMIN_PASSWORD=${generated}\n`
-    );
-    console.log(`Generated an admin password and saved it to .env: ${generated}`);
-  } catch (error) {
-    console.warn(`Could not write admin password to .env (${error.message}). Using a temporary password: ${generated}`);
+  if (!process.env.VERCEL) {
+    try {
+      fs.appendFileSync(
+        path.join(ROOT, ".env"),
+        `\n# Auto-generated the first time the admin console started.\n# Change this to your own strong password.\nADMIN_PASSWORD=${generated}\n`
+      );
+      console.log(`Generated an admin password and saved it to .env: ${generated}`);
+    } catch (error) {
+      console.warn(`Could not write admin password to .env (${error.message}). Using a temporary password: ${generated}`);
+    }
   }
 
   process.env.ADMIN_PASSWORD = generated;

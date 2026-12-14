@@ -273,6 +273,7 @@ button { cursor: pointer; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 </style>
+<script type="module" src="/speed-insights-init.js"></script>
 </head>
 <body>
 
@@ -456,7 +457,7 @@ button { cursor: pointer; }
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">×</button>
   <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
   <div>
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" alt="">
     <div class="lb-caption" id="lbCaption"></div>
   </div>
   <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next image">›</button>
@@ -465,7 +466,7 @@ button { cursor: pointer; }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const WA_NUMBER = "919779718814";
+const WA_NUMBER = "919814714714";
 const CART_KEY = "camdev_cart_v1";
 const RECENT_KEY = "camdev_recent_ids_v1";
 const VOTES_KEY = "camdev_helpful_votes_v1";
@@ -542,7 +543,7 @@ function renderGallery() {
   });
   $("#thumbs").innerHTML = gallery.map((item, i) => `
     <button type="button" class="thumb ${i === activeIdx ? "active" : ""}" data-thumb="${i}" aria-label="View image ${i + 1}: ${esc(item.label || item.alt || product.name)}" aria-current="${i === activeIdx}">
-      <img src="${esc(item.src)}" alt="" loading="lazy" draggable="false">
+      <img src="${esc(item.src)}" alt="" loading="eager" decoding="async" draggable="false">
     </button>`).join("");
   syncGallery(false);
 }

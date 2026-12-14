@@ -2,7 +2,7 @@
 
 A responsive herbal wellness storefront with:
 - INR pricing
-- WhatsApp order enquiries to +91 97797 18814
+- WhatsApp order enquiries to +91 98147 14714
 - Razorpay Standard Checkout
 - Server-side order creation and payment signature verification
 - SQLite order records
