@@ -1,0 +1,181 @@
+[
+  {
+    "id": "camdev-pro",
+    "name": "CAMDEV PRO",
+    "category": "Sexual Wellness",
+    "tagline": "Male & Female Sexual Wellness",
+    "packSize": "20 capsules",
+    "description": "Marketed for male and female sexual wellness, with packaging featuring male and female symbols. Intended to promote sexual health and vitality.",
+    "details": [
+      "Marketed for male and female sexual wellness",
+      "Packaging uses male and female symbols",
+      "Intended to promote sexual health and vitality",
+      "Pack size: 20 capsules"
+    ],
+    "ingredients": [],
+    "image": "/images/camdev-pro/product-bottle.jpg",
+    "gallery": [
+      {
+        "src": "/images/camdev-pro/product-bottle.jpg",
+        "alt": "CAMDEV PRO capsule box and bottle with a golden capsule",
+        "label": "Product"
+      },
+      {
+        "src": "/images/camdev-pro/key-benefits.jpg",
+        "alt": "CAMDEV PRO key benefits: boost stamina and power, enhance performance, increase strength, improve vitality and energy",
+        "label": "Benefits"
+      },
+      {
+        "src": "/images/camdev-pro/natural-formula.jpg",
+        "alt": "Natural Ayurvedic formula with Shilajit, Ashwagandha, Safed Musli, Kaunch Beej and Gokshura",
+        "label": "Ingredients"
+      },
+      {
+        "src": "/images/camdev-pro/ayurvedic-capsule.jpg",
+        "alt": "100% Ayurvedic CAMDEV PRO capsule — no side effects, safe and natural, holistic wellness",
+        "label": "Quality"
+      },
+      {
+        "src": "/images/camdev-pro/how-to-use.jpg",
+        "alt": "How to use CAMDEV PRO: take one capsule with water and feel the difference",
+        "label": "How to use"
+      },
+      {
+        "src": "/images/camdev-pro/sunrise-benefits.jpg",
+        "alt": "CAMDEV PRO — a complete solution for strength, stamina and vitality",
+        "label": "Lifestyle"
+      },
+      {
+        "src": "/images/camdev-pro/hero-banner.jpg",
+        "alt": "CAMDEV PRO banner with a couple — feel energetic, stay confident",
+        "label": "Banner"
+      }
+    ],
+    "pricePaise": 0,
+    "active": true
+  },
+  {
+    "id": "kiran-plus",
+    "name": "KIRAN PLUS",
+    "category": "Immunity",
+    "tagline": "Health & Immunity Supplement",
+    "packSize": "",
+    "description": "Marketed as a general health and immunity supplement. Supports vigour, vitality and stamina, intended for general wellness.",
+    "details": [
+      "Marketed as a general health and immunity supplement",
+      "Supports vigour, vitality and stamina",
+      "Intended for general wellness"
+    ],
+    "ingredients": [],
+    "image": "/images/kiran-plus/product-box-sachet.jpg",
+    "gallery": [
+      {
+        "src": "/images/kiran-plus/product-box-sachet.jpg",
+        "alt": "KIRAN PLUS health and immunity enhancer box with a sachet",
+        "label": "Product"
+      },
+      {
+        "src": "/images/kiran-plus/key-benefits.jpg",
+        "alt": "KIRAN PLUS key benefits: boosts immunity, enhances energy, supports overall health, rich in vitamins, improves vitality",
+        "label": "Benefits"
+      },
+      {
+        "src": "/images/kiran-plus/herbal-ingredients-sachet.jpg",
+        "alt": "KIRAN PLUS sachet with amla and herbal ingredients",
+        "label": "Ingredients"
+      },
+      {
+        "src": "/images/kiran-plus/how-to-use.jpg",
+        "alt": "How to use KIRAN PLUS: take a glass of water, mix one sachet, drink and enjoy the benefits",
+        "label": "How to use"
+      },
+      {
+        "src": "/images/kiran-plus/premium-quality.jpg",
+        "alt": "KIRAN PLUS premium quality: trusted brand, 100% safe, easy to consume and delicious taste",
+        "label": "Quality"
+      },
+      {
+        "src": "/images/kiran-plus/stronger-immunity-lifestyle.jpg",
+        "alt": "Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you",
+        "label": "Lifestyle"
+      },
+      {
+        "src": "/images/kiran-plus/sunrise-benefits.jpg",
+        "alt": "KIRAN PLUS health, happiness and stamina — stronger immunity, more energy, better life",
+        "label": "Wellness"
+      }
+    ],
+    "pricePaise": 0,
+    "active": true
+  },
+  {
+    "id": "alfa-plus",
+    "name": "ALFA PLUS",
+    "category": "Stamina & Immunity",
+    "tagline": "Vigour, Stamina, Power & Immunity",
+    "packSize": "30 capsules",
+    "description": "Marketed for improving vigour and stamina, supporting physical power and vitality, and supporting immunity.",
+    "details": [
+      "Marketed for improving vigour and stamina",
+      "Supports physical power and vitality",
+      "Marketed for supporting immunity",
+      "Pack size: 30 capsules"
+    ],
+    "ingredients": [
+      {
+        "name": "Ashwagandha",
+        "benefits": "Supports stress management, relaxation and mental well-being. Helps support sleep quality, physical performance and overall vitality."
+      },
+      {
+        "name": "Triphala",
+        "benefits": "Supports digestion and regular bowel movements. Provides natural antioxidants that support general wellness."
+      },
+      {
+        "name": "Guduchi",
+        "benefits": "Supports general health and overall well-being. Contains plant compounds with antioxidant properties."
+      },
+      {
+        "name": "Kaunch Beej",
+        "benefits": "Supports vitality and physical well-being. Contains naturally occurring L-DOPA, which plays a role in dopamine production."
+      },
+      {
+        "name": "Shilajit",
+        "benefits": "Supports vitality, stamina and energy. Contains fulvic acid and other naturally occurring compounds."
+      },
+      {
+        "name": "Dalchini",
+        "benefits": "Supports digestive health. Contains antioxidant compounds and may support healthy blood sugar regulation."
+      }
+    ],
+    "image": "/images/alfa-plus/product.jpg",
+    "gallery": [
+      {
+        "src": "/images/alfa-plus/product.jpg",
+        "alt": "ALFA PLUS capsules box and bottle with golden capsules",
+        "label": "Product"
+      },
+      {
+        "src": "/images/alfa-plus/benefits.jpg",
+        "alt": "ALFA PLUS benefits: boosts energy and stamina, strengthens immunity, improves vitality and performance, supports overall wellness",
+        "label": "Benefits"
+      },
+      {
+        "src": "/images/alfa-plus/ingredients.jpg",
+        "alt": "ALFA PLUS premium Ayurvedic formula with Ashwagandha, Safed Musli, Pippali, Kaunch Beej, Shilajit and Gokshura",
+        "label": "Ingredients"
+      },
+      {
+        "src": "/images/alfa-plus/composition.jpg",
+        "alt": "ALFA PLUS composition and dosage panel on the capsule box",
+        "label": "Composition"
+      },
+      {
+        "src": "/images/alfa-plus/lifestyle.jpg",
+        "alt": "Man holding ALFA PLUS capsules — natural care for a healthier life",
+        "label": "Lifestyle"
+      }
+    ],
+    "pricePaise": 0,
+    "active": true
+  }
+]
