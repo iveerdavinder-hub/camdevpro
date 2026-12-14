@@ -1,0 +1,832 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14342a">
+<meta name="description" content="Your Camdev Pro wishlist — saved items, price-drop alerts and sharing.">
+<title>My Wishlist | Camdev Pro</title>
+<link rel="icon" href="/images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: 42 38% 95%;
+  --surface: 40 32% 92%;
+  --surface-raised: 40 40% 97%;
+  --border: 40 20% 84%;
+  --foreground: 160 29% 16%;
+  --muted-foreground: 160 12% 40%;
+  --primary: 158 38% 24%;
+  --primary-dark: 158 42% 18%;
+  --primary-light: 150 28% 90%;
+  --accent-pink: 340 72% 86%;
+  --accent-pink-strong: 340 55% 72%;
+  --accent-coral: 8 74% 62%;
+  --dark-green: 158 40% 15%;
+  --ivory: 42 38% 95%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-weight: 400; margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+
+.mini-head {
+  position: sticky; top: 0; z-index: 30; background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 32px;
+}
+.mini-head .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-badge { width: 30px; height: 30px; border-radius: 9px; background: hsl(var(--accent-pink)); color: hsl(var(--dark-green)); display: grid; place-items: center; }
+.brand-name { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
+.head-links { display: flex; gap: 20px; font-weight: 600; font-size: 14px; }
+.head-links a { color: hsl(var(--primary-dark)); text-decoration: none; }
+.head-links a:hover { text-decoration: underline; }
+
+.wish-hero {
+  background: hsl(var(--dark-green)); color: hsl(var(--ivory));
+  padding: 56px 32px 44px; text-align: center;
+}
+.wish-hero .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: hsl(var(--accent-pink)); margin-bottom: 12px; }
+.wish-hero h1 { font-size: clamp(38px, 5vw, 64px); line-height: .98; }
+.wish-hero .count-line { color: rgba(247,241,229,.78); font-weight: 300; margin: 14px 0 0; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; padding: 13px 28px; font-weight: 700; font-size: 14.5px;
+  border: 1.5px solid transparent; text-decoration: none; background: hsl(var(--primary)); color: #fff;
+  transition: background .18s ease, transform .18s ease;
+}
+.btn:hover { background: hsl(var(--primary-dark)); }
+.btn:active { transform: scale(.98); }
+.btn-ghost { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+.btn-ghost:hover { background: transparent; border-color: hsl(var(--foreground)); }
+.btn-ivory { background: hsl(var(--ivory)); color: hsl(var(--dark-green)); }
+.btn-ivory:hover { background: hsl(var(--accent-pink)); }
+.btn-outline-ivory { background: transparent; color: hsl(var(--ivory)); border-color: rgba(247,241,229,.5); }
+.btn-outline-ivory:hover { background: transparent; border-color: hsl(var(--ivory)); }
+.btn-small { padding: 10px 20px; font-size: 13.5px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 32px 90px; }
+
+.signin-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: hsl(var(--accent-pink)); color: hsl(340 45% 28%);
+  border-radius: 16px; padding: 18px 22px; margin-bottom: 24px; font-weight: 600; font-size: 15px;
+}
+.share-panel { background:#fff; border:1px solid hsl(var(--border)); border-radius: 18px; padding: 22px; margin-bottom: 24px; }
+.share-panel h2 { font-size: 20px; margin-bottom: 6px; }
+.share-panel p { margin: 0 0 16px; color: hsl(var(--muted-foreground)); font-weight: 300; font-size: 14.5px; }
+.share-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.share-row input { flex: 1; min-width: 240px; padding: 12px 16px; border: 1.5px solid hsl(var(--border)); border-radius: 999px; font-size: 14px; background: hsl(var(--surface-raised)); }
+.share-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+.list-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.list-chip { border: 1.5px solid hsl(var(--border)); background: #fff; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 14px; }
+.list-chip.active { background: hsl(var(--dark-green)); color: hsl(var(--ivory)); border-color: hsl(var(--dark-green)); }
+.list-chip .cnt { opacity: .7; font-weight: 500; }
+.new-list-btn { border-style: dashed; }
+.list-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+.new-list-form { display: none; gap: 10px; flex-wrap: wrap; align-items: center; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+.new-list-form.open { display: flex; }
+.new-list-form input[type="text"] { flex: 1; min-width: 200px; padding: 11px 16px; border: 1.5px solid hsl(var(--border)); border-radius: 999px; outline: none; }
+.new-list-form input:focus { border-color: hsl(var(--primary)); }
+.check-row { display: flex; align-items: center; gap: 9px; font-size: 14.5px; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: hsl(var(--primary)); }
+
+.controls-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.controls-row .hint { color: hsl(var(--muted-foreground)); font-weight: 300; font-size: 14px; }
+.sort-box { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+.sort-box select { padding: 10px 16px; border-radius: 999px; border: 1.5px solid hsl(var(--border)); background: #fff; font-weight: 600; font-size: 14px; }
+
+.wish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.wish-card { position: relative; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.wish-card .media { position: relative; display: block; background: transparent; }
+.wish-card .media img { width: 100%; height: auto; display: block; }
+.remove-x {
+  position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid hsl(var(--border)); background: rgba(255,255,255,.95); font-size: 17px; line-height: 1; color: hsl(var(--foreground));
+}
+.remove-x:hover { color: hsl(var(--accent-coral)); border-color: hsl(var(--accent-coral)); }
+.select-box { position: absolute; top: 10px; left: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.95); border: 1px solid hsl(var(--border)); display: grid; place-items: center; }
+.select-box input { width: 17px; height: 17px; accent-color: hsl(var(--primary)); cursor: pointer; }
+.drop-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; background: hsl(var(--accent-coral)); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; }
+.wish-body { padding: 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.wish-body .cat { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.wish-body h3 { font-size: 20px; }
+.wish-body h3 a { text-decoration: none; }
+.wish-body h3 a:hover { text-decoration: underline; }
+.variant { font-size: 13px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+.price-now { font-weight: 800; font-size: 18px; color: hsl(var(--primary-dark)); }
+.price-was { color: hsl(var(--muted-foreground)); text-decoration: line-through; font-weight: 600; font-size: 14px; }
+.avail { align-self: flex-start; background: hsl(var(--primary-light)); color: hsl(var(--primary-dark)); border-radius: 999px; padding: 3px 12px; font-size: 11.5px; font-weight: 800; margin-top: 4px; }
+.social-proof { font-size: 13px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.social-proof strong { color: hsl(var(--foreground)); }
+.alert-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid hsl(var(--border)); padding-top: 13px; margin-top: 12px; font-size: 13.5px; font-weight: 600; }
+.switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; }
+.switch .track { position: absolute; inset: 0; background: hsl(var(--border)); border-radius: 999px; transition: background .18s; pointer-events: none; }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .18s; }
+.switch input:checked + .track { background: hsl(var(--primary)); }
+.switch input:checked + .track::after { transform: translateX(20px); }
+.switch input:focus-visible + .track { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.wish-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.move-select { width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: 999px; border: 1.5px solid hsl(var(--border)); background: #fff; font-size: 13px; font-weight: 600; }
+
+.skeleton-card { border: 1px solid hsl(var(--border)); border-radius: 18px; overflow: hidden; background: #fff; }
+.skel { background: linear-gradient(90deg, hsl(var(--border)), hsl(var(--surface-raised)), hsl(var(--border))); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skel-img { aspect-ratio: 4/3; }
+.skel-line { height: 14px; border-radius: 999px; margin: 12px 18px 0; }
+.skel-line.short { width: 45%; margin-bottom: 18px; }
+
+.empty-state { text-align: center; padding: 54px 24px; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 20px; }
+.empty-state .heart-ring { width: 92px; height: 92px; margin: 0 auto 20px; border-radius: 50%; background: hsl(var(--accent-pink)); color: hsl(340 55% 45%); display: grid; place-items: center; }
+.empty-state .heart-ring svg { width: 42px; height: 42px; }
+.empty-state h2 { font-size: 28px; margin-bottom: 8px; }
+.empty-state p { color: hsl(var(--muted-foreground)); font-weight: 300; margin: 0 0 24px; }
+
+.rec-section { margin-top: 64px; }
+.rec-section h2 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 6px; }
+.rec-section .sub { color: hsl(var(--muted-foreground)); font-weight: 300; margin: 0 0 22px; }
+.rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.rec-card { background: #fff; border: 1px solid hsl(var(--border)); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.rec-card img { width: 100%; height: auto; display: block; }
+.rec-body { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.rec-body h3 { font-size: 17px; }
+.rec-body .pack { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.rec-body .price { font-weight: 700; margin-top: auto; padding-top: 6px; }
+.rec-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+.bulk-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 120px); z-index: 60;
+  background: hsl(var(--dark-green)); color: hsl(var(--ivory)); border-radius: 999px;
+  padding: 9px 9px 9px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
+  box-shadow: 0 16px 40px rgba(18,38,30,.35); transition: transform .25s ease; max-width: calc(100vw - 24px);
+}
+.bulk-bar.show { transform: translate(-50%, 0); }
+.bulk-bar select { border-radius: 999px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: hsl(var(--ivory)); font-weight: 600; font-size: 13px; }
+.bulk-bar select option { color: hsl(var(--foreground)); }
+.bulk-bar .btn { padding: 9px 18px; font-size: 13px; }
+.bulk-bar .btn-ivory { background: hsl(var(--ivory)); color: hsl(var(--dark-green)); }
+.bulk-bar .btn-ivory:hover { background: hsl(var(--accent-pink)); }
+.bulk-bar .bulk-link { background: none; border: 0; color: hsl(var(--ivory)); font-weight: 700; font-size: 13.5px; text-decoration: underline; }
+
+.checkout-foot { border-top: 1px solid hsl(var(--border)); padding: 26px 32px 34px; }
+.checkout-foot .inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; color: hsl(var(--muted-foreground)); font-size: 13px; font-weight: 300; }
+.toast {
+  position: fixed; left: 50%; bottom: 86px; transform: translate(-50%, 20px);
+  background: hsl(var(--foreground)); color: #fff; border-radius: 999px; padding: 12px 22px;
+  font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 80; max-width: 92vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1024px) {
+  .wish-grid { grid-template-columns: repeat(2, 1fr); }
+  .rec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 24px 18px 90px; }
+  .wish-hero { padding: 44px 20px 38px; }
+  .wish-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .wish-body { padding: 14px; }
+  .wish-body h3 { font-size: 16px; }
+  .rec-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .list-controls { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .wish-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .wish-body { padding: 12px; }
+  .wish-actions .btn { padding: 9px 14px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="mini-head">
+  <a class="brand" href="/">
+    <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+    <span class="brand-name">Camdev Pro</span>
+  </a>
+  <nav class="head-links" aria-label="Secondary">
+    <a href="/#products">Shop</a>
+    <a href="/track">Track Order</a>
+    <a href="/account">My Account</a>
+  </nav>
+</header>
+
+<section class="wish-hero">
+  <div class="eyebrow" id="heroEyebrow">Saved items</div>
+  <h1 id="wishTitle">My Wishlist</h1>
+  <p class="count-line" id="wishCountLine">Loading your saved items…</p>
+  <div class="hero-actions" id="heroActions">
+    <button type="button" class="btn btn-ivory" id="shareToggleBtn">Share Wishlist</button>
+    <button type="button" class="btn btn-outline-ivory" id="moveAllBtn">Move All to Cart</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="signin-banner" id="signinBanner" hidden>
+    <span>You're browsing as a guest — your wishlist is saved on this device only.</span>
+    <a class="btn btn-small" href="/account" style="background:hsl(var(--dark-green))">Sign in to save your wishlist permanently</a>
+  </div>
+
+  <div class="share-panel" id="sharePanel" hidden>
+    <h2>Share this wishlist</h2>
+    <p id="shareDesc">Anyone with the link can view this list and add items to their cart.</p>
+    <div id="shareGuestNote" hidden>
+      <p style="margin:0 0 14px">Sign in to create a shareable wishlist link.</p>
+      <a class="btn btn-small" href="/account">Sign In</a>
+    </div>
+    <div id="shareControls">
+      <div class="share-row">
+        <input id="shareLinkInput" type="text" readonly aria-label="Wishlist share link">
+        <button type="button" class="btn btn-small" id="copyLinkBtn">Copy Link</button>
+        <button type="button" class="btn btn-ghost btn-small" id="visibilityBtn">Make Private</button>
+      </div>
+      <div class="share-actions">
+        <a class="btn btn-ghost btn-small" id="shareEmailBtn" href="#">Email Wishlist</a>
+        <a class="btn btn-ghost btn-small" id="shareXBtn" href="#" target="_blank" rel="noopener">Share on X</a>
+        <a class="btn btn-ghost btn-small" id="shareFbBtn" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      </div>
+      <p class="share-note" id="shareNote" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+
+  <div id="manageControls">
+    <div class="list-row" id="listTabs" role="group" aria-label="Your wishlist lists"></div>
+    <form class="new-list-form" id="newListForm" novalidate>
+      <input type="text" id="newListName" placeholder="List name — e.g. Birthday Ideas" maxlength="60" aria-label="New list name">
+      <label class="check-row"><input type="checkbox" id="newListPublic"> Make public</label>
+      <button class="btn btn-small" type="submit">Create List</button>
+      <button class="btn btn-ghost btn-small" type="button" id="cancelNewList">Cancel</button>
+    </form>
+    <div class="controls-row">
+      <span class="hint" id="selectHint">Tick items to bulk actions · swipe left on a card to remove (mobile)</span>
+      <label class="sort-box">Sort
+        <select id="sortSelect" aria-label="Sort wishlist">
+          <option value="date">Date added (newest)</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="wish-grid" id="wishGrid" aria-live="polite">
+    <div class="skeleton-card"><div class="skel skel-img"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+    <div class="skeleton-card"><div class="skel skel-img"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+    <div class="skeleton-card"><div class="skel skel-img"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+  </div>
+
+  <div class="empty-state" id="emptyState" hidden>
+    <div class="heart-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+    <h2>Your wishlist is empty</h2>
+    <p>Save items you love by clicking the heart icon.</p>
+    <a class="btn" href="/#products">Start Shopping</a>
+  </div>
+
+  <section class="rec-section" id="basedSection" aria-labelledby="basedTitle">
+    <h2 id="basedTitle">You might also like</h2>
+    <p class="sub" id="basedSub">Products you haven’t saved yet.</p>
+    <div class="rec-grid" id="basedGrid"></div>
+  </section>
+
+  <section class="rec-section" id="recentSection" aria-labelledby="recentTitle" hidden>
+    <h2 id="recentTitle">Recently Viewed</h2>
+    <p class="sub">Products you looked at on this device.</p>
+    <div class="rec-grid" id="recentGrid"></div>
+  </section>
+</div>
+
+<div class="bulk-bar" id="bulkBar">
+  <span id="bulkCount">0 selected</span>
+  <button type="button" class="btn btn-ivory" id="bulkAddBtn">Move to Cart</button>
+  <select id="bulkMoveSelect" aria-label="Move selected to list"></select>
+  <button type="button" class="btn btn-ivory" id="bulkRemoveBtn">Remove</button>
+  <button type="button" class="bulk-link" id="bulkCancelBtn">Cancel</button>
+</div>
+
+<footer class="checkout-foot">
+  <div class="inner">
+    <span>© <span id="year"></span> Camdev Pro</span>
+    <span>Need help? WhatsApp us at +91 97797 18814</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CART_KEY = "camdev_cart_v1";
+const GUEST_KEY = "camdev_guest_wishlist";
+const RECENT_KEY = "camdev_recent_ids_v1";
+let products = [];
+let user = null;
+let lists = [];
+let activeListId = "";
+let guestItems = [];
+let sharedList = null; // {name, items:[{productId,priceAlert,createdAt}]}
+let counts = {};
+let selection = new Set();
+let sortMode = "date";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format((Number(paise) || 0) / 100);
+const priceLabel = (p) => (p && p.priceConfigured ? money(p.pricePaise) : "Price on request");
+const productById = (id) => products.find((p) => p.id === id);
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+}
+async function api(path, options = {}) {
+  const res = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...options });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+
+/* Guest storage */
+function loadGuest() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GUEST_KEY) || "[]");
+    guestItems = Array.isArray(raw) ? raw.filter((x) => x && typeof x.productId === "string") : [];
+  } catch { guestItems = []; }
+}
+function saveGuest() {
+  try { localStorage.setItem(GUEST_KEY, JSON.stringify(guestItems)); } catch {}
+}
+function getCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => x && typeof x.id === "string") : [];
+  } catch { return []; }
+}
+function addToCartLocal(id, quantity = 1) {
+  const cart = getCart();
+  const row = cart.find((x) => x.id === id);
+  if (row) row.quantity = Math.min(20, (Number(row.quantity) || 1) + quantity);
+  else cart.push({ id, quantity });
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+}
+
+/* Data access */
+function activeEntries() {
+  let entries;
+  if (sharedList) entries = sharedList.items.map((i) => ({ ...i }));
+  else if (user) {
+    const list = lists.find((l) => l.id === activeListId) || lists[0];
+    entries = list ? [...list.items] : [];
+  } else entries = [...guestItems];
+  const withProducts = entries
+    .map((e) => ({ entry: e, product: productById(e.productId) }))
+    .filter((x) => x.product);
+  const timeOf = (x) => new Date(x.entry.createdAt || x.entry.addedAt || 0).getTime() || 0;
+  if (sortMode === "price-asc") withProducts.sort((a, b) => (a.product.pricePaise || 0) - (b.product.pricePaise || 0));
+  else if (sortMode === "price-desc") withProducts.sort((a, b) => (b.product.pricePaise || 0) - (a.product.pricePaise || 0));
+  else if (sortMode === "name") withProducts.sort((a, b) => a.product.name.localeCompare(b.product.name));
+  else withProducts.sort((a, b) => timeOf(b) - timeOf(a));
+  return withProducts;
+}
+function allWishlistedIds() {
+  if (sharedList) return new Set(sharedList.items.map((i) => i.productId));
+  if (user) return new Set(lists.flatMap((l) => l.items.map((i) => i.productId)));
+  return new Set(guestItems.map((i) => i.productId));
+}
+
+function wishCardHtml({ product: p, entry }) {
+  const count = counts[p.id] || 0;
+  const dropBadge = entry.priceAlert && p.priceConfigured
+    ? '<span class="drop-badge">Price dropped!</span>' : "";
+  const social = count > 1
+    ? `<div class="social-proof"><strong>${count} people</strong> have this in their wishlist${count >= 3 ? " · Selling fast" : ""}</div>` : "";
+  const moveSelect = (user && !sharedList && lists.length > 1)
+    ? `<label class="sr-only" for="move-${esc(p.id)}">Move ${esc(p.name)} to another list</label>
+       <select class="move-select" id="move-${esc(p.id)}" data-move-item="${esc(p.id)}">
+         ${lists.map((l) => `<option value="${esc(l.id)}" ${l.id === (entry.listId || activeListId) ? "selected" : ""}>${esc(l.name)}</option>`).join("")}
+       </select>` : "";
+  return `<article class="wish-card" data-card="${esc(p.id)}">
+    ${sharedList ? "" : `<label class="select-box"><input type="checkbox" data-select="${esc(p.id)}" ${selection.has(p.id) ? "checked" : ""} aria-label="Select ${esc(p.name)} for bulk actions"></label>`}
+    ${sharedList ? "" : `<button type="button" class="remove-x" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.name)} from wishlist">×</button>`}
+    <a class="media" href="/product/${encodeURIComponent(p.id)}" aria-label="View ${esc(p.name)}">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">${dropBadge}
+    </a>
+    <div class="wish-body">
+      <span class="cat">${esc(p.category)}</span>
+      <h3><a href="/product/${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
+      <span class="variant">${esc(p.packSize || "General wellness pack")}</span>
+      <div class="price-row">
+        <span class="price-now">${priceLabel(p)}</span>
+      </div>
+      <span class="avail">In stock</span>
+      ${social}
+      ${sharedList ? "" : `<div class="alert-row"><span>Price-drop alert</span>
+        <label class="switch"><input type="checkbox" data-alert="${esc(p.id)}" ${entry.priceAlert ? "checked" : ""} aria-label="Price drop alert for ${esc(p.name)}"><span class="track"></span></label></div>`}
+      <div class="wish-actions">
+        <button type="button" class="btn btn-small" data-add-cart="${esc(p.id)}">Add to Cart</button>
+        <a class="btn btn-ghost btn-small" href="/product/${encodeURIComponent(p.id)}" style="text-decoration:none">View</a>
+      </div>
+      ${moveSelect}
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const items = activeEntries();
+  $("#wishGrid").innerHTML = items.map(wishCardHtml).join("");
+  $("#emptyState").hidden = items.length > 0;
+  $("#wishGrid").hidden = items.length === 0;
+  const listName = sharedList ? sharedList.name : (user ? (lists.find((l) => l.id === activeListId)?.name || "My Wishlist") : "My Wishlist");
+  $("#wishCountLine").textContent = sharedList
+    ? `Shared wishlist · ${items.length} item${items.length === 1 ? "" : "s"}`
+    : `${items.length} saved item${items.length === 1 ? "" : "s"}${user ? ` in ${listName}` : ""}`;
+  document.title = sharedList ? `${sharedList.name} | Camdev Pro Wishlist` : `My Wishlist (${items.length}) | Camdev Pro`;
+  updateBulkBar();
+}
+
+function renderListTabs() {
+  const tabs = $("#listTabs");
+  if (sharedList || !user) {
+    tabs.innerHTML = sharedList ? "" : `<span class="list-chip active">My Wishlist <span class="cnt">(${guestItems.length})</span></span>`;
+    return;
+  }
+  tabs.innerHTML = lists.map((l) => `
+    <button type="button" class="list-chip ${l.id === activeListId ? "active" : ""}" data-list-tab="${esc(l.id)}" aria-pressed="${l.id === activeListId}">
+      ${esc(l.name)} <span class="cnt">(${l.items.length})</span>${l.isPublic ? " · Public" : ""}
+    </button>`).join("") +
+    `<button type="button" class="list-chip new-list-btn" id="newListBtn">+ New List</button>` +
+    (lists.length > 1 ? `<button type="button" class="list-chip" id="deleteListBtn" style="color:hsl(var(--accent-coral))">Delete List</button>` : "");
+  $("#newListBtn")?.addEventListener("click", () => {
+    const f = $("#newListForm");
+    f.classList.toggle("open");
+    if (f.classList.contains("open")) $("#newListName").focus();
+  });
+  $("#deleteListBtn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    if (btn.dataset.confirm !== "1") {
+      btn.dataset.confirm = "1";
+      btn.textContent = "Confirm Delete List";
+      setTimeout(() => { btn.dataset.confirm = ""; btn.textContent = "Delete List"; }, 3000);
+      return;
+    }
+    try {
+      await api(`/api/account/wishlist/lists/${encodeURIComponent(activeListId)}`, { method: "DELETE" });
+      await loadLists();
+      toast("List deleted — its items moved to your first wishlist");
+    } catch (err) { toast(err.message); }
+  });
+  const bulkSel = $("#bulkMoveSelect");
+  if (bulkSel) bulkSel.innerHTML = lists.map((l) => `<option value="${esc(l.id)}">Move to ${esc(l.name)}</option>`).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest("[data-list-tab]");
+  if (!tabBtn) return;
+  activeListId = tabBtn.dataset.listTab;
+  selection.clear();
+  renderListTabs();
+  renderGrid();
+  renderShare();
+});
+
+function renderShare() {
+  const panel = $("#sharePanel");
+  const controls = $("#shareControls");
+  const guestNote = $("#shareGuestNote");
+  if (sharedList) { panel.hidden = true; return; }
+  if (!user) {
+    controls.hidden = true;
+    guestNote.hidden = false;
+    $("#shareDesc").textContent = "Sign in to create a shareable link for this wishlist.";
+    return;
+  }
+  guestNote.hidden = true;
+  controls.hidden = false;
+  const list = lists.find((l) => l.id === activeListId) || lists[0];
+  if (!list) { controls.hidden = true; return; }
+  const url = list.isPublic && list.shareToken ? `${location.origin}/wishlist?share=${list.shareToken}` : "";
+  $("#shareLinkInput").value = url;
+  $("#shareLinkInput").placeholder = list.isPublic ? "Your share link" : "Make this list public to get a share link";
+  $("#visibilityBtn").textContent = list.isPublic ? "Make Private" : "Make Public";
+  $("#shareNote").textContent = list.isPublic
+    ? "Anyone with this link can view the list and add items to their own cart. Only the list name and products are shared — never your account details."
+    : "This list is private. Make it public to generate a share link.";
+  const names = list.items.map((i) => productById(i.productId)?.name).filter(Boolean).join(", ");
+  const mailBody = encodeURIComponent(`Hi! Here's my Camdev Pro wishlist${url ? ` (${url})` : ""}:\n\n${names || "No items yet"}`);
+  $("#shareEmailBtn").href = url ? `mailto:?subject=${encodeURIComponent("My Camdev Pro wishlist")}&body=${mailBody}` : "#";
+  $("#shareEmailBtn").style.opacity = url ? "1" : ".45";
+  $("#shareXBtn").href = url ? `https://twitter.com/intent/tweet?text=${encodeURIComponent("My Camdev Pro wishlist")}&url=${encodeURIComponent(url)}` : "#";
+  $("#shareXBtn").style.opacity = url ? "1" : ".45";
+  $("#shareFbBtn").href = url ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` : "#";
+  $("#shareFbBtn").style.opacity = url ? "1" : ".45";
+  $("#copyLinkBtn").disabled = !url;
+}
+
+async function loadLists() {
+  const data = await api("/api/account/wishlist/lists");
+  lists = data.lists || [];
+  if (!lists.some((l) => l.id === activeListId)) activeListId = lists[0]?.id || "";
+  renderListTabs();
+  renderShare();
+  renderGrid();
+  renderRecommendations();
+}
+
+async function removeItem(productId) {
+  if (sharedList) return;
+  if (user) {
+    try { await api(`/api/account/wishlist/${encodeURIComponent(productId)}`, { method: "DELETE" }); }
+    catch (err) { toast(err.message); return; }
+    lists = lists.map((l) => ({ ...l, items: l.items.filter((i) => i.productId !== productId) }));
+  } else {
+    guestItems = guestItems.filter((i) => i.productId !== productId);
+    saveGuest();
+  }
+  selection.delete(productId);
+  renderListTabs();
+  renderGrid();
+  renderRecommendations();
+  toast("Removed from wishlist");
+}
+
+function renderRecommendations() {
+  const inWish = allWishlistedIds();
+  const recs = products.filter((p) => !inWish.has(p.id));
+  $("#basedTitle").textContent = inWish.size ? "Based on your wishlist" : "You might also like";
+  $("#basedSub").textContent = inWish.size ? "More Camdev Pro picks you haven’t saved yet." : "Products you haven’t saved yet.";
+  $("#basedGrid").innerHTML = recs.map((p) => recCardHtml(p)).join("");
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch {}
+  const recentProducts = (Array.isArray(recent) ? recent : [])
+    .map((id) => productById(id))
+    .filter((p) => p && !inWish.has(p.id))
+    .slice(0, 4);
+  $("#recentSection").hidden = recentProducts.length === 0;
+  if (recentProducts.length) $("#recentGrid").innerHTML = recentProducts.map((p) => recCardHtml(p)).join("");
+}
+function recCardHtml(p) {
+  return `<article class="rec-card">
+    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+    <div class="rec-body">
+      <span class="pack">${esc(p.packSize || p.category)}</span>
+      <h3>${esc(p.name)}</h3>
+      <div class="price">${priceLabel(p)}</div>
+      <div class="rec-actions">
+        <a class="btn btn-ghost btn-small" href="/product/${encodeURIComponent(p.id)}" style="text-decoration:none">View</a>
+        ${sharedList ? "" : `<button type="button" class="btn btn-small" data-save-rec="${esc(p.id)}">Save</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+/* Bulk actions */
+function updateBulkBar() {
+  const bar = $("#bulkBar");
+  bar.classList.toggle("show", selection.size > 0 && !sharedList);
+  $("#bulkCount").textContent = `${selection.size} selected`;
+}
+function clearSelection() {
+  selection.clear();
+  document.querySelectorAll("[data-select]").forEach((c) => { c.checked = false; });
+  updateBulkBar();
+}
+document.addEventListener("change", (e) => {
+  const sel = e.target.closest("[data-select]");
+  if (sel) {
+    if (sel.checked) selection.add(sel.dataset.select);
+    else selection.delete(sel.dataset.select);
+    updateBulkBar();
+    return;
+  }
+  const alert = e.target.closest("[data-alert]");
+  if (alert) {
+    const id = alert.dataset.alert;
+    if (user) {
+      api(`/api/account/wishlist/${encodeURIComponent(id)}/alert`, { method: "PUT", body: JSON.stringify({ enabled: alert.checked }) })
+        .then(() => {
+          lists = lists.map((l) => ({ ...l, items: l.items.map((i) => i.productId === id ? { ...i, priceAlert: alert.checked } : i) }));
+          toast(alert.checked ? "Price-drop alert on" : "Price-drop alert off");
+        })
+        .catch((err) => { alert.checked = !alert.checked; toast(err.message); });
+    } else {
+      guestItems = guestItems.map((i) => i.productId === id ? { ...i, priceAlert: alert.checked } : i);
+      saveGuest();
+      toast(alert.checked ? "Price-drop alert on" : "Price-drop alert off");
+    }
+    return;
+  }
+  const move = e.target.closest("[data-move-item]");
+  if (move && user) {
+    const entry = lists.flatMap((l) => l.items).find((i) => i.productId === move.dataset.moveItem);
+    api("/api/account/wishlist", { method: "POST", body: JSON.stringify({ productId: move.dataset.moveItem, listId: move.value, priceAlert: entry?.priceAlert || false }) })
+      .then(async () => { await loadLists(); toast("Moved to another list"); })
+      .catch((err) => toast(err.message));
+  }
+});
+$("#bulkAddBtn").addEventListener("click", () => {
+  selection.forEach((id) => addToCartLocal(id, 1));
+  toast(`${selection.size} item(s) added to your bag`);
+  clearSelection();
+});
+$("#bulkRemoveBtn").addEventListener("click", async () => {
+  const ids = [...selection];
+  if (user) {
+    await Promise.allSettled(ids.map((id) => api(`/api/account/wishlist/${encodeURIComponent(id)}`, { method: "DELETE" })));
+    await loadLists();
+  } else {
+    guestItems = guestItems.filter((i) => !selection.has(i.productId));
+    saveGuest();
+    renderListTabs(); renderGrid(); renderRecommendations();
+  }
+  clearSelection();
+  toast(`${ids.length} item(s) removed`);
+});
+$("#bulkMoveSelect").addEventListener("change", async (e) => {
+  if (!user || !selection.size) return;
+  const listId = e.target.value;
+  for (const id of selection) {
+    const entry = lists.flatMap((l) => l.items).find((i) => i.productId === id);
+    try { await api("/api/account/wishlist", { method: "POST", body: JSON.stringify({ productId: id, listId, priceAlert: entry?.priceAlert || false }) }); } catch {}
+  }
+  await loadLists();
+  clearSelection();
+  toast("Items moved");
+});
+$("#bulkCancelBtn").addEventListener("click", clearSelection);
+
+/* Card actions + swipe-to-remove */
+document.addEventListener("click", async (e) => {
+  const add = e.target.closest("[data-add-cart]");
+  if (add) {
+    const p = productById(add.dataset.addCart);
+    addToCartLocal(add.dataset.addCart, 1);
+    if (p) toast(`Added ${p.name} to your bag`);
+    return;
+  }
+  const remove = e.target.closest("[data-remove]");
+  if (remove) { removeItem(remove.dataset.remove); return; }
+  const save = e.target.closest("[data-save-rec]");
+  if (save) {
+    const id = save.dataset.saveRec;
+    if (user) {
+      try {
+        await api("/api/account/wishlist", { method: "POST", body: JSON.stringify({ productId: id }) });
+        await loadLists();
+        toast("Saved to your wishlist");
+      } catch (err) { toast(err.message); }
+    } else {
+      if (!guestItems.some((i) => i.productId === id)) {
+        guestItems.push({ productId: id, addedAt: new Date().toISOString(), priceAlert: false });
+        saveGuest();
+      }
+      renderListTabs(); renderGrid(); renderRecommendations();
+      toast("Saved to your wishlist on this device");
+    }
+  }
+});
+document.addEventListener("touchstart", (e) => {
+  const card = e.target.closest(".wish-card");
+  if (!card || sharedList) return;
+  card._touchX = e.touches[0].clientX;
+}, { passive: true });
+document.addEventListener("touchend", (e) => {
+  const card = e.target.closest(".wish-card");
+  if (!card || sharedList || card._touchX === undefined) return;
+  const dx = e.changedTouches[0].clientX - card._touchX;
+  card._touchX = undefined;
+  if (dx < -80) removeItem(card.dataset.card);
+}, { passive: true });
+
+/* Header actions */
+$("#moveAllBtn").addEventListener("click", () => {
+  const items = activeEntries();
+  if (!items.length) return toast("Your wishlist is empty");
+  items.forEach(({ product: p }) => addToCartLocal(p.id, 1));
+  toast(`${items.length} item(s) added to your bag`);
+});
+$("#shareToggleBtn").addEventListener("click", () => {
+  const panel = $("#sharePanel");
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("#visibilityBtn").addEventListener("click", async () => {
+  const list = lists.find((l) => l.id === activeListId);
+  if (!list) return;
+  try {
+    await api(`/api/account/wishlist/lists/${encodeURIComponent(list.id)}`, {
+      method: "PUT",
+      body: JSON.stringify({ isPublic: !list.isPublic })
+    });
+    await loadLists();
+    toast(!list.isPublic ? "List is now public — share link ready" : "List is now private");
+  } catch (err) { toast(err.message); }
+});
+$("#copyLinkBtn").addEventListener("click", async () => {
+  const input = $("#shareLinkInput");
+  if (!input.value) return toast("Make this list public first to get a share link");
+  try {
+    await navigator.clipboard.writeText(input.value);
+    toast("Wishlist link copied");
+  } catch {
+    input.select();
+    document.execCommand("copy");
+    toast("Wishlist link copied");
+  }
+});
+
+/* New list */
+$("#newListForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const data = await api("/api/account/wishlist/lists", {
+      method: "POST",
+      body: JSON.stringify({ name: $("#newListName").value, isPublic: $("#newListPublic").checked })
+    });
+    $("#newListForm").classList.remove("open");
+    $("#newListForm").reset();
+    await loadLists();
+    activeListId = data.list.id;
+    renderListTabs(); renderGrid(); renderShare();
+    toast(`Created list “${data.list.name}”`);
+  } catch (err) { toast(err.message); }
+});
+$("#cancelNewList").addEventListener("click", () => { $("#newListForm").classList.remove("open"); $("#newListForm").reset(); });
+
+/* Sort */
+$("#sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
+
+/* Init */
+(async function init() {
+  $("#year").textContent = new Date().getFullYear();
+  try { products = await (await fetch("/api/products")).json(); } catch { products = []; }
+  try { counts = (await (await fetch("/api/wishlist/counts")).json()).counts || {}; } catch { counts = {}; }
+  const shareToken = new URLSearchParams(location.search).get("share");
+  if (shareToken) {
+    try {
+      const data = await api(`/api/wishlist/shared/${encodeURIComponent(shareToken)}`);
+      sharedList = data.list;
+      $("#wishTitle").textContent = sharedList.name;
+      $("#heroEyebrow").textContent = "Shared wishlist";
+      $("#signinBanner").hidden = true;
+      $("#manageControls").hidden = true;
+      $("#sharePanel").hidden = true;
+      $("#heroActions").hidden = false;
+      $("#moveAllBtn").hidden = true;
+      $("#shareToggleBtn").hidden = true;
+      renderGrid();
+      renderRecommendations();
+      return;
+    } catch (err) {
+      $("#wishCountLine").textContent = err.message;
+      $("#wishGrid").hidden = true;
+      $("#emptyState").hidden = false;
+      return;
+    }
+  }
+  let me = null;
+  try { me = await api("/api/account/me"); } catch {}
+  if (me?.authenticated) {
+    user = me.customer;
+    // Merge any guest-saved items into the account default list, once
+    loadGuest();
+    if (guestItems.length) {
+      for (const item of guestItems) {
+        try { await api("/api/account/wishlist", { method: "POST", body: JSON.stringify({ productId: item.productId, priceAlert: Boolean(item.priceAlert) }) }); } catch {}
+      }
+      guestItems = [];
+      saveGuest();
+      toast("Your device wishlist was added to your account");
+    }
+    await loadLists();
+  } else {
+    loadGuest();
+    $("#signinBanner").hidden = false;
+    renderListTabs();
+    renderShare();
+    renderGrid();
+    renderRecommendations();
+  }
+})();
+</script>
+</body>
+</html>

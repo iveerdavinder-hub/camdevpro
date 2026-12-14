@@ -1,0 +1,3949 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Camdev Pro — Herbal wellness formulations: CAMDEV PRO (20 capsules), KIRAN PLUS, and ALFA PLUS (30 capsules).">
+<link rel="icon" href="/images/logo-mark.png">
+<title>Camdev Pro | Herbal Wellness &amp; Botanical Formulations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: 42 38% 95%;             /* warm ivory */
+  --surface: 40 32% 92%;                /* deeper ivory tint */
+  --surface-raised: 40 40% 97%;         /* card ivory */
+  --border: 40 20% 84%;
+  --foreground: 160 29% 16%;            /* deep forest green, near-black green */
+  --muted-foreground: 160 12% 40%;
+  --subtle: 150 10% 66%;
+  --primary: 158 38% 24%;               /* deep forest green */
+  --primary-dark: 158 42% 18%;
+  --primary-light: 150 28% 90%;
+  --primary-muted: 150 22% 78%;
+  --accent-coral: 8 74% 62%;
+  --accent-pink: 340 72% 86%;           /* soft pink accent */
+  --accent-pink-strong: 340 55% 72%;
+  --dark-green: 158 40% 15%;            /* dramatic forest green */
+  --dark-surface: 158 38% 20%;
+  --dark-border: 158 25% 30%;
+  --white: 0 0% 100%;
+  --ivory: 42 38% 95%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Anton', -apple-system, BlinkMacSystemFont, sans-serif;
+  text-transform: uppercase;
+}
+h1 em, h2 em, h3 em { font-style: normal; }
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.mono {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.accent-line {
+  width: 24px;
+  height: 2px;
+  background: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease-out;
+}
+.accent-line.center {
+  margin: 0 auto 16px;
+  transform-origin: center;
+}
+.in-view .accent-line,
+.accent-line.shown {
+  transform: scaleX(1);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Hero Entrance */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.55s ease-out forwards;
+}
+.hero-word {
+  display: block;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: heroWordUp 0.55s ease-out forwards;
+}
+.d-1 { animation-delay: 0.1s; }
+.d-w1 { animation-delay: 0.16s; }
+.d-w2 { animation-delay: 0.28s; }
+.d-w3 { animation-delay: 0.40s; }
+.d-sub { animation-delay: 0.45s; }
+.d-cta { animation-delay: 0.60s; }
+.d-stats { animation-delay: 0.75s; }
+
+@keyframes heroFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroWordUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section 1 — Sticky Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsl(var(--border));
+  min-height: 74px;
+  padding: 16px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-badge {
+  width: 28px;
+  height: 28px;
+  background: hsl(var(--primary));
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 13px;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+.nav-links a:hover {
+  color: hsl(var(--foreground));
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.18s ease;
+}
+.bag-btn:hover {
+  border-color: hsl(var(--foreground));
+}
+.bag-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: hsl(var(--primary-light));
+  color: hsl(var(--primary));
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-cta {
+  background: hsl(var(--primary));
+  color: #ffffff;
+  border: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.nav-cta:hover {
+  background: hsl(var(--primary-dark));
+}
+.nav-cta:active { transform: scale(0.98); }
+
+.hamburger {
+  display: none;
+  background: none;
+  border: 1px solid hsl(var(--border));
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: hsl(var(--foreground));
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 60;
+  padding: 20px 24px 32px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 32px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Section 2 — Split Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  padding-top: 72px;
+  background: hsl(var(--dark-green));
+}
+.hero-left {
+  background: transparent;
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.hero .accent-line { background: hsl(var(--accent-pink)); }
+.hero-tag span {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: hsl(var(--accent-pink));
+}
+.hero h1 {
+  margin: 0 0 22px;
+  font-weight: 400;
+  font-size: clamp(44px, 6.2vw, 92px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  color: hsl(var(--ivory));
+}
+.hero h1 em {
+  font-style: normal;
+  color: hsl(var(--accent-pink));
+}
+.hero-sub {
+  margin: 0 0 40px;
+  font-weight: 300;
+  font-size: 16px;
+  color: rgba(247, 241, 229, 0.78);
+  line-height: 1.75;
+  max-width: 520px;
+}
+.hero .btn-primary {
+  background: hsl(var(--ivory));
+  color: hsl(var(--dark-green));
+}
+.hero .btn-primary:hover { background: hsl(var(--accent-pink)); }
+.hero .btn-ghost {
+  color: hsl(var(--ivory));
+  border-color: rgba(247, 241, 229, 0.45);
+}
+.hero .btn-ghost:hover { border-color: hsl(var(--ivory)); }
+.hero-ctas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: hsl(var(--primary));
+  color: #ffffff;
+  border: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.btn-primary:hover { background: hsl(var(--primary-dark)); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border: 1.5px solid hsl(var(--border));
+  font-size: 13px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.18s ease, transform 0.16s ease;
+}
+.btn-ghost:hover { border-color: hsl(var(--foreground)); }
+.btn-ghost:active { transform: scale(0.98); }
+
+.hero-trust {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(247, 241, 229, 0.75);
+}
+.hero-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-trust span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--accent-pink));
+  flex-shrink: 0;
+}
+
+.hero-right {
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+}
+.hero-image {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: heroImageReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.hero-thumbs {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+.hero-thumbs img {
+  width: 84px;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: hsl(var(--dark-green));
+}
+.hero-image > img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+@keyframes heroImageReveal {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Brand strip */
+.brand-strip {
+  background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 22px 60px;
+}
+.brand-strip-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 40px;
+  font-family: 'Anton', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+.brand-strip-inner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-strip-inner span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: hsl(var(--accent-pink-strong));
+  flex-shrink: 0;
+}
+
+/* Build your box — three product packs on green */
+.routes-section {
+  background: hsl(var(--dark-green));
+  padding: 96px 60px;
+}
+.routes-head {
+  max-width: 1160px;
+  margin: 0 auto 44px;
+  color: hsl(var(--ivory));
+}
+.routes-head .tag-eyebrow { color: hsl(var(--accent-pink)); }
+.routes-head h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 0.98;
+  color: hsl(var(--ivory));
+}
+.routes-head p {
+  margin: 16px 0 0;
+  max-width: 620px;
+  color: rgba(247, 241, 229, 0.75);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.routes-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.route-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--ivory));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+.route-card:hover { transform: translateY(-4px); }
+.route-card:focus-visible {
+  outline: 2px solid hsl(var(--accent-pink));
+  outline-offset: 3px;
+}
+.route-card > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.route-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 24px;
+}
+.route-pack {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: hsl(var(--primary-dark));
+}
+.route-card h3 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+  color: hsl(var(--foreground));
+}
+.route-card p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: hsl(var(--muted-foreground));
+}
+.route-card .route-go {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  background: hsl(var(--primary));
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+/* Brand promises */
+.promise-section {
+  background: hsl(var(--background));
+  padding: 96px 60px;
+}
+.promise-head {
+  max-width: 1160px;
+  margin: 0 auto 40px;
+}
+.promise-head h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 0.98;
+  color: hsl(var(--foreground));
+}
+.promise-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.promise-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  padding: 26px;
+  background: transparent;
+}
+.promise-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--primary));
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+.promise-icon svg { width: 21px; height: 21px; }
+.promise-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: hsl(var(--foreground));
+}
+.promise-card p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Full-width story band */
+.story-band {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: hsl(var(--dark-green));
+}
+.story-band > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.story-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 26, 20, 0.88), rgba(10, 26, 20, 0.35) 55%, rgba(10, 26, 20, 0.08));
+}
+.story-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 96px 60px;
+  color: hsl(var(--ivory));
+}
+.story-inner .tag-eyebrow { color: hsl(var(--accent-pink)); }
+.story-inner h2 {
+  margin: 0;
+  max-width: 860px;
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 0.98;
+  color: hsl(var(--ivory));
+}
+.story-inner p {
+  margin: 18px 0 0;
+  max-width: 640px;
+  color: rgba(247, 241, 229, 0.82);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Formula cards (existing product descriptions) */
+.formula-section {
+  background: hsl(var(--surface));
+  border-top: 1px solid hsl(var(--border));
+  padding: 96px 60px;
+}
+.formula-head {
+  max-width: 1160px;
+  margin: 0 auto 40px;
+}
+.formula-head h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 0.98;
+  color: hsl(var(--foreground));
+}
+.formula-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.formula-card {
+  background: #ffffff;
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  padding: 28px;
+}
+.formula-card::before {
+  content: "“";
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 44px;
+  line-height: 0.8;
+  color: hsl(var(--accent-pink-strong));
+  margin-bottom: 14px;
+}
+.formula-text {
+  margin: 0 0 22px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: hsl(var(--foreground));
+}
+.formula-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+}
+.formula-pack {
+  margin-top: 4px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: hsl(var(--muted-foreground));
+}
+
+.card-stars {
+  color: hsl(var(--primary));
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.card-quote {
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.55;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+.card-attrib {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 8px;
+}
+
+/* Section 3 — Proof Strip */
+.proof-strip {
+  background: hsl(var(--surface));
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.proof-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+.green-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  flex-shrink: 0;
+}
+.proof-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.proof-rating {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.proof-rating .stars {
+  color: hsl(var(--primary));
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.proof-divider {
+  width: 1px;
+  height: 20px;
+  background: hsl(var(--border));
+}
+.proof-mentions {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.65;
+}
+
+/* Section 4 — How it Works (Dark Green) */
+.how-section {
+  background: hsl(var(--dark-green));
+  padding: 96px 60px;
+  color: #ffffff;
+}
+.section-head {
+  max-width: 560px;
+  margin-bottom: 56px;
+}
+.tag-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: hsl(var(--primary));
+  margin: 14px 0 16px;
+}
+.how-section h2,
+.services-section h2,
+.ingredients-section h2,
+.about-section h2,
+.faq-section h2 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.how-section h2 {
+  font-size: clamp(36px, 4vw, 52px);
+  color: #ffffff;
+}
+.how-section h2 em,
+.services-section h2 em,
+.ingredients-section h2 em,
+.about-section h2 em,
+.faq-section h2 em {
+  font-style: normal;
+  color: hsl(var(--primary));
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid hsl(var(--dark-border));
+}
+.process-step {
+  padding: 32px 28px;
+  border-right: 1px solid hsl(var(--dark-border));
+}
+.process-step:last-child { border-right: 0; }
+.step-num {
+  font-weight: 700;
+  font-size: clamp(36px, 4vw, 48px);
+  color: rgba(255, 255, 255, 0.1);
+  line-height: 1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.process-step h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.process-step p {
+  margin: 0;
+  font-weight: 300;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.56);
+  line-height: 1.75;
+}
+.how-cta-row {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Section 5 — Services / Products */
+.services-section {
+  background: hsl(var(--surface));
+  border-top: 1px solid hsl(var(--border));
+  padding: 96px 60px;
+}
+.services-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.services-head h2 {
+  font-size: clamp(36px, 4vw, 52px);
+}
+.services-head p {
+  margin: 0;
+  font-weight: 300;
+  font-size: 14px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.8;
+}
+
+.catalog-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.search-input {
+  width: min(360px, 100%);
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid hsl(var(--border));
+  background: #ffffff;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  outline: none;
+}
+.search-input:focus { border-color: hsl(var(--primary)); }
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  border: 1.5px solid hsl(var(--border));
+  background: #ffffff;
+  color: hsl(var(--muted-foreground));
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+.filter-pill.active,
+.filter-pill:hover {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: #ffffff;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.service-card {
+  background: #ffffff;
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--primary));
+}
+.service-card.featured {
+  border-color: hsl(var(--primary));
+}
+
+.card-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+  margin-bottom: 18px;
+  border: 1px solid hsl(var(--border));
+  cursor: pointer;
+  text-align: left;
+}
+.card-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.card-photo:hover img { transform: scale(1.035); }
+
+.card-photo-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translate(-50%, 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(12, 23, 12, 0.78);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.card-photo:hover .card-photo-hint,
+.card-photo:focus-visible .card-photo-hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.card-photo-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px rgba(12, 23, 12, 0.1);
+}
+.card-photo-count svg { width: 12px; height: 12px; color: hsl(var(--primary)); }
+
+.card-title-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card-title-btn:hover { color: hsl(var(--primary-dark)); }
+
+.card-photo:focus-visible,
+.card-title-btn:focus-visible,
+.pm-thumb:focus-visible,
+.pm-nav:focus-visible,
+.product-modal-close:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+.pop-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: hsl(var(--primary-light));
+  color: hsl(var(--primary));
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.card-cat {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 6px;
+}
+.service-card h3 {
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: hsl(var(--foreground));
+}
+.service-desc {
+  margin: 0 0 16px;
+  font-weight: 300;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 8px;
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: hsl(var(--foreground));
+}
+.check-list li svg {
+  width: 15px;
+  height: 15px;
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid hsl(var(--border));
+}
+.card-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.card-price {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: hsl(var(--primary));
+}
+.card-pack {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.card-cta-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.card-cta-row .btn-primary {
+  white-space: nowrap;
+  padding: 11px 14px;
+  font-size: 12.5px;
+}
+.card-link {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: hsl(var(--primary));
+}
+.card-link:hover { color: hsl(var(--primary-dark)); }
+
+/* Section 6 — 6 Ingredients in ALFA PLUS */
+.ingredients-section {
+  background: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+  padding: 96px 60px;
+}
+.center-head {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 56px;
+}
+.center-head h2 {
+  font-size: clamp(36px, 4vw, 52px);
+}
+.center-head p {
+  margin: 14px 0 0;
+  font-weight: 300;
+  font-size: 15px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.75;
+}
+
+.ing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ing-card {
+  background: hsl(var(--surface));
+  border: 1.5px solid hsl(var(--border));
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ing-card:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 12px 32px rgba(45, 154, 78, 0.1);
+}
+.ing-stat {
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: hsl(var(--primary));
+  margin-bottom: 4px;
+}
+.ing-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 14px;
+}
+.ing-card p {
+  margin: 0 0 20px;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.8;
+  color: hsl(var(--foreground));
+}
+.ing-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ing-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: hsl(var(--surface-raised));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+.ing-foot strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ing-foot span {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--muted-foreground));
+}
+
+.ing-bottom-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Section 7 — About Camdev Pro */
+.about-section {
+  background: hsl(var(--surface));
+  border-top: 1px solid hsl(var(--border));
+  padding: 96px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-photo {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1.5px solid hsl(var(--border));
+  background: hsl(var(--dark-green));
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.about-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.about-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.about-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 2.4s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.about-slide.is-active img { transform: scale(1); }
+
+.about-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(6, 14, 8, 0.82) 0%,
+    rgba(6, 14, 8, 0.32) 34%,
+    rgba(6, 14, 8, 0) 62%
+  );
+}
+
+.about-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 20px;
+  z-index: 3;
+  max-width: calc(100% - 36px);
+  color: #ffffff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+.about-caption strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.about-caption span {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-copy h2 {
+  font-size: clamp(32px, 3.5vw, 44px);
+}
+.about-copy p {
+  margin: 0;
+  font-weight: 300;
+  font-size: 15px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.9;
+}
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.chip {
+  background: hsl(var(--primary-light));
+  border: 1px solid hsl(var(--primary-muted));
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.about-link {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  border-bottom: 1px solid hsl(var(--primary));
+  padding-bottom: 2px;
+  margin-top: 4px;
+}
+
+/* Section 8 — FAQ */
+.faq-section {
+  background: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+  padding: 80px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.faq-left h2 {
+  font-size: clamp(32px, 3.5vw, 44px);
+  margin-top: 16px;
+}
+.faq-left p {
+  margin: 16px 0 24px;
+  font-weight: 300;
+  font-size: 14px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.85;
+  max-width: 400px;
+}
+.faq-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.faq-trigger {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+.faq-icon {
+  color: hsl(var(--primary));
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease;
+}
+.faq-panel.open {
+  max-height: 240px;
+}
+.faq-panel p {
+  margin: 0 0 18px;
+  font-weight: 300;
+  font-size: 14px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.8;
+}
+
+/* Section 9 — CTA Banner */
+.cta-banner {
+  background-color: hsl(var(--dark-green));
+  padding: 96px 60px;
+  color: hsl(var(--ivory));
+}
+.cta-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  text-align: left;
+}
+.cta-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.cta-banner h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 60px);
+  line-height: 0.98;
+  color: hsl(var(--ivory));
+}
+.cta-banner p {
+  margin: 20px 0 36px;
+  font-weight: 300;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.75;
+}
+.cta-btns {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-white {
+  background: #ffffff;
+  color: hsl(var(--primary));
+  border: 0;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  transition: background 0.18s ease;
+}
+.btn-white:hover { background: hsl(var(--accent-pink)); }
+.btn-outline-white {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  transition: border-color 0.18s ease;
+}
+.btn-outline-white:hover { border-color: #ffffff; }
+.cta-trust {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Section 10 — Footer */
+.site-footer {
+  background: hsl(var(--foreground));
+  padding: 64px 60px 28px;
+  color: #ffffff;
+}
+.footer-mega {
+  margin: 0 0 44px;
+  user-select: none;
+}
+.footer-logo-img {
+  height: clamp(150px, 22vw, 210px);
+  width: auto;
+  display: block;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 22px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.footer-desc {
+  margin: 10px 0 0;
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+  max-width: 240px;
+  line-height: 1.7;
+}
+.footer-col h4 {
+  margin: 0 0 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.35);
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.58);
+}
+.footer-links a:hover { color: #ffffff; }
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+/* Bag Drawer & Checkout Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 23, 12, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 70;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: #ffffff;
+  border-left: 1px solid hsl(var(--border));
+  z-index: 71;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.drawer-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.close-btn {
+  background: none;
+  border: 0;
+  font-size: 24px;
+  color: hsl(var(--foreground));
+  padding: 4px 8px;
+}
+.drawer-items { flex: 1; overflow-y: auto; }
+.cart-row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.cart-row img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+}
+.cart-row h4 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.cart-row small { display: block; font-size: 11.5px; color: hsl(var(--muted-foreground)); margin-top: 2px; }
+.qty { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; }
+.qty button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--surface));
+}
+.cart-empty {
+  text-align: center;
+  padding: 50px 14px;
+  font-size: 13.5px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.65;
+}
+.drawer-foot {
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 16px;
+}
+.drawer-foot button { width: 100%; margin-top: 8px; }
+.notice { font-size: 11px; color: hsl(var(--muted-foreground)); line-height: 1.6; margin: 10px 0 0; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 23, 12, 0.52);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 80;
+}
+.modal.show { display: flex; }
+.modal-box {
+  background: #ffffff;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  padding: 26px;
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-box h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+.modal-box label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 5px; }
+.modal-box input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid hsl(var(--border));
+  border-radius: 8px;
+  outline: none;
+}
+.modal-box input:focus { border-color: hsl(var(--primary)); }
+
+/* Product detail modal */
+body.modal-open { overflow: hidden; }
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(12, 23, 12, 0.55);
+  backdrop-filter: blur(3px);
+}
+.product-modal.show { display: flex; animation: pmFade 0.25s ease; }
+@keyframes pmFade { from { opacity: 0; } to { opacity: 1; } }
+
+.product-modal-box {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: min(92vh, 880px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: #ffffff;
+  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -36px rgba(12, 23, 12, 0.55);
+  animation: pmIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pmIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.product-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: hsl(var(--foreground));
+  backdrop-filter: blur(4px);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.product-modal-close:hover { background: hsl(var(--primary-light)); color: hsl(var(--primary-dark)); }
+.product-modal-close svg { width: 16px; height: 16px; }
+
+.pm-gallery {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 22px;
+  background: hsl(var(--surface));
+  border-right: 1px solid hsl(var(--border));
+}
+.pm-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.pm-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.pm-count {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 100px;
+  background: rgba(12, 23, 12, 0.72);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+}
+.pm-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: hsl(var(--foreground));
+  box-shadow: 0 4px 14px rgba(12, 23, 12, 0.12);
+  transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+.pm-nav:hover { background: #ffffff; color: hsl(var(--primary-dark)); }
+.pm-nav.prev { left: 10px; }
+.pm-nav.next { right: 10px; }
+.pm-nav svg { width: 15px; height: 15px; }
+.pm-nav[hidden] { display: none; }
+
+.pm-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+}
+.pm-thumbs[hidden] { display: none; }
+.pm-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid hsl(var(--border));
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  opacity: 0.68;
+  transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm-thumb:hover { opacity: 1; }
+.pm-thumb[aria-current="true"] {
+  opacity: 1;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 2px hsl(var(--primary-light));
+}
+
+.pm-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 30px 30px 26px;
+  overflow-y: auto;
+}
+.pm-cat {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+.pm-title {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.pm-tagline {
+  margin: -4px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: hsl(var(--muted-foreground));
+}
+.pm-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.pm-price {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: hsl(var(--primary));
+}
+.pm-pack {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.pm-desc {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: hsl(var(--muted-foreground));
+}
+.pm-label {
+  margin: 4px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+.pm-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pm-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pm-list li svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+.pm-ing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pm-ing-chips span {
+  padding: 5px 10px;
+  border-radius: 100px;
+  border: 1px solid hsl(var(--primary-muted));
+  background: hsl(var(--primary-light));
+  color: hsl(var(--primary-dark));
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  cursor: help;
+}
+.pm-actions {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid hsl(var(--border));
+  display: grid;
+  gap: 8px;
+}
+.pm-actions .btn-primary,
+.pm-actions .btn-ghost { width: 100%; }
+.pm-brand { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.pm-brand a { color: hsl(var(--primary-dark)); text-decoration: none; }
+.pm-brand a:hover { text-decoration: underline; }
+.pm-rating { display: flex; align-items: center; gap: 10px; min-height: 22px; font-size: 13.5px; }
+.pm-stars { color: hsl(38 90% 48%); letter-spacing: 1px; font-size: 15px; }
+.pm-rating-link { color: hsl(var(--primary-dark)); font-weight: 600; text-decoration: underline; }
+.pm-skeleton { display: inline-block; width: 150px; height: 14px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--border)), hsl(var(--surface-raised)), hsl(var(--border))); background-size: 200% 100%; animation: pmShimmer 1.2s ease-in-out infinite; }
+@keyframes pmShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.pm-meta-rows { display: grid; gap: 6px; font-size: 13px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.pm-meta-rows .stock-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #22A355; margin-right: 7px; box-shadow: 0 0 0 3px rgba(34,163,85,.16); }
+.pm-meta-rows strong { color: hsl(var(--foreground)); font-weight: 600; }
+.pm-pack-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.pm-pack-pill { border: 1.5px solid hsl(var(--primary)); background: hsl(var(--primary-light)); color: hsl(var(--primary-dark)); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 13px; }
+.pm-buy-row { display: flex; gap: 10px; align-items: stretch; }
+.pm-buy-row .btn-primary { flex: 1; margin: 0; }
+.pm-qty { display: inline-flex; align-items: center; border: 1.5px solid hsl(var(--border)); border-radius: 999px; overflow: hidden; background: #fff; flex-shrink: 0; }
+.pm-qty button { width: 38px; border: 0; background: none; font-size: 17px; font-weight: 700; }
+.pm-qty input { width: 40px; text-align: center; border: 0; outline: none; font-weight: 700; font-size: 14px; background: transparent; }
+.pm-success {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: hsl(var(--primary-light)); border: 1px solid hsl(var(--primary-muted));
+  border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: hsl(var(--primary-dark));
+}
+.pm-success button { background: none; border: 0; padding: 0; font-weight: 700; color: hsl(var(--primary-dark)); text-decoration: underline; font-size: 13.5px; }
+.pm-stage.is-loading img { opacity: .25; }
+.pm-stage.is-loading::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+  background-size: 220% 100%; animation: pmShimmer 1.2s ease-in-out infinite;
+}
+.pm-drag-handle { display: none; }
+.pm-note {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #5d6f5d;
+  text-align: center;
+}
+
+/* Contrast-safe text inside the modal */
+.pm-cat,
+.pm-price { color: hsl(var(--primary-dark)); }
+.pm-tagline,
+.pm-pack,
+.pm-desc,
+.pm-label { color: #5d6f5d; }
+.pm-actions .btn-primary { background: hsl(var(--primary-dark)); }
+.pm-actions .btn-primary:hover { background: #1a6d35; }
+
+@media (max-width: 860px) {
+  .product-modal { padding: 0; align-items: flex-end; }
+  .product-modal-box {
+    display: block;
+    width: 100%;
+    max-height: 94dvh;
+    overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    animation: pmSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes pmSlideUp { from { transform: translateY(48px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+  .pm-drag-handle {
+    display: grid; place-items: center; padding: 12px 0 4px; cursor: grab; touch-action: none;
+    position: sticky; top: 0; z-index: 5; background: #fff;
+  }
+  .pm-drag-handle span { width: 44px; height: 5px; border-radius: 999px; background: hsl(var(--border)); }
+  .pm-gallery {
+    padding: 16px 16px 14px;
+    border-right: 0;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .pm-stage img { max-height: 36vh; }
+  .pm-info {
+    max-height: none;
+    overflow: visible;
+    padding: 22px 18px 26px;
+  }
+  .pm-title { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-modal-box { animation: none; }
+  .card-photo img { transition: none; }
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 80px);
+  background: hsl(var(--foreground));
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 13px;
+  z-index: 90;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* Wide desktop: content capped at 1160px */
+@media (min-width: 1280px) {
+  .hero-left {
+    padding-left: max(60px, calc((100vw - 1160px) / 2));
+  }
+  .services-section, .about-section, .faq-section, .cta-banner, .site-footer {
+    padding-left: max(60px, calc((100vw - 1160px) / 2));
+    padding-right: max(60px, calc((100vw - 1160px) / 2));
+  }
+}
+
+@media (max-width: 900px) {
+  .routes-grid { grid-template-columns: 1fr; }
+}
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+  .navbar { padding: 16px 32px; }
+  .hero-left { padding: 56px 40px; }
+  .how-section, .services-section, .ingredients-section, .about-section, .faq-section, .cta-banner, .site-footer {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .proof-strip { padding: 18px 40px; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-step:nth-child(2) { border-right: 0; }
+  .process-step:nth-child(1),
+  .process-step:nth-child(2) { border-bottom: 1px solid hsl(var(--dark-border)); }
+  .cards-grid, .ing-grid { grid-template-columns: repeat(2, 1fr); }
+  .promise-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-head, .about-section, .faq-section { gap: 40px; }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .navbar { padding: 14px 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+
+  .hero { grid-template-columns: 1fr; padding-top: 64px; }
+  .hero-left { padding: 44px 20px; }
+  .hero-right { order: -1; min-height: auto; padding: 20px; }
+  .routes-section { padding: 64px 20px; }
+  .cta-inner { grid-template-columns: 1fr; gap: 28px; }
+  .promise-section, .formula-section { padding: 64px 20px; }
+  .promise-grid, .formula-grid { grid-template-columns: 1fr; }
+  .brand-strip { padding: 18px 20px; }
+  .story-inner { padding: 64px 20px; }
+  .hero-thumbs img { width: 64px; height: 48px; }
+
+  .proof-strip { padding: 16px 20px; }
+  .proof-divider { display: none; }
+
+  .how-section, .services-section, .ingredients-section, .about-section, .faq-section, .cta-banner, .site-footer {
+    padding: 64px 20px;
+  }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step { border-right: 0; border-bottom: 1px solid hsl(var(--dark-border)); }
+  .process-step:last-child { border-bottom: 0; }
+
+  .services-head, .about-section, .faq-section, .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ing-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+  }
+  .ing-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .about-photo { aspect-ratio: 4 / 3; }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal, .hero-anim, .hero-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Homepage upgrade: announcement, mega menu, search, previews, rails */
+[hidden] { display: none !important; }
+.announce-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 41;
+  background: hsl(var(--dark-green)); color: hsl(var(--ivory));
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-size: 13px; font-weight: 600; padding: 0 48px; text-align: center;
+}
+.announce-bar a { color: hsl(var(--accent-pink)); text-decoration: underline; }
+.announce-close { position: absolute; right: 10px; background: none; border: 0; color: hsl(var(--ivory)); font-size: 19px; line-height: 1; padding: 6px; }
+body.announce-hidden .announce-bar { display: none !important; }
+.navbar { top: 38px; }
+body.announce-hidden .navbar { top: 0; }
+.hero { padding-top: 110px; }
+body.announce-hidden .hero { padding-top: 72px; }
+
+.nav-item { position: relative; display: flex; align-items: center; }
+.mega-menu {
+  position: absolute; top: calc(100% + 16px); left: 50%; width: min(580px, 90vw);
+  transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: #ffffff; border: 1px solid hsl(var(--border)); border-radius: 18px;
+  padding: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;
+  box-shadow: 0 22px 50px rgba(18, 38, 30, 0.16); transition: opacity .18s ease, transform .18s ease; z-index: 70;
+}
+.nav-item:hover .mega-menu, .nav-item:focus-within .mega-menu { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.mega-menu h4 { margin: 0 0 10px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: hsl(var(--primary-dark)); }
+.mega-menu a, .mega-menu button.mega-link {
+  display: block; background: none; border: 0; padding: 6px 0; text-align: left;
+  font-size: 14.5px; font-weight: 500; color: hsl(var(--foreground)); text-decoration: none; cursor: pointer;
+}
+.mega-menu a:hover, .mega-menu button.mega-link:hover { color: hsl(var(--primary-dark)); text-decoration: underline; }
+@media (max-width: 1024px) { .mega-menu { display: none; } }
+
+.nav-search { display: flex; align-items: center; position: relative; }
+.nav-search input {
+  width: 175px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid hsl(var(--border));
+  background: hsl(var(--surface)); font-size: 13.5px; outline: none; color: hsl(var(--foreground));
+}
+.nav-search input:focus { border-color: hsl(var(--primary)); background: #fff; }
+.nav-search-toggle { display: none; }
+@media (max-width: 1024px) {
+  .brand-name { white-space: nowrap; }
+  .nav-search-toggle { display: grid; }
+  .nav-search input { display: none; }
+  .nav-search.open input {
+    display: block; position: fixed; top: 118px; left: 16px; right: 16px; width: auto; z-index: 65;
+    background: #fff; box-shadow: 0 14px 34px rgba(18,38,30,.18); padding: 13px 18px;
+  }
+  body.announce-hidden .nav-search.open input { top: 80px; }
+}
+@media (max-width: 900px) {
+  .nav-search-toggle { display: grid; }
+  .nav-search input { display: none; }
+  .nav-search.open input {
+    display: block; position: fixed; top: 118px; left: 16px; right: 16px; width: auto; z-index: 65;
+    background: #fff; box-shadow: 0 14px 34px rgba(18,38,30,.18); padding: 13px 18px;
+  }
+  body.announce-hidden .nav-search.open input { top: 80px; }
+}
+
+.search-suggest {
+  position: absolute; top: calc(100% + 10px); left: 0; width: min(440px, 92vw); max-height: 70vh; overflow-y: auto;
+  background: #fff; border: 1px solid hsl(var(--border)); border-radius: 16px; padding: 10px; z-index: 70;
+  box-shadow: 0 22px 50px rgba(18,38,30,.18); color: hsl(var(--foreground)); text-align: left;
+}
+.suggest-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: hsl(var(--muted-foreground)); padding: 9px 10px 4px; }
+.suggest-item {
+  display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
+  background: none; border: 0; padding: 9px 10px; border-radius: 12px; font-size: 14px; color: hsl(var(--foreground)); text-decoration: none; cursor: pointer;
+}
+.suggest-item:hover, .suggest-item.active { background: hsl(var(--surface-raised)); }
+.suggest-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid hsl(var(--border)); flex-shrink: 0; }
+.suggest-item .s-sub { font-size: 12px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.suggest-item mark { background: hsl(var(--accent-pink)); color: hsl(340 45% 28%); border-radius: 3px; padding: 0 2px; }
+.suggest-empty { padding: 14px 10px; color: hsl(var(--muted-foreground)); font-weight: 300; font-size: 14px; }
+@media (max-width: 900px) {
+  .search-suggest { position: fixed; top: 170px; left: 16px; right: 16px; width: auto; max-height: 60vh; }
+  body.announce-hidden .search-suggest { top: 132px; }
+}
+
+.nav-icon-btn { position: relative; padding: 9px 11px !important; }
+.nav-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 999px; background: var(--accent-pink-strong, hsl(var(--accent-pink-strong))); color: #fff;
+  font-size: 11px; font-weight: 800; display: grid; place-items: center;
+}
+.cart-wrap { position: relative; display: inline-flex; }
+.mini-cart {
+  position: absolute; top: calc(100% + 12px); right: 0; width: 300px; z-index: 70;
+  background: #fff; color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); border-radius: 16px;
+  padding: 16px; box-shadow: 0 22px 50px rgba(18,38,30,.16);
+  opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease;
+}
+.cart-wrap:hover .mini-cart, .cart-wrap:focus-within .mini-cart { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.mini-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid hsl(var(--border)); font-size: 13.5px; }
+.mini-row:first-of-type { border-top: 0; }
+.mini-row img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid hsl(var(--border)); }
+@media (max-width: 768px) { .mini-cart { display: none; } }
+
+.cat-section { background: hsl(var(--background)); padding: 96px 60px 0; }
+.cat-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.cat-tile { position: relative; display: block; border-radius: 20px; overflow: hidden; background: transparent; text-decoration: none; }
+.cat-tile img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+.cat-tile:hover img { transform: scale(1.06); }
+.cat-tile .cat-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 20px 18px; background: linear-gradient(transparent, rgba(10,26,20,.85)); color: hsl(var(--ivory)); }
+.cat-tile .cat-name { display: block; font-family: 'Anton', sans-serif; font-size: 21px; text-transform: uppercase; letter-spacing: .02em; }
+.cat-tile .cat-sub { display: block; font-size: 13px; font-weight: 300; opacity: .85; margin-top: 3px; }
+.cat-tile:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+
+.featured-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.featured-controls { display: none; align-items: center; gap: 10px; }
+.arrow-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid hsl(var(--border)); background: #fff; font-size: 18px; color: hsl(var(--foreground)); display: grid; place-items: center; }
+.arrow-btn:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary-dark)); }
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 4px 0 8px; }
+.cards-grid .service-card { min-width: 0; }
+@media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+
+.promo-banner { margin: 0 60px 96px; border-radius: 24px; background: linear-gradient(90deg, hsl(var(--dark-green)), hsl(158 38% 24%)); color: hsl(var(--ivory)); padding: 44px 48px; }
+.promo-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.promo-banner .tag-eyebrow { color: hsl(var(--accent-pink)); }
+.promo-banner h2 { margin: 0; font-size: clamp(28px, 3.6vw, 48px); line-height: .98; color: hsl(var(--ivory)); }
+.promo-banner h2 em { color: hsl(var(--accent-pink)); }
+.promo-banner p { margin: 12px 0 0; color: rgba(247,241,229,.78); font-weight: 300; max-width: 480px; }
+.promo-count { display: flex; align-items: flex-start; gap: 10px; }
+.promo-count .pc-item { text-align: center; }
+.promo-box { width: 64px; height: 64px; border-radius: 12px; background: #F59E0B; color: #1F2937; display: grid; place-items: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.promo-lbl { margin-top: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: .2em; color: rgba(247,241,229,.7); }
+.promo-colon { font-family: ui-monospace, monospace; font-size: 26px; font-weight: 800; color: #F59E0B; padding-top: 16px; }
+.btn-promo { background: #F59E0B; color: #1F2937; border: 0; border-radius: 999px; padding: 14px 30px; font-weight: 800; font-size: 14.5px; text-decoration: none; display: inline-flex; align-items: center; }
+.btn-promo:hover { background: #D97706; color: #fff; }
+
+.new-section { background: hsl(var(--background)); padding: 0 60px 96px; }
+.new-track { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1024px) { .new-track { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .new-track { grid-template-columns: 1fr; } }
+.new-card { min-width: 0; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 18px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+.new-card img { width: 100%; height: auto; display: block; }
+.new-badge { position: absolute; top: 12px; left: 12px; background: hsl(var(--accent-pink)); color: hsl(340 45% 32%); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.new-body { padding: 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.new-body h3 { font-size: 19px; }
+.new-body p { margin: 0; font-size: 13.5px; font-weight: 300; color: hsl(var(--muted-foreground)); }
+.new-body .btn-primary { margin-top: auto; }
+
+.news-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; max-width: 540px; }
+.news-form input {
+  flex: 1; min-width: 220px; padding: 13px 20px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; outline: none; font-size: 14.5px;
+}
+.news-form input::placeholder { color: rgba(247,241,229,.6); }
+.news-form input:focus { border-color: hsl(var(--accent-pink)); }
+.news-fine { font-size: 12.5px; color: rgba(247,241,229,.65); margin: 10px 0 0; font-weight: 300; }
+.news-ok { margin-top: 26px; font-weight: 700; color: hsl(var(--accent-pink)); }
+
+.pay-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 20px; }
+.pay-badges span { border: 1px solid rgba(255,255,255,.35); color: rgba(247,241,229,.88); border-radius: 8px; padding: 6px 13px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+
+@media (max-width: 900px) {
+  .cat-section { padding: 64px 20px 0; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .promo-banner { margin: 0 20px 64px; padding: 34px 24px; }
+  .new-section { padding: 0 20px 64px; }
+  .announce-bar { font-size: 12px; padding: 0 44px 0 16px; }
+}
+@media (max-width: 560px) {
+  .cat-tile .cat-name { font-size: 16px; }
+  .promo-box { width: 52px; height: 52px; font-size: 21px; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce-bar" id="announceBar">
+  <span>Free standard shipping on every order · <a href="/deals">Flash deals live now</a></span>
+  <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss announcement">×</button>
+</div>
+
+<!-- Section 1: Sticky Navbar -->
+<header class="navbar">
+  <a href="#top" class="brand">
+    <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+    <span class="brand-name">Camdev Pro</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation">
+    <span class="nav-item">
+      <a href="#products" aria-haspopup="true">Products</a>
+      <span class="mega-menu" role="menu" aria-label="Product categories">
+        <span>
+          <h4>Shop by need</h4>
+          <button type="button" class="mega-link" data-mega-filter="Sexual Wellness">Sexual Wellness</button>
+          <button type="button" class="mega-link" data-mega-filter="Immunity">Immunity</button>
+          <button type="button" class="mega-link" data-mega-filter="Stamina &amp; Immunity">Stamina &amp; Immunity</button>
+          <button type="button" class="mega-link" data-mega-filter="all">All Products</button>
+        </span>
+        <span>
+          <h4>Featured</h4>
+          <a href="#products">CAMDEV PRO · 20 Capsules</a>
+          <a href="#products">KIRAN PLUS</a>
+          <a href="#products">ALFA PLUS · 30 Capsules</a>
+        </span>
+        <span>
+          <h4>Explore</h4>
+          <a href="#about">Meet the Botanicals</a>
+          <a href="/deals">Flash Deals</a>
+          <a href="/account">My Account</a>
+        </span>
+      </span>
+    </span>
+  </nav>
+
+  <div class="nav-actions">
+    <form class="nav-search" id="navSearchForm" role="search">
+      <button type="button" class="bag-btn nav-search-toggle" id="navSearchToggle" aria-label="Search products" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <input id="navSearch" type="search" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+    </form>
+    <a class="bag-btn nav-icon-btn" href="/wishlist" aria-label="Your wishlist">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span class="nav-badge" id="wishCount" hidden>0</span>
+    </a>
+    <a class="bag-btn" href="/account" style="text-decoration:none">Account</a>
+    <span class="cart-wrap">
+      <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open bag">
+        <span>Bag</span>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <span class="mini-cart" id="miniCartPreview" aria-hidden="true"></span>
+    </span>
+    <a class="nav-cta" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <button type="button" class="hamburger" id="openMenuBtn" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="brand">
+        <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+        <span class="brand-name">Camdev Pro</span>
+      </span>
+      <button type="button" class="close-btn" id="closeMenuBtn" aria-label="Close menu">×</button>
+    </div>
+    <div class="mobile-menu-links" id="mobileLinks">
+      <a href="/account">My Account</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <a class="btn-primary" style="width:100%" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+</div>
+
+<main id="top">
+<!-- Section 2: Split Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag hero-anim d-1">
+      <span class="accent-line shown" aria-hidden="true"></span>
+      <span>Ayurvedic &amp; Herbal Wellness Storefront</span>
+    </div>
+
+    <h1>
+      <span class="hero-word d-w1">Nature's herbs.</span>
+      <span class="hero-word d-w2">Your <em>vitality.</em></span>
+      <span class="hero-word d-w3">Every day.</span>
+    </h1>
+
+    <p class="hero-sub hero-anim d-sub">
+      Explore CAMDEV PRO, KIRAN PLUS, and ALFA PLUS — herbal wellness formulations designed to support sexual wellness, daily immunity, vigour, and stamina.
+    </p>
+
+    <div class="hero-ctas hero-anim d-cta">
+      <a class="btn-primary" href="#products">Explore all 3 products</a>
+      <a class="btn-ghost" href="#about">Meet the botanicals</a>
+    </div>
+
+    <div class="hero-trust hero-anim d-stats">
+      <span>3 wellness formulas</span>
+      <span>6 botanicals in ALFA PLUS</span>
+      <span>20 / 30 capsule packs</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image">
+      <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="eager" decoding="async" draggable="false">
+      <div class="hero-thumbs" aria-hidden="true">
+        <img src="/images/camdev-pro/product-bottle.jpg" alt="" width="419" height="375" loading="lazy" decoding="async" draggable="false">
+        <img src="/images/kiran-plus/product-box-sachet.jpg" alt="" width="600" height="531" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="brand-strip" aria-label="Collection highlights">
+  <div class="brand-strip-inner">
+    <span>Camdev Pro · 20 Capsules</span>
+    <span>Kiran Plus</span>
+    <span>Alfa Plus · 30 Capsules</span>
+    <span>Six Botanicals</span>
+  </div>
+</div>
+
+<!-- Category grid -->
+<section class="cat-section reveal" id="categories" aria-labelledby="catTitle">
+  <div class="promise-head">
+    <div class="tag-eyebrow">Shop by category</div>
+    <h2 id="catTitle">Browse by need</h2>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-tile" href="#products" data-mega-filter="Sexual Wellness">
+      <img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Sexual Wellness</span><span class="cat-sub">CAMDEV PRO · 20 Capsules</span></span>
+    </a>
+    <a class="cat-tile" href="#products" data-mega-filter="Immunity">
+      <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Immunity</span><span class="cat-sub">KIRAN PLUS · General Wellness</span></span>
+    </a>
+    <a class="cat-tile" href="#products" data-mega-filter="Stamina &amp; Immunity">
+      <img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Stamina &amp; Immunity</span><span class="cat-sub">ALFA PLUS · 30 Capsules</span></span>
+    </a>
+    <a class="cat-tile" href="#about">
+      <img src="/images/about/ashwagandha-cinematic.jpg" alt="Ashwagandha roots with fresh green leaves on a stone surface" width="1200" height="670" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Botanicals</span><span class="cat-sub">Six key botanicals in ALFA PLUS</span></span>
+    </a>
+    <a class="cat-tile" href="#products" data-mega-filter="all">
+      <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Capsule Packs</span><span class="cat-sub">20 &amp; 30 capsule packs</span></span>
+    </a>
+    <a class="cat-tile" href="/deals">
+      <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="lazy" decoding="async">
+      <span class="cat-label"><span class="cat-name">Flash Deals</span><span class="cat-sub">Limited-time offers, ends tonight</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- Build your box -->
+<section class="routes-section reveal" aria-label="Choose your pack">
+  <div class="routes-head">
+    <div class="tag-eyebrow">Choose your pack</div>
+    <h2>Build your box</h2>
+    <p>Three targeted formulations — with exact pack sizes and direct WhatsApp enquiry or bag checkout.</p>
+  </div>
+  <div class="routes-grid">
+    <a class="route-card" href="#products">
+      <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="lazy" decoding="async">
+      <div class="route-body">
+        <span class="route-pack">20 Capsules</span>
+        <h3>CAMDEV PRO</h3>
+        <p>Marketed for male and female sexual wellness. Intended to promote sexual health and vitality.</p>
+        <span class="route-go">View details</span>
+      </div>
+    </a>
+    <a class="route-card" href="#products">
+      <img src="/images/kiran-plus/product-box-sachet.jpg" alt="KIRAN PLUS health and immunity enhancer box with a sachet" width="600" height="531" loading="lazy" decoding="async">
+      <div class="route-body">
+        <span class="route-pack">General Wellness</span>
+        <h3>KIRAN PLUS</h3>
+        <p>Marketed as a general health and immunity supplement. Supports vigour, vitality and stamina.</p>
+        <span class="route-go">View details</span>
+      </div>
+    </a>
+    <a class="route-card" href="#products">
+      <img src="/images/alfa-plus/product.jpg" alt="ALFA PLUS capsules box and bottle with golden capsules" width="1000" height="667" loading="lazy" decoding="async">
+      <div class="route-body">
+        <span class="route-pack">30 Capsules</span>
+        <h3>ALFA PLUS</h3>
+        <p>Marketed for improving vigour and stamina, supporting physical power and vitality.</p>
+        <span class="route-go">View details</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Section 5: Products / Collection -->
+<section class="services-section reveal" id="products">
+  <div class="services-head">
+    <div>
+      <div class="accent-line" aria-hidden="true"></div>
+      <div class="tag-eyebrow">Our Collection</div>
+      <h2>Choose your <em>formula.</em></h2>
+    </div>
+    <p>Every product below includes its exact pack size, intended wellness focus, and direct WhatsApp enquiry or bag checkout.</p>
+  </div>
+
+  <div class="featured-toolbar">
+    <button type="button" class="text-link" id="viewAllBtn" style="background:none;border:0;cursor:pointer;font:inherit">View All Products →</button>
+    <div class="featured-controls">
+      <button type="button" class="arrow-btn" id="featPrev" aria-label="Scroll products left">←</button>
+      <button type="button" class="arrow-btn" id="featNext" aria-label="Scroll products right">→</button>
+    </div>
+  </div>
+  <div class="catalog-controls">
+    <input class="search-input" id="searchInput" placeholder="Search products, pack size, or Ashwagandha, Shilajit...">
+    <div class="filter-pills" id="filterPills"></div>
+  </div>
+
+  <div class="cards-grid" id="productGrid"></div>
+</section>
+
+<!-- Promotional banner -->
+<section class="promo-banner reveal" aria-label="Limited time offer">
+  <div class="promo-inner">
+    <div>
+      <div class="tag-eyebrow">Wellness offers</div>
+      <h2>Curated wellness packs — <em>save on combos</em></h2>
+      <p>Explore bundle offers for CAMDEV PRO (20 capsules), KIRAN PLUS, and ALFA PLUS (30 capsules). Confirm bundle availability directly via WhatsApp.</p>
+    </div>
+    <div class="promo-count" role="timer" aria-label="Time left in flash sale">
+      <div class="pc-item"><div class="promo-box" id="promoH">00</div><div class="promo-lbl">HRS</div></div>
+      <div class="promo-colon" aria-hidden="true">:</div>
+      <div class="pc-item"><div class="promo-box" id="promoM">00</div><div class="promo-lbl">MIN</div></div>
+      <div class="promo-colon" aria-hidden="true">:</div>
+      <div class="pc-item"><div class="promo-box" id="promoS">00</div><div class="promo-lbl">SEC</div></div>
+    </div>
+    <a class="btn-promo" href="/deals">Shop the Sale</a>
+  </div>
+</section>
+
+<!-- New arrivals -->
+<section class="new-section reveal" aria-labelledby="newTitle">
+  <div class="promise-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+    <div>
+      <div class="tag-eyebrow">New arrivals</div>
+      <h2 id="newTitle" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:.98">Fresh in the shop</h2>
+    </div>
+    <a class="btn-primary" href="#products">Shop New Arrivals</a>
+  </div>
+  <div class="new-track" id="newTrack">
+    <article class="new-card">
+      <img src="/images/camdev-pro/sunrise-benefits.jpg" alt="CAMDEV PRO — a complete solution for strength, stamina and vitality" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="new-badge">New</span>
+      <div class="new-body">
+        <h3>CAMDEV PRO</h3>
+        <p>20 capsules · Male &amp; female sexual wellness</p>
+        <button type="button" class="btn-primary btn-small" data-open-new="camdev-pro" style="margin-top:14px">View Product</button>
+      </div>
+    </article>
+    <article class="new-card">
+      <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="new-badge">New</span>
+      <div class="new-body">
+        <h3>KIRAN PLUS</h3>
+        <p>General health &amp; immunity supplement</p>
+        <button type="button" class="btn-primary btn-small" data-open-new="kiran-plus" style="margin-top:14px">View Product</button>
+      </div>
+    </article>
+    <article class="new-card">
+      <img src="/images/alfa-plus/lifestyle.jpg" alt="Man holding ALFA PLUS capsules — natural care for a healthier life" width="1000" height="667" loading="lazy" decoding="async">
+      <span class="new-badge">New</span>
+      <div class="new-body">
+        <h3>ALFA PLUS</h3>
+        <p>30 capsules · Vigour, stamina, power &amp; immunity</p>
+        <button type="button" class="btn-primary btn-small" data-open-new="alfa-plus" style="margin-top:14px">View Product</button>
+      </div>
+    </article>
+    <article class="new-card">
+      <img src="/images/about/guduchi-cinematic.jpg" alt="Guduchi stems and heart-shaped leaves with dew drops" width="1200" height="670" loading="lazy" decoding="async">
+      <span class="new-badge">New</span>
+      <div class="new-body">
+        <h3>Botanicals</h3>
+        <p>Six key botanicals inside ALFA PLUS</p>
+        <a class="btn-primary btn-small" href="#about" style="margin-top:14px;text-decoration:none">Explore Botanicals</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Brand promises -->
+<section class="promise-section reveal" aria-label="Our promise">
+  <div class="promise-head">
+    <div class="tag-eyebrow">Our promise</div>
+    <h2>Clear details, direct support</h2>
+  </div>
+  <div class="promise-grid">
+    <div class="promise-card">
+      <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+      <h3>Exact pack sizes</h3>
+      <p>Every product includes its exact pack size, intended wellness focus, and direct WhatsApp enquiry or bag checkout.</p>
+    </div>
+    <div class="promise-card">
+      <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      <h3>Clear ingredient information</h3>
+      <p>Straightforward ingredient information for every formulation, including the six key botanicals in ALFA PLUS.</p>
+    </div>
+    <div class="promise-card">
+      <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+      <h3>Direct WhatsApp support</h3>
+      <p>Direct support on WhatsApp at +91 97797 18814 to confirm product details and delivery before you order.</p>
+    </div>
+    <div class="promise-card">
+      <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+      <h3>Three targeted formulas</h3>
+      <p>Sexual wellness, general health and immunity, or vigour and physical stamina — three targeted formulations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: About Camdev Pro -->
+<section class="about-section reveal" id="about">
+  <div class="about-photo" id="aboutCarousel" role="region" aria-roledescription="carousel" aria-label="Six key botanicals">
+    <figure class="about-slide is-active" data-name="Triphala" data-part="Fruit" aria-roledescription="slide" aria-label="1 of 6: Triphala">
+      <img src="/images/about/triphala-cinematic.jpg" alt="Triphala fruits and seeds in a stone bowl on dark wood" width="1200" height="670" loading="eager" decoding="async" draggable="false">
+    </figure>
+    <figure class="about-slide" data-name="Ashwagandha" data-part="Root" aria-roledescription="slide" aria-label="2 of 6: Ashwagandha" aria-hidden="true">
+      <img src="/images/about/ashwagandha-cinematic.jpg" alt="Ashwagandha roots with fresh green leaves on a stone surface" width="1200" height="670" loading="lazy" decoding="async" draggable="false">
+    </figure>
+    <figure class="about-slide" data-name="Dalchini" data-part="Bark" aria-roledescription="slide" aria-label="3 of 6: Dalchini" aria-hidden="true">
+      <img src="/images/about/dalchini-cinematic.jpg" alt="Cinnamon bark quills and ground cinnamon on dark wood" width="1200" height="670" loading="lazy" decoding="async" draggable="false">
+    </figure>
+    <figure class="about-slide" data-name="Guduchi" data-part="Stem" aria-roledescription="slide" aria-label="4 of 6: Guduchi" aria-hidden="true">
+      <img src="/images/about/guduchi-cinematic.jpg" alt="Guduchi stems and heart-shaped leaves with dew drops" width="1200" height="670" loading="lazy" decoding="async" draggable="false">
+    </figure>
+    <figure class="about-slide" data-name="Kaunch Beej" data-part="Seed" aria-roledescription="slide" aria-label="5 of 6: Kaunch Beej" aria-hidden="true">
+      <img src="/images/about/kaunch-beej-cinematic.jpg" alt="Kaunch Beej seeds piled on a dark stone surface" width="1200" height="670" loading="lazy" decoding="async" draggable="false">
+    </figure>
+    <figure class="about-slide" data-name="Shilajit" data-part="Resin" aria-roledescription="slide" aria-label="6 of 6: Shilajit" aria-hidden="true">
+      <img src="/images/about/shilajit-cinematic.jpg" alt="Shilajit resin rock with smaller pieces on a rocky surface" width="1200" height="670" loading="lazy" decoding="async" draggable="false">
+    </figure>
+
+    <div class="about-caption">
+      <strong id="aboutName">Triphala</strong>
+      <span id="aboutPart">Fruit</span>
+    </div>
+
+    <p class="sr-only" id="aboutLive" aria-live="polite"></p>
+  </div>
+
+  <div class="about-copy">
+    <div class="accent-line" aria-hidden="true"></div>
+    <div class="tag-eyebrow" style="margin:0">About Camdev Pro</div>
+    <h2>Botanical care built for <em>everyday balance.</em></h2>
+    <p>Camdev Pro brings together three targeted formulations — CAMDEV PRO, KIRAN PLUS, and ALFA PLUS — presented with clear pack sizes, straightforward ingredient information, and direct customer support.</p>
+    <p>Whether you are looking at sexual wellness, general health and immunity, or vigour and physical stamina, our team is available directly on WhatsApp at +91 97797 18814 to confirm product details and delivery before you order.</p>
+
+    <div class="chips-row">
+      <span class="chip">CAMDEV PRO · 20 Capsules</span>
+      <span class="chip">KIRAN PLUS · General Wellness</span>
+      <span class="chip">ALFA PLUS · 30 Capsules</span>
+      <span class="chip">Ashwagandha · Shilajit</span>
+      <span class="chip">WhatsApp +91 97797 18814</span>
+    </div>
+
+    <a class="about-link" href="#products">View all 3 products →</a>
+  </div>
+</section>
+
+<!-- Story band -->
+<section class="story-band reveal" aria-label="Botanical care">
+  <img src="/images/about/guduchi-cinematic.jpg" alt="Guduchi stems and heart-shaped leaves with dew drops" width="1200" height="670" loading="lazy" decoding="async">
+  <div class="story-inner">
+    <div class="tag-eyebrow">Botanical care</div>
+    <h2>Botanical care built for everyday balance.</h2>
+    <p>Camdev Pro brings together three targeted formulations — CAMDEV PRO, KIRAN PLUS, and ALFA PLUS.</p>
+  </div>
+</section>
+
+<!-- Formula cards -->
+<section class="formula-section reveal" aria-label="What each formula is for">
+  <div class="formula-head">
+    <div class="tag-eyebrow">Three targeted formulations</div>
+    <h2>What each formula is for</h2>
+  </div>
+  <div class="formula-grid">
+    <div class="formula-card">
+      <p class="formula-text">Marketed for male and female sexual wellness, with packaging featuring male and female symbols. Intended to promote sexual health and vitality.</p>
+      <div class="formula-name">CAMDEV PRO</div>
+      <div class="formula-pack">20 Capsules</div>
+    </div>
+    <div class="formula-card">
+      <p class="formula-text">Marketed as a general health and immunity supplement. Supports vigour, vitality and stamina, intended for general wellness.</p>
+      <div class="formula-name">KIRAN PLUS</div>
+      <div class="formula-pack">General Wellness</div>
+    </div>
+    <div class="formula-card">
+      <p class="formula-text">Marketed for improving vigour and stamina, supporting physical power and vitality, and supporting immunity.</p>
+      <div class="formula-name">ALFA PLUS</div>
+      <div class="formula-pack">30 Capsules</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: FAQ -->
+<section class="faq-section reveal" id="faq">
+  <div class="faq-left">
+    <div class="accent-line" aria-hidden="true"></div>
+    <h2>Questions, <em>answered.</em></h2>
+    <p>Everything you need to know about CAMDEV PRO, KIRAN PLUS, ALFA PLUS, and how to place an order.</p>
+    <a class="btn-primary" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener">Ask on WhatsApp →</a>
+  </div>
+
+  <div class="faq-list" id="faqList">
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false"><span>What products are in the Camdev Pro collection?</span><span class="faq-icon">+</span></button>
+      <div class="faq-panel"><p>Our collection features 3 products: CAMDEV PRO (20 capsules, marketed for male and female sexual wellness), KIRAN PLUS (marketed as a general health and immunity supplement supporting vigour, vitality and stamina), and ALFA PLUS (30 capsules, marketed for vigour, stamina, physical power, vitality, and immunity).</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false"><span>What are the 6 key ingredients in ALFA PLUS?</span><span class="faq-icon">+</span></button>
+      <div class="faq-panel"><p>ALFA PLUS (30 capsules) includes Ashwagandha, Triphala, Guduchi, Kaunch Beej, Shilajit, and Dalchini — each supporting areas like stress management, digestion, antioxidant wellness, vitality, stamina, and blood sugar regulation.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false"><span>What are the pack sizes?</span><span class="faq-icon">+</span></button>
+      <div class="faq-panel"><p>CAMDEV PRO comes in a pack size of 20 capsules, and ALFA PLUS comes in a pack size of 30 capsules. Contact our team on WhatsApp for KIRAN PLUS pack options and current pricing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false"><span>How do I place an order?</span><span class="faq-icon">+</span></button>
+      <div class="faq-panel"><p>Add your selected products to the Bag and click "Order via WhatsApp" to send a pre-filled enquiry to +91 97797 18814, or use Razorpay online checkout once prices are configured.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false"><span>Are herbal products suitable for everyone?</span><span class="faq-icon">+</span></button>
+      <div class="faq-panel"><p>Suitability varies by individual. Consult a qualified healthcare professional before use, especially if pregnant, breastfeeding, taking medication, or managing a medical condition.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 9: CTA Banner -->
+<section class="cta-banner reveal" id="contact">
+  <div class="cta-inner">
+    <div class="cta-copy">
+      <h2>Ready to explore <em>our collection?</em></h2>
+      <p>Message our team on WhatsApp at +91 97797 18814 for product details, pricing, and delivery, or review your selected items in your Bag.</p>
+      <div class="cta-btns">
+        <a class="btn-white" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20order%20your%20products." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <button type="button" class="btn-outline-white" id="ctaOpenBagBtn">Open Your Bag →</button>
+      </div>
+      <div class="cta-trust">
+        <span>20 &amp; 30 Capsule Packs</span>
+        <span>·</span>
+        <span>6 Key Botanicals</span>
+        <span>·</span>
+        <span>Direct WhatsApp Support</span>
+        <span>·</span>
+        <span>INR Storefront</span>
+      </div>
+      <h3 style="font-size:20px;margin-top:30px">Join our newsletter</h3>
+      <p style="margin:8px 0 0;font-weight:300;color:rgba(247,241,229,.8);font-size:14.5px">Get product updates and flash-sale alerts before they go live.</p>
+      <form class="news-form" id="newsForm" novalidate>
+        <label for="newsEmail" class="sr-only">Email address</label>
+        <input id="newsEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn-white" type="submit">Subscribe</button>
+      </form>
+      <p class="news-fine" id="newsFine">No spam — only product updates and offers. Unsubscribe anytime.</p>
+      <p class="news-ok" id="newsOk" hidden>You're on the list — watch your inbox for deals and product updates.</p>
+    </div>
+    <div class="cta-media">
+      <img src="/images/kiran-plus/stronger-immunity-lifestyle.jpg" alt="Woman holding a KIRAN PLUS sachet — stronger immunity, healthier you" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Section 10: Footer -->
+<footer class="site-footer">
+  <div class="footer-mega"><img class="footer-logo-img" src="/images/logo.png" alt="Camdev Pro — Natural Herbs"></div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+        <span>Camdev Pro</span>
+      </div>
+      <p class="footer-desc">Herbal wellness formulations featuring CAMDEV PRO, KIRAN PLUS, and ALFA PLUS with transparent botanical details.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Products</h4>
+      <div class="footer-links">
+        <a href="#products">CAMDEV PRO (20 Caps)</a>
+        <a href="#products">KIRAN PLUS</a>
+        <a href="#products">ALFA PLUS (30 Caps)</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <div class="footer-links">
+        <a href="#products">Collection</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact</a>
+        <a href="/track">Track Your Order</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-links">
+        <a href="https://wa.me/919779718814" target="_blank" rel="noopener">+91 97797 18814</a>
+        <a href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+        <a href="#contact">Order Support</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pay-badges" aria-label="Accepted payment methods">
+    <span>Razorpay</span><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>WhatsApp Order</span>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Camdev Pro. All rights reserved.</span>
+    <span><a href="#about" style="color:inherit">About</a> · <a href="#faq" style="color:inherit">FAQs</a> · <a href="#contact" style="color:inherit">Contact</a> · <a href="/account" style="color:inherit">My Account</a> · <a href="/checkout" style="color:inherit">Checkout</a></span>
+    <span>Herbal products are not substitutes for medical diagnosis, treatment or prescribed medication.</span>
+  </div>
+</footer>
+
+<!-- Bag Drawer & Checkout Modal -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h2>Your Bag</h2>
+    <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close bag">×</button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <strong id="cartTotal" style="font-size:15px;display:block;margin-bottom:8px">Total: To be confirmed</strong>
+    <button type="button" class="btn-primary" id="waCheckoutBtn">Order via WhatsApp</button>
+    <button type="button" class="btn-ghost" id="rpCheckoutBtn">Pay Online with Razorpay</button>
+    <a class="btn-ghost" href="/checkout" style="text-decoration:none;text-align:center">Multi-step Checkout →</a>
+    <p class="notice">Online payment is available once product prices are configured. Delivery charges and final totals are confirmed at checkout.</p>
+  </div>
+</aside>
+
+<div class="modal" id="customerModal">
+  <div class="modal-box">
+    <button type="button" class="close-btn" style="float:right" id="closeCustomerBtn" aria-label="Close">×</button>
+    <h3>Checkout Details</h3>
+    <p class="notice">Enter your details to continue to secure Razorpay checkout.</p>
+    <label for="customerName">Full name</label>
+    <input id="customerName" autocomplete="name" required>
+    <label for="customerEmail">Email</label>
+    <input id="customerEmail" type="email" autocomplete="email" required>
+    <label for="customerPhone">Phone</label>
+    <input id="customerPhone" type="tel" autocomplete="tel" required>
+    <button type="button" class="btn-primary" style="width:100%;margin-top:18px" id="startPaymentBtn">Continue to Payment →</button>
+  </div>
+</div>
+
+<div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="product-modal-box">
+    <div class="pm-drag-handle" id="pmDragHandle" aria-hidden="true"><span></span></div>
+    <button type="button" class="product-modal-close" id="pmClose" aria-label="Close product details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <div class="pm-gallery">
+      <div class="pm-stage">
+        <img id="pmImage" src="" alt="">
+        <span class="pm-count" id="pmCount">1 / 1</span>
+        <button type="button" class="pm-nav prev" id="pmPrev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="pm-nav next" id="pmNext" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="pm-thumbs" id="pmThumbs" aria-label="Product images"></div>
+    </div>
+
+    <div class="pm-info">
+      <p class="pm-brand"><a href="/">Camdev Pro</a></p>
+      <p class="pm-cat" id="pmCat"></p>
+      <h2 class="pm-title" id="pmTitle"></h2>
+      <p class="pm-tagline" id="pmTagline"></p>
+      <div class="pm-rating" id="pmRatingRow">
+        <span class="pm-skeleton" id="pmRatingSkeleton" aria-hidden="true"></span>
+        <span class="pm-stars" id="pmStars" aria-hidden="true"></span>
+        <a class="pm-rating-link" id="pmRatingLink" href="#"></a>
+      </div>
+      <div class="pm-price-row">
+        <span class="pm-price" id="pmPrice"></span>
+        <span class="pm-pack" id="pmPack"></span>
+      </div>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-meta-rows">
+        <span><span class="stock-dot" aria-hidden="true"></span><strong>In stock</strong></span>
+        <span>Estimated delivery <strong id="pmEst"></strong> · Free standard shipping</span>
+        <span>Returns: message us on WhatsApp to arrange</span>
+      </div>
+      <div id="pmPackWrap">
+        <p class="pm-label">Pack size</p>
+        <div class="pm-pack-row" id="pmPackOptions"></div>
+      </div>
+
+      <div id="pmDetailsWrap">
+        <p class="pm-label">Product details</p>
+        <ul class="pm-list" id="pmList"></ul>
+      </div>
+
+      <div id="pmIngredientsWrap" hidden>
+        <p class="pm-label">Key ingredients</p>
+        <div class="pm-ing-chips" id="pmIngredients"></div>
+      </div>
+
+      <div class="pm-success" id="pmSuccess" hidden>
+        <span>✓ Added to cart!</span>
+        <button type="button" id="pmViewBag">View Cart</button>
+        <button type="button" id="pmContinue">Continue Shopping</button>
+      </div>
+      <div class="pm-actions">
+        <div class="pm-buy-row">
+          <span class="pm-qty" aria-label="Quantity">
+            <button type="button" id="pmQtyMinus" aria-label="Decrease quantity">−</button>
+            <input id="pmQtyInput" type="number" min="1" max="20" value="1" aria-label="Quantity">
+            <button type="button" id="pmQtyPlus" aria-label="Increase quantity">+</button>
+          </span>
+          <button type="button" class="btn-primary" id="pmAdd">Add to Bag</button>
+        </div>
+        <button type="button" class="btn-ghost" id="pmAsk">
+          Enquire on WhatsApp
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </button>
+        <a class="btn-ghost" id="pmFullLink" href="#" style="text-decoration:none;text-align:center">Full Product Page →</a>
+        <p class="pm-note">Final price, availability and delivery are confirmed before dispatch.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const WA_NUMBER = "919779718814";
+let products = [];
+const CART_KEY = "camdev_cart_v1";
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(raw)
+      ? raw.filter((x) => x && typeof x.id === "string").map((x) => ({ id: x.id, quantity: Math.max(1, Number(x.quantity) || 1) }))
+      : [];
+  } catch { return []; }
+}
+function persistCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+}
+let cart = loadCart();
+let activeFilter = "all";
+let config = {};
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(paise / 100);
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function init() {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  try {
+    const [pRes, cRes] = await Promise.all([fetch("/api/products"), fetch("/api/config")]);
+    if (!pRes.ok || !cRes.ok) throw new Error("Unable to load store data");
+    products = await pRes.json();
+    config = await cRes.json();
+    renderFilters();
+    renderProducts();
+    cart = cart.filter((x) => products.some((p) => p.id === x.id));
+    persistCart();
+    renderCart();
+  } catch {
+    toast("Store connection issue. Please refresh the page.");
+  }
+}
+
+function renderFilters() {
+  const cats = ["all", ...new Set(products.map((p) => p.category))];
+  document.getElementById("filterPills").innerHTML = cats.map((cat) => `
+    <button type="button" class="filter-pill ${activeFilter === cat ? "active" : ""}" data-filter="${esc(cat)}">
+      ${cat === "all" ? "All Products" : esc(cat)}
+    </button>
+  `).join("");
+}
+
+document.getElementById("filterPills").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter));
+  renderProducts();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+function renderProducts() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = products.filter((p) => {
+    const catMatch = activeFilter === "all" || p.category === activeFilter;
+    if (!catMatch) return false;
+    if (!q) return true;
+    const hay = [
+      p.name, p.category, p.tagline, p.packSize, p.description,
+      ...(p.details || []),
+      ...((p.ingredients || []).flatMap((i) => [i.name, i.benefits]))
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  // Keep CAMDEV PRO centered or featured when viewing all 3
+  const ordered = activeFilter === "all" && !q
+    ? ["kiran-plus", "camdev-pro", "alfa-plus"].map((id) => list.find((p) => p.id === id)).filter(Boolean)
+    : list;
+
+  const grid = document.getElementById("productGrid");
+  if (!ordered.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;color:hsl(var(--muted-foreground))">No matching products found.</p>';
+    return;
+  }
+
+  grid.innerHTML = ordered.map((p) => {
+    const isFeatured = p.id === "camdev-pro";
+    const items = (p.details && p.details.length) ? p.details : [p.description];
+    const gallery = getGallery(p);
+    const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    return `
+      <article class="service-card ${isFeatured ? "featured" : ""}">
+        <button type="button" class="card-photo" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)} details${gallery.length > 1 ? ` and ${gallery.length} photos` : ""}">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+          ${gallery.length > 1 ? `<span class="card-photo-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5a2 2 0 0 0-2.8 0L6 20"/></svg>${gallery.length} photos</span>` : ""}
+          <span class="card-photo-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            View details
+          </span>
+        </button>
+        ${isFeatured ? '<span class="pop-badge">Flagship · 20 Capsules</span>' : ""}
+        <div class="card-cat">${esc(p.category)}${p.tagline ? ` · ${esc(p.tagline)}` : ""}</div>
+        <h3><button type="button" class="card-title-btn" data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
+        <p class="service-desc">${esc(p.description)}</p>
+        <ul class="check-list">
+          ${items.map((d) => `<li>${checkSvg}<span>${esc(d)}</span></li>`).join("")}
+        </ul>
+        <div class="card-footer">
+          <div class="card-price-row">
+            <span class="card-price">${p.priceConfigured ? money(p.pricePaise) : "Price on request"}</span>
+            <span class="card-pack">${p.packSize ? esc(p.packSize) : "Wellness Pack"}</span>
+          </div>
+          <div class="card-cta-row">
+            <button type="button" class="btn-primary" style="flex:1" data-add="${esc(p.id)}">Add to Bag</button>
+            <button type="button" class="card-link" data-ask="${esc(p.id)}">Enquire →</button>
+            <a class="card-link" href="/product/${esc(p.id)}" style="text-decoration:none">Full details →</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function getGallery(p) {
+  const fallback = [{ src: p.image, alt: p.name, label: "" }];
+  const gallery = Array.isArray(p.gallery) ? p.gallery.filter((item) => item && item.src) : [];
+  return gallery.length ? gallery : fallback;
+}
+
+document.getElementById("productGrid").addEventListener("click", (e) => {
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) {
+    addToCart(addBtn.dataset.add);
+    return;
+  }
+  const askBtn = e.target.closest("[data-ask]");
+  if (askBtn) {
+    const p = products.find((x) => x.id === askBtn.dataset.ask);
+    if (!p) return;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Camdev Pro, please share details and price for ${p.name}${p.packSize ? ` (${p.packSize})` : ""}`)}`, "_blank", "noopener");
+    return;
+  }
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) {
+    openProduct(openBtn.dataset.open);
+    return;
+  }
+  const card = e.target.closest(".service-card");
+  if (card) {
+    const titleBtn = card.querySelector("[data-open]");
+    if (titleBtn) openProduct(titleBtn.dataset.open);
+  }
+});
+
+/* ---------- Product detail modal ---------- */
+const productModal = document.getElementById("productModal");
+const pmImage = document.getElementById("pmImage");
+const pmCount = document.getElementById("pmCount");
+const pmThumbs = document.getElementById("pmThumbs");
+const pmCheckSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+let pmProduct = null;
+let pmQty = 1;
+let pmIndex = 0;
+let pmLastFocus = null;
+
+function showPmImage(index) {
+  if (!pmProduct) return;
+  const gallery = getGallery(pmProduct);
+  if (!gallery.length) return;
+  pmIndex = (index + gallery.length) % gallery.length;
+  const item = gallery[pmIndex];
+  const stage = document.querySelector(".pm-stage");
+  stage?.classList.add("is-loading");
+  pmImage.onload = () => stage?.classList.remove("is-loading");
+  pmImage.onerror = () => stage?.classList.remove("is-loading");
+  pmImage.src = item.src;
+  pmImage.alt = item.alt || pmProduct.name;
+  pmCount.textContent = `${pmIndex + 1} / ${gallery.length}`;
+  pmCount.hidden = gallery.length < 2;
+  pmThumbs.querySelectorAll("[data-pm-index]").forEach((btn, i) => {
+    btn.setAttribute("aria-current", String(i === pmIndex));
+  });
+  if (gallery.length > 1) {
+    [1, -1].forEach((offset) => {
+      const src = gallery[(pmIndex + offset + gallery.length) % gallery.length].src;
+      const preload = new Image();
+      preload.src = src;
+    });
+  }
+}
+
+function openProduct(id) {
+  const p = products.find((x) => x.id === id);
+  if (!p) return;
+  pmProduct = p;
+  pmIndex = 0;
+  pmLastFocus = document.activeElement;
+
+  const gallery = getGallery(p);
+  const details = Array.isArray(p.details) ? p.details : [];
+  const ingredients = Array.isArray(p.ingredients) ? p.ingredients : [];
+
+  document.getElementById("pmCat").textContent = p.category + (p.tagline ? ` · ${p.tagline}` : "");
+  document.getElementById("pmTitle").textContent = p.name;
+  document.getElementById("pmTagline").textContent = p.tagline || "";
+  document.getElementById("pmPrice").textContent = p.priceConfigured ? money(p.pricePaise) : "Price on request";
+  document.getElementById("pmPack").textContent = p.packSize || "Wellness Pack";
+  document.getElementById("pmDesc").textContent = p.description;
+  document.getElementById("pmFullLink").href = `/product/${encodeURIComponent(p.id)}`;
+  // Quick-view extras: quantity reset, success bar hidden, pack pill, delivery estimate, rating skeleton
+  pmQty = 1;
+  document.getElementById("pmQtyInput").value = "1";
+  document.getElementById("pmSuccess").hidden = true;
+  const addBtn = document.getElementById("pmAdd");
+  addBtn.textContent = "Add to Bag";
+  addBtn.disabled = false;
+  document.getElementById("pmPackOptions").innerHTML = `<button type="button" class="pm-pack-pill" aria-pressed="true">${esc(p.packSize || "Wellness Pack")}</button>`;
+  const estFrom = new Date(); estFrom.setDate(estFrom.getDate() + 5);
+  const estTo = new Date(); estTo.setDate(estTo.getDate() + 7);
+  const fmtDay = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  document.getElementById("pmEst").textContent = `${fmtDay(estFrom)} – ${fmtDay(estTo)}`;
+  const ratingLink = document.getElementById("pmRatingLink");
+  const ratingSkeleton = document.getElementById("pmRatingSkeleton");
+  const starsEl = document.getElementById("pmStars");
+  starsEl.textContent = "";
+  ratingLink.textContent = "";
+  ratingLink.href = `/product/${encodeURIComponent(p.id)}?tab=reviews`;
+  ratingSkeleton.style.display = "";
+  fetch(`/api/products/${encodeURIComponent(p.id)}/reviews`)
+    .then((r) => r.json())
+    .then((data) => {
+      if (!pmProduct || pmProduct.id !== p.id) return;
+      ratingSkeleton.style.display = "none";
+      if (data.count > 0) {
+        const full = Math.round(data.average);
+        starsEl.textContent = "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+        ratingLink.textContent = `${data.average.toFixed(1)} · ${data.count} review${data.count === 1 ? "" : "s"}`;
+      } else {
+        starsEl.textContent = "☆☆☆☆☆";
+        ratingLink.textContent = "No reviews yet";
+      }
+    })
+    .catch(() => {
+      if (!pmProduct || pmProduct.id !== p.id) return;
+      ratingSkeleton.style.display = "none";
+      ratingLink.textContent = "See full details";
+    });
+
+  document.getElementById("pmList").innerHTML = details
+    .map((d) => `<li>${pmCheckSvg}<span>${esc(d)}</span></li>`)
+    .join("");
+  document.getElementById("pmDetailsWrap").hidden = !details.length;
+
+  document.getElementById("pmIngredients").innerHTML = ingredients
+    .map((i) => `<span title="${esc(i.benefits || "")}">${esc(i.name)}</span>`)
+    .join("");
+  document.getElementById("pmIngredientsWrap").hidden = !ingredients.length;
+
+  pmThumbs.innerHTML = gallery.map((item, i) => `
+    <button type="button" class="pm-thumb" data-pm-index="${i}" aria-label="Show image ${i + 1}${item.label ? `: ${esc(item.label)}` : ""}" aria-current="${i === 0}">
+      <img src="${esc(item.src)}" alt="" loading="lazy">
+    </button>
+  `).join("");
+  pmThumbs.hidden = gallery.length < 2;
+  document.getElementById("pmPrev").hidden = gallery.length < 2;
+  document.getElementById("pmNext").hidden = gallery.length < 2;
+
+  showPmImage(0);
+
+  productModal.classList.add("show");
+  productModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  document.getElementById("pmClose").focus();
+}
+
+function closeProduct() {
+  productModal.classList.remove("show");
+  productModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  pmProduct = null;
+  if (pmLastFocus && document.contains(pmLastFocus)) pmLastFocus.focus();
+  pmLastFocus = null;
+}
+
+document.getElementById("pmClose").addEventListener("click", closeProduct);
+productModal.addEventListener("click", (e) => {
+  if (e.target === productModal) closeProduct();
+});
+document.getElementById("pmPrev").addEventListener("click", () => showPmImage(pmIndex - 1));
+document.getElementById("pmNext").addEventListener("click", () => showPmImage(pmIndex + 1));
+pmThumbs.addEventListener("click", (e) => {
+  const thumb = e.target.closest("[data-pm-index]");
+  if (thumb) showPmImage(Number(thumb.dataset.pmIndex));
+});
+function setPmQty(n) {
+  pmQty = Math.min(20, Math.max(1, Math.floor(Number(n) || 1)));
+  document.getElementById("pmQtyInput").value = pmQty;
+}
+document.getElementById("pmQtyMinus").addEventListener("click", () => setPmQty(pmQty - 1));
+document.getElementById("pmQtyPlus").addEventListener("click", () => setPmQty(pmQty + 1));
+document.getElementById("pmQtyInput").addEventListener("change", (e) => setPmQty(e.target.value));
+
+let pmAddTimer = null;
+document.getElementById("pmAdd").addEventListener("click", () => {
+  if (!pmProduct) return;
+  const row = cart.find((x) => x.id === pmProduct.id);
+  if (row) row.quantity = Math.min(20, row.quantity + pmQty);
+  else cart.push({ id: pmProduct.id, quantity: pmQty });
+  persistCart();
+  renderCart();
+  toast(`Added ${pmQty} × ${pmProduct.name} to your bag`);
+  document.getElementById("pmSuccess").hidden = false;
+  const btn = document.getElementById("pmAdd");
+  btn.textContent = "Added ✓";
+  clearTimeout(pmAddTimer);
+  pmAddTimer = setTimeout(() => { btn.textContent = "Add to Bag"; }, 1800);
+});
+document.getElementById("pmViewBag").addEventListener("click", () => {
+  closeProduct();
+  if (typeof openBag === "function") openBag();
+});
+document.getElementById("pmContinue").addEventListener("click", () => {
+  closeProduct();
+  document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+});
+
+/* Swipe-down to close (mobile bottom sheet) */
+(function initPmSwipe() {
+  const handle = document.getElementById("pmDragHandle");
+  const box = document.querySelector(".product-modal-box");
+  if (!handle || !box) return;
+  let startY = null;
+  handle.addEventListener("touchstart", (e) => { startY = e.touches[0].clientY; box.style.transition = "none"; }, { passive: true });
+  handle.addEventListener("touchmove", (e) => {
+    if (startY === null) return;
+    const dy = Math.max(0, e.touches[0].clientY - startY);
+    box.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  handle.addEventListener("touchend", (e) => {
+    if (startY === null) return;
+    const dy = e.changedTouches[0].clientY - startY;
+    box.style.transition = "";
+    box.style.transform = "";
+    startY = null;
+    if (dy > 90) closeProduct();
+  }, { passive: true });
+})();
+document.getElementById("pmAsk").addEventListener("click", () => {
+  if (!pmProduct) return;
+  const p = pmProduct;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Camdev Pro, please share details and price for ${p.name}${p.packSize ? ` (${p.packSize})` : ""}`)}`, "_blank", "noopener");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!productModal.classList.contains("show")) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeProduct();
+    return;
+  }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    showPmImage(pmIndex + (e.key === "ArrowRight" ? 1 : -1));
+    return;
+  }
+  if (e.key === "Tab") {
+    const focusables = Array.from(productModal.querySelectorAll('button:not([hidden]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+function addToCart(id) {
+  const p = products.find((x) => x.id === id);
+  if (!p) return;
+  const row = cart.find((x) => x.id === id);
+  if (row) row.quantity++;
+  else cart.push({ id, quantity: 1 });
+  persistCart();
+  renderCart();
+  toast(`Added ${p.name} to your bag`);
+}
+
+function changeQty(id, delta) {
+  const row = cart.find((x) => x.id === id);
+  if (!row) return;
+  row.quantity += delta;
+  if (row.quantity < 1) cart = cart.filter((x) => x.id !== id);
+  persistCart();
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((s, x) => s + x.quantity, 0);
+  document.getElementById("bagCount").textContent = count;
+  const el = document.getElementById("cartItems");
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-empty">Your bag is empty.<br><br>Add CAMDEV PRO, KIRAN PLUS, or ALFA PLUS to start an order enquiry.</div>';
+    document.getElementById("cartTotal").textContent = "Total: —";
+    const miniEmpty = document.getElementById("miniCartPreview");
+    if (miniEmpty) miniEmpty.innerHTML = '<div style="padding:6px 2px;font-weight:300;color:hsl(var(--muted-foreground))">Your bag is empty.</div>';
+    return;
+  }
+  el.innerHTML = cart.map((x) => {
+    const p = products.find((y) => y.id === x.id);
+    if (!p) return "";
+    return `
+      <div class="cart-row">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}">
+        <div>
+          <h4>${esc(p.name)}${p.packSize ? ` (${esc(p.packSize)})` : ""}</h4>
+          <small>${p.priceConfigured ? money(p.pricePaise) : "Price on request"}</small>
+          <div class="qty">
+            <button type="button" data-q="${esc(p.id)}:-1">−</button>
+            <span>${x.quantity}</span>
+            <button type="button" data-q="${esc(p.id)}:1">+</button>
+          </div>
+        </div>
+        <button type="button" class="close-btn" data-q="${esc(p.id)}:${-x.quantity}" aria-label="Remove">×</button>
+      </div>
+    `;
+  }).join("");
+  const priced = cart.every((x) => products.find((p) => p.id === x.id)?.priceConfigured);
+  const sum = cart.reduce((s, x) => s + (products.find((p) => p.id === x.id)?.pricePaise || 0) * x.quantity, 0);
+  document.getElementById("cartTotal").textContent = priced ? `Total: ${money(sum)}` : "Total: To be confirmed";
+  const mini = document.getElementById("miniCartPreview");
+  if (mini) {
+    mini.innerHTML =
+      cart.map((x) => {
+        const p = products.find((y) => y.id === x.id);
+        if (!p) return "";
+        return `<span class="mini-row"><img src="${esc(p.image)}" alt="${esc(p.name)}"><span style="flex:1;min-width:0"><strong>${esc(p.name)}</strong><br><span style="color:hsl(var(--muted-foreground))">Qty ${x.quantity} · ${p.priceConfigured ? money(p.pricePaise * x.quantity) : "Price on request"}</span></span></span>`;
+      }).join("") +
+      `<div style="display:flex;justify-content:space-between;font-weight:700;padding-top:10px;border-top:1px solid hsl(var(--border));margin-top:4px"><span>Subtotal</span><span>${priced ? money(sum) : "To be confirmed"}</span></div>
+       <button type="button" class="btn-primary mini-view-bag" style="width:100%;margin-top:12px">View Bag</button>
+       <a href="/checkout" style="display:block;text-align:center;margin-top:10px;font-weight:600;color:hsl(var(--primary-dark));font-size:13.5px;text-decoration:none">Go to Checkout →</a>`;
+  }
+}
+
+document.getElementById("cartItems").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-q]");
+  if (!btn) return;
+  const [id, d] = btn.dataset.q.split(":");
+  changeQty(id, Number(d));
+});
+
+function openBag() {
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+function closeBag() {
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+document.getElementById("openBagBtn").addEventListener("click", openBag);
+document.getElementById("ctaOpenBagBtn").addEventListener("click", openBag);
+document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+document.getElementById("overlay").addEventListener("click", closeBag);
+
+// Mobile menu
+const mobileMenu = document.getElementById("mobileMenu");
+document.getElementById("openMenuBtn").addEventListener("click", () => mobileMenu.classList.add("open"));
+document.getElementById("closeMenuBtn").addEventListener("click", () => mobileMenu.classList.remove("open"));
+document.getElementById("mobileLinks").addEventListener("click", (e) => {
+  if (e.target.tagName === "A") mobileMenu.classList.remove("open");
+});
+
+// FAQ Accordion
+document.getElementById("faqList").addEventListener("click", (e) => {
+  const trigger = e.target.closest(".faq-trigger");
+  if (!trigger) return;
+  const item = trigger.parentElement;
+  const panel = item.querySelector(".faq-panel");
+  const icon = trigger.querySelector(".faq-icon");
+  const isOpen = panel.classList.contains("open");
+  panel.classList.toggle("open", !isOpen);
+  trigger.setAttribute("aria-expanded", String(!isOpen));
+  icon.textContent = isOpen ? "+" : "−";
+});
+
+// WhatsApp & Razorpay Checkout
+document.getElementById("waCheckoutBtn").addEventListener("click", () => {
+  if (!cart.length) return toast("Your bag is empty");
+  const msg = "Hello Camdev Pro! I would like to place an order enquiry:\n\n" +
+    cart.map((x) => {
+      const p = products.find((y) => y.id === x.id);
+      return `${p.name}${p.packSize ? ` (${p.packSize})` : ""} × ${x.quantity}${p.priceConfigured ? ` — ${money(p.pricePaise * x.quantity)}` : ""}`;
+    }).join("\n") +
+    "\n\nPlease confirm availability, final total and delivery charges.";
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+const customerModal = document.getElementById("customerModal");
+document.getElementById("rpCheckoutBtn").addEventListener("click", () => {
+  if (!cart.length) return toast("Your bag is empty");
+  if (!config.razorpayEnabled) return toast("Online payments are not configured yet.");
+  if (!cart.every((x) => products.find((p) => p.id === x.id)?.priceConfigured)) return toast("Some product prices are not configured. Please order via WhatsApp.");
+  closeBag();
+  customerModal.classList.add("show");
+});
+document.getElementById("closeCustomerBtn").addEventListener("click", () => customerModal.classList.remove("show"));
+
+document.getElementById("startPaymentBtn").addEventListener("click", async () => {
+  const customer = {
+    name: document.getElementById("customerName").value.trim(),
+    email: document.getElementById("customerEmail").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim()
+  };
+  if (!customer.name || !customer.email || !customer.phone) return toast("Please complete all checkout details.");
+  try {
+    const res = await fetch("/api/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart, customer })
+    });
+    const order = await res.json();
+    if (!res.ok) throw new Error(order.error || "Could not create order");
+    const rzp = new Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Camdev Pro",
+      description: "Herbal wellness order",
+      order_id: order.orderId,
+      prefill: customer,
+      theme: { color: "#2d9a4e" },
+      handler: async (result) => {
+        const verify = await fetch("/api/verify-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(result)
+        });
+        const outcome = await verify.json();
+        if (!verify.ok || !outcome.verified) return toast(outcome.error || "Payment verification failed.");
+        if (outcome.captured) {
+          toast("Payment captured successfully. Thank you!");
+          cart = [];
+          persistCart();
+          renderCart();
+          customerModal.classList.remove("show");
+        } else {
+          toast("Payment verified; capture is pending.");
+        }
+      }
+    });
+    customerModal.classList.remove("show");
+    rzp.open();
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+// Scroll Reveals
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("in-view");
+    observer.unobserve(entry.target);
+  });
+}, { rootMargin: "80px 0px", threshold: 0.01 });
+
+document.querySelectorAll(".reveal").forEach((el) => {
+  observer.observe(el);
+  if (el.getBoundingClientRect().top < window.innerHeight + 80) el.classList.add("in-view");
+});
+
+function initAboutCarousel() {
+  const root = document.getElementById("aboutCarousel");
+  if (!root) return;
+  const slides = [...root.querySelectorAll(".about-slide")];
+  const nameEl = document.getElementById("aboutName");
+  const partEl = document.getElementById("aboutPart");
+  const liveEl = document.getElementById("aboutLive");
+  if (!slides.length) return;
+
+  const intervalMs = 1500;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let cur = 0;
+  let timer = null;
+  let visible = false;
+
+  function setActive(next, announce) {
+    cur = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === cur;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+    nameEl.textContent = slides[cur].dataset.name || "";
+    partEl.textContent = slides[cur].dataset.part || "";
+    if (announce && liveEl) {
+      liveEl.textContent = `Showing ${slides[cur].dataset.name}, ${slides[cur].dataset.part}, image ${cur + 1} of ${slides.length}`;
+    }
+  }
+
+  function stop() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function start() {
+    stop();
+    if (reduceMotion.matches || !visible || document.hidden) return;
+    timer = setInterval(() => setActive(cur + 1, false), intervalMs);
+  }
+
+  function go(next) {
+    setActive(next, true);
+  }
+
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(cur - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(cur + 1);
+    }
+  });
+
+  let swipeX = 0;
+  let swipeY = 0;
+  let swiping = false;
+  root.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    swiping = true;
+    swipeX = e.clientX;
+    swipeY = e.clientY;
+  });
+  root.addEventListener("pointerup", (e) => {
+    if (!swiping) return;
+    swiping = false;
+    const dx = e.clientX - swipeX;
+    const dy = e.clientY - swipeY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  });
+  root.addEventListener("pointercancel", () => { swiping = false; });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) start();
+      else stop();
+    }, { threshold: 0.35 }).observe(root);
+  } else {
+    visible = true;
+    start();
+  }
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener("change", () => {
+      if (reduceMotion.matches) stop();
+      else start();
+    });
+  }
+
+  setActive(0, false);
+}
+
+initAboutCarousel();
+init();
+</script>
+<script>
+(function initHomeExtras() {
+  // Announcement bar dismissal (remembered on this device)
+  try {
+    if (localStorage.getItem("camdev_announce_dismissed") === "1") document.body.classList.add("announce-hidden");
+  } catch {}
+  document.getElementById("announceClose")?.addEventListener("click", () => {
+    document.body.classList.add("announce-hidden");
+    try { localStorage.setItem("camdev_announce_dismissed", "1"); } catch {}
+  });
+
+  // Header search synced with the shop search
+  const navSearch = document.getElementById("navSearch");
+  const mainSearch = document.getElementById("searchInput");
+  function syncSearch(value) {
+    if (mainSearch) {
+      mainSearch.value = value;
+      if (typeof renderProducts === "function") renderProducts();
+    }
+  }
+  navSearch?.addEventListener("input", (e) => syncSearch(e.target.value));
+  document.getElementById("navSearchForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = navSearch.value.trim();
+    saveRecentSearch(q);
+    try {
+      fetch("/api/search-analytics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "search", query: q, resultCount: null }),
+        keepalive: true
+      }).catch(() => {});
+    } catch {}
+    location.href = q ? `/search?q=${encodeURIComponent(q)}` : "/search";
+  });
+  document.getElementById("navSearchToggle")?.addEventListener("click", (e) => {
+    const form = document.getElementById("navSearchForm");
+    const open = form.classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+    if (open) navSearch?.focus();
+  });
+
+  // Mega-menu / category filters and new-arrival product buttons
+  document.addEventListener("click", (e) => {
+    const mf = e.target.closest("[data-mega-filter]");
+    if (mf) {
+      activeFilter = mf.dataset.megaFilter;
+      if (typeof renderFilters === "function") renderFilters();
+      if (typeof renderProducts === "function") renderProducts();
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const openNew = e.target.closest("[data-open-new]");
+    if (openNew) {
+      if (typeof openProduct === "function") openProduct(openNew.dataset.openNew);
+      return;
+    }
+    if (e.target.closest(".mini-view-bag") && typeof openBag === "function") openBag();
+  });
+
+  // View all: reset active filter/search, or jump to full catalogue search
+  document.getElementById("viewAllBtn")?.addEventListener("click", () => {
+    const hadFilter = (mainSearch && mainSearch.value.trim()) || (navSearch && navSearch.value.trim()) || activeFilter !== "all";
+    if (hadFilter) {
+      if (mainSearch) mainSearch.value = "";
+      if (navSearch) navSearch.value = "";
+      activeFilter = "all";
+      if (typeof renderFilters === "function") renderFilters();
+      if (typeof renderProducts === "function") renderProducts();
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      location.href = "/search";
+    }
+  });
+
+  // Featured carousel arrows
+  const grid = document.getElementById("productGrid");
+  document.getElementById("featNext")?.addEventListener("click", () => grid?.scrollBy({ left: 372, behavior: "smooth" }));
+  document.getElementById("featPrev")?.addEventListener("click", () => grid?.scrollBy({ left: -372, behavior: "smooth" }));
+
+  // Wishlist badge (account wishlist, or guest wishlist on this device)
+  (async () => {
+    const badge = document.getElementById("wishCount");
+    if (!badge) return;
+    try {
+      const me = await (await fetch("/api/account/me")).json();
+      if (me.authenticated) {
+        const wish = await (await fetch("/api/account/wishlist")).json();
+        const n = (wish.wishlist || []).length;
+        badge.textContent = n;
+        badge.hidden = n === 0;
+        return;
+      }
+    } catch {}
+    try {
+      const guest = JSON.parse(localStorage.getItem("camdev_guest_wishlist") || "[]");
+      const n = Array.isArray(guest) ? guest.length : 0;
+      badge.textContent = n;
+      badge.hidden = n === 0;
+    } catch {}
+  })();
+
+  /* Header search suggestions (autocomplete) */
+  const suggestBox = document.getElementById("searchSuggest");
+  let suggestIdx = -1;
+  let popularTermsCache = null;
+  function getRecentSearches() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("camdev_recent_searches") || "[]");
+      return Array.isArray(raw) ? raw.filter((x) => typeof x === "string").slice(0, 8) : [];
+    } catch { return []; }
+  }
+  function saveRecentSearch(q) {
+    const term = String(q || "").trim();
+    if (!term) return;
+    const next = [term, ...getRecentSearches().filter((x) => x.toLowerCase() !== term.toLowerCase())].slice(0, 8);
+    try { localStorage.setItem("camdev_recent_searches", JSON.stringify(next)); } catch {}
+  }
+  function highlightTerm(text, q) {
+    let out = esc(text);
+    q.toLowerCase().split(/\s+/).filter((w) => w.length >= 2).forEach((t) => {
+      const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function suggestHaystack(p) {
+    return [p.name, p.category, p.tagline, p.packSize, p.description, ...(p.details || []), ...((p.ingredients || []).flatMap((i) => [i.name, i.benefits]))].join(" ").toLowerCase();
+  }
+  async function loadPopularTerms() {
+    if (popularTermsCache) return popularTermsCache;
+    try {
+      const data = await (await fetch("/api/search/popular")).json();
+      popularTermsCache = (data.terms || []).map((t) => t.query).filter(Boolean);
+    } catch { popularTermsCache = []; }
+    if (popularTermsCache.length < 3) popularTermsCache = ["ALFA PLUS", "Ashwagandha", "Immunity", "CAMDEV PRO", "Kiran"];
+    return popularTermsCache;
+  }
+  function setSuggestActive(idx) {
+    const items = [...suggestBox.querySelectorAll("[data-suggest-item]")];
+    if (!items.length) return;
+    suggestIdx = ((idx % items.length) + items.length) % items.length;
+    items.forEach((el, i) => {
+      el.classList.toggle("active", i === suggestIdx);
+      if (i === suggestIdx) el.scrollIntoView({ block: "nearest" });
+    });
+  }
+  async function renderSuggestions() {
+    if (!suggestBox || !navSearch) return;
+    const q = navSearch.value.trim();
+    const terms = q.toLowerCase().split(/\s+/).filter((w) => w.length >= 2);
+    let html = "";
+    if (!q) {
+      const recents = getRecentSearches();
+      const popular = await loadPopularTerms();
+      if (recents.length) {
+        html += `<div class="suggest-head">Recent searches</div>` + recents.map((r) =>
+          `<button type="button" class="suggest-item" data-suggest-item data-suggest-term="${esc(r)}"><span>${esc(r)}</span></button>`).join("");
+      }
+      html += `<div class="suggest-head">Popular right now</div>` + popular.slice(0, 5).map((r) =>
+        `<button type="button" class="suggest-item" data-suggest-item data-suggest-term="${esc(r)}"><span>${esc(r)}</span></button>`).join("");
+      suggestBox.innerHTML = html || `<div class="suggest-empty">Start typing to search products, categories and ingredients.</div>`;
+    } else {
+      const matched = products.filter((p) => terms.every((t) => suggestHaystack(p).includes(t)));
+      if (matched.length) {
+        html += `<div class="suggest-head">Products</div>` + matched.slice(0, 5).map((p) => `
+          <a class="suggest-item" data-suggest-item data-suggest-product="${esc(p.id)}" href="/product/${encodeURIComponent(p.id)}">
+            <img src="${esc(p.image)}" alt="">
+            <span><strong>${highlightTerm(p.name, q)}</strong><br><span class="s-sub">${esc(p.packSize || p.category)} · ${p.priceConfigured ? money(p.pricePaise) : "Price on request"}</span></span>
+          </a>`).join("");
+      }
+      const cats = [...new Set(products.map((p) => p.category))].filter((c) => terms.some((t) => c.toLowerCase().includes(t)));
+      if (cats.length) {
+        html += `<div class="suggest-head">Categories</div>` + cats.map((c) =>
+          `<button type="button" class="suggest-item" data-suggest-item data-suggest-cat="${esc(c)}"><span>${highlightTerm(c, q)}</span></button>`).join("");
+      }
+      if ("camdev pro".includes(q.toLowerCase())) {
+        html += `<div class="suggest-head">Brand</div><button type="button" class="suggest-item" data-suggest-item data-suggest-brand="Camdev Pro"><span>${highlightTerm("Camdev Pro", q)}</span></button>`;
+      }
+      const vocab = new Map();
+      products.forEach((p) => {
+        [p.name, p.category, ...((p.ingredients || []).map((i) => i.name))].join(" ").split(/\s+/).forEach((w) => {
+          const clean = w.replace(/[^a-z0-9+-]/gi, "");
+          if (clean.length >= 3 && terms.some((t) => clean.toLowerCase().includes(t)) && !matched.some((p2) => p2.name === clean)) {
+            vocab.set(clean.toLowerCase(), clean);
+          }
+        });
+      });
+      const textSuggestions = [...vocab.values()].slice(0, 6);
+      if (textSuggestions.length) {
+        html += `<div class="suggest-head">Suggestions</div>` + textSuggestions.map((t) =>
+          `<button type="button" class="suggest-item" data-suggest-item data-suggest-term="${esc(t)}"><span>${highlightTerm(t, q)}</span></button>`).join("");
+      }
+      suggestBox.innerHTML = html || `<div class="suggest-empty">No suggestions for “${esc(q)}” — press Enter to search anyway.</div>`;
+    }
+    suggestBox.hidden = false;
+    suggestIdx = -1;
+    suggestBox.querySelectorAll("[data-suggest-item]").forEach((el) => el.classList.remove("active"));
+  }
+  function closeSuggestions() {
+    if (suggestBox) suggestBox.hidden = true;
+    suggestIdx = -1;
+  }
+  navSearch?.addEventListener("focus", () => { renderSuggestions(); });
+  navSearch?.addEventListener("input", () => { renderSuggestions(); });
+  navSearch?.addEventListener("keydown", (e) => {
+    if (suggestBox.hidden) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); setSuggestActive(suggestIdx + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setSuggestActive(suggestIdx - 1); }
+    else if (e.key === "Enter" && suggestIdx >= 0) {
+      const items = [...suggestBox.querySelectorAll("[data-suggest-item]")];
+      const el = items[suggestIdx];
+      if (el) { e.preventDefault(); el.click(); }
+    } else if (e.key === "Escape") {
+      closeSuggestions();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-search")) closeSuggestions();
+  });
+  suggestBox?.addEventListener("click", (e) => {
+    const productLink = e.target.closest("[data-suggest-product]");
+    if (productLink) {
+      try {
+        fetch("/api/search-analytics", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "click", query: navSearch.value.trim(), productId: productLink.dataset.suggestProduct }),
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+      return; // anchor navigates to PDP
+    }
+    const catBtn = e.target.closest("[data-suggest-cat]");
+    if (catBtn) {
+      activeFilter = catBtn.dataset.suggestCat;
+      if (typeof renderFilters === "function") renderFilters();
+      if (typeof renderProducts === "function") renderProducts();
+      closeSuggestions();
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const termBtn = e.target.closest("[data-suggest-term],[data-suggest-brand]");
+    if (termBtn) {
+      const term = termBtn.dataset.suggestTerm || termBtn.dataset.suggestBrand;
+      saveRecentSearch(term);
+      location.href = `/search?q=${encodeURIComponent(term)}`;
+    }
+  });
+
+  // Promo countdown to midnight
+  const pad = (n) => String(n).padStart(2, "0");
+  function tickPromo() {
+    const now = new Date();
+    const end = new Date(now);
+    end.setHours(23, 59, 59, 999);
+    const ms = Math.max(0, end - now);
+    const h = document.getElementById("promoH");
+    if (!h) return;
+    h.textContent = pad(Math.floor(ms / 36e5));
+    document.getElementById("promoM").textContent = pad(Math.floor(ms / 6e4) % 60);
+    document.getElementById("promoS").textContent = pad(Math.floor(ms / 1e3) % 60);
+  }
+  tickPromo();
+  setInterval(tickPromo, 1000);
+
+  // Newsletter signup (front-end list until a mailing backend is connected)
+  document.getElementById("newsForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("newsEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (typeof toast === "function") toast("Please enter a valid email address");
+      return;
+    }
+    try { localStorage.setItem("camdev_newsletter_email", email); } catch {}
+    document.getElementById("newsForm").hidden = true;
+    const fine = document.getElementById("newsFine");
+    if (fine) fine.hidden = true;
+    const ok = document.getElementById("newsOk");
+    if (ok) ok.hidden = false;
+    if (typeof toast === "function") toast("You're on the list for deals and product updates");
+  });
+})();
+</script>
+</body>
+</html>

@@ -224,6 +224,48 @@ app.post("/api/razorpay-webhook", express.raw({ type: "application/json" }), (re
 });
 
 app.use(express.json({ limit: "30kb" }));
+
+app.get("/admin", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.sendFile(path.join(ROOT, "public", "admin", "index.html"));
+});
+
+app.get("/account", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "account", "index.html"));
+});
+
+app.get("/checkout", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "checkout", "index.html"));
+});
+
+app.get("/deals", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "deals", "index.html"));
+});
+
+app.get(["/track", "/tracking"], (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "tracking", "index.html"));
+});
+
+app.get("/search", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "search", "index.html"));
+});
+
+app.get("/wishlist", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "wishlist", "index.html"));
+});
+
+app.get("/product/:id", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "public", "product", "index.html"));
+});
+
 app.use(express.static(path.join(ROOT, "public")));
 
 /* ------------------------------------------------------------------ *
@@ -430,47 +472,6 @@ const adminLoginLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "Too many sign-in attempts. Please wait 15 minutes and try again." }
-});
-
-app.get("/admin", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.set("X-Robots-Tag", "noindex, nofollow");
-  res.sendFile(path.join(ROOT, "public", "admin", "index.html"));
-});
-
-app.get("/account", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "account", "index.html"));
-});
-
-app.get("/checkout", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "checkout", "index.html"));
-});
-
-app.get("/deals", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "deals", "index.html"));
-});
-
-app.get("/track", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "tracking", "index.html"));
-});
-
-app.get("/search", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "search", "index.html"));
-});
-
-app.get("/wishlist", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "wishlist", "index.html"));
-});
-
-app.get("/product/:id", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "public", "product", "index.html"));
 });
 
 app.use("/api/admin", adminLimiter);

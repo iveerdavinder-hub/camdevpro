@@ -1,0 +1,847 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14342a">
+<meta name="description" content="Search Camdev Pro products by name, category, ingredient or benefit.">
+<meta name="robots" content="noindex, nofollow">
+<title>Search | Camdev Pro</title>
+<link rel="icon" href="/images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: 42 38% 95%;
+  --surface: 40 32% 92%;
+  --surface-raised: 40 40% 97%;
+  --border: 40 20% 84%;
+  --foreground: 160 29% 16%;
+  --muted-foreground: 160 12% 40%;
+  --primary: 158 38% 24%;
+  --primary-dark: 158 42% 18%;
+  --primary-light: 150 28% 90%;
+  --accent-pink: 340 72% 86%;
+  --accent-pink-strong: 340 55% 72%;
+  --accent-coral: 8 74% 62%;
+  --dark-green: 158 40% 15%;
+  --ivory: 42 38% 95%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-weight: 400; margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+mark { background: hsl(var(--accent-pink)); color: hsl(340 45% 28%); border-radius: 3px; padding: 0 2px; }
+
+.mini-head {
+  position: sticky; top: 0; z-index: 40; background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 32px;
+}
+.mini-head .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-badge { width: 30px; height: 30px; border-radius: 9px; background: hsl(var(--accent-pink)); color: hsl(var(--dark-green)); display: grid; place-items: center; }
+.brand-name { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
+.head-links { display: flex; gap: 20px; font-weight: 600; font-size: 14px; }
+.head-links a { color: hsl(var(--primary-dark)); text-decoration: none; }
+.head-links a:hover { text-decoration: underline; }
+
+.search-hero { background: hsl(var(--dark-green)); color: hsl(var(--ivory)); padding: 56px 32px 44px; text-align: center; }
+.search-hero h1 { font-size: clamp(34px, 5vw, 60px); line-height: .98; }
+.search-hero h1 em { font-style: normal; color: hsl(var(--accent-pink)); }
+.search-hero p { color: rgba(247,241,229,.78); font-weight: 300; max-width: 560px; margin: 14px auto 0; }
+.big-search { max-width: 720px; margin: 28px auto 0; position: relative; text-align: left; }
+.big-search-row { display: flex; gap: 10px; }
+.big-search-inputwrap { position: relative; flex: 1; }
+.big-search input {
+  width: 100%; padding: 16px 52px 16px 22px; border-radius: 999px; border: 2px solid transparent;
+  font-size: 16px; outline: none; background: #fff; color: hsl(var(--foreground));
+}
+.big-search input:focus { border-color: hsl(var(--accent-pink)); }
+.clear-x {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; border: 0; background: hsl(var(--surface));
+  font-size: 16px; line-height: 1; display: none;
+}
+.clear-x.show { display: grid; place-items: center; }
+.voice-btn {
+  width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4);
+  background: transparent; color: hsl(var(--ivory)); display: grid; place-items: center; flex-shrink: 0;
+}
+.voice-btn:hover { border-color: hsl(var(--accent-pink)); }
+.voice-btn.listening { background: hsl(var(--accent-pink)); color: hsl(var(--dark-green)); border-color: hsl(var(--accent-pink)); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.chip-row .chip-label { color: rgba(247,241,229,.65); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; align-self: center; }
+.chip {
+  border: 1px solid rgba(255,255,255,.4); background: transparent; color: hsl(var(--ivory));
+  border-radius: 999px; padding: 7px 15px; font-size: 13px; font-weight: 600;
+}
+.chip:hover { border-color: hsl(var(--accent-pink)); color: hsl(var(--accent-pink)); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; padding: 13px 28px; font-weight: 700; font-size: 14.5px;
+  border: 1.5px solid transparent; text-decoration: none; background: hsl(var(--primary)); color: #fff;
+  transition: background .18s ease, transform .18s ease; white-space: nowrap;
+}
+.btn:hover { background: hsl(var(--primary-dark)); }
+.btn:active { transform: scale(.98); }
+.btn-ghost { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+.btn-ghost:hover { background: transparent; border-color: hsl(var(--foreground)); }
+.btn-small { padding: 10px 20px; font-size: 13.5px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px; }
+.results-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.results-head h2 { font-size: clamp(26px, 3.4vw, 40px); }
+.results-head .count { color: hsl(var(--muted-foreground)); font-weight: 300; margin-top: 6px; }
+.did-you-mean { margin: 0 0 18px; font-size: 15px; }
+.did-you-mean button { background: none; border: 0; padding: 0; color: hsl(var(--primary-dark)); font-weight: 700; text-decoration: underline; font-size: 15px; }
+
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+.filters-panel { position: sticky; top: 92px; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 18px; padding: 22px; }
+#filtersClose { display: none; }
+.filters-panel h2 { font-size: 19px; margin-bottom: 4px; }
+.filter-group { border-top: 1px solid hsl(var(--border)); padding: 16px 0 4px; margin-top: 16px; }
+.filter-group h3 { font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; }
+.check-row { display: flex; align-items: center; gap: 10px; font-size: 14.5px; margin: 8px 0; cursor: pointer; }
+.check-row input { width: 17px; height: 17px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
+.check-row .cnt { margin-left: auto; color: hsl(var(--muted-foreground)); font-size: 12.5px; }
+.radio-row { display: flex; align-items: center; gap: 10px; font-size: 14.5px; margin: 8px 0; cursor: pointer; }
+.radio-row input { width: 17px; height: 17px; accent-color: hsl(var(--primary)); }
+.price-range { display: flex; gap: 8px; align-items: center; }
+.price-range input { width: 100%; padding: 10px 12px; border: 1.5px solid hsl(var(--border)); border-radius: 10px; font-size: 14px; outline: none; }
+.price-range input:focus { border-color: hsl(var(--primary)); }
+.filter-note { font-size: 12.5px; color: hsl(var(--muted-foreground)); font-weight: 300; margin-top: 8px; }
+.filters-backdrop { display: none; }
+
+.tags-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 8px; background: hsl(var(--primary-light)); color: hsl(var(--primary-dark));
+  border-radius: 999px; padding: 6px 8px 6px 14px; font-size: 13px; font-weight: 700;
+}
+.tag button { width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); font-size: 12px; line-height: 1; }
+.clear-all { background: none; border: 0; color: hsl(var(--accent-coral)); font-weight: 700; font-size: 13.5px; text-decoration: underline; padding: 4px; }
+.sort-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.sort-row label { font-weight: 700; font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.sort-row select { padding: 10px 16px; border-radius: 999px; border: 1.5px solid hsl(var(--border)); background: #fff; font-weight: 600; font-size: 14px; }
+.filters-toggle { display: none; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.result-card { position: relative; background: #fff; border: 1px solid hsl(var(--border)); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.result-card .media { display: block; background: transparent; }
+.result-card .media img { width: 100%; height: auto; display: block; }
+.wish-btn { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid hsl(var(--border)); background: rgba(255,255,255,.95); display: grid; place-items: center; color: hsl(var(--muted-foreground)); z-index: 2; }
+.wish-btn svg { width: 18px; height: 18px; }
+.wish-btn.on { color: hsl(8 74% 55%); border-color: hsl(var(--accent-pink-strong)); }
+.wish-btn.on svg path { fill: hsl(8 74% 55%); }
+.result-body { padding: 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.result-body .cat { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.result-body h3 { font-size: 19px; }
+.result-body h3 a { text-decoration: none; }
+.result-body h3 a:hover { text-decoration: underline; }
+.result-body .pack { font-size: 13px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.stars { color: hsl(38 90% 48%); letter-spacing: 1px; font-size: 14px; }
+.stars .rev { color: hsl(var(--muted-foreground)); letter-spacing: 0; font-size: 12.5px; font-weight: 500; }
+.price-now { font-weight: 800; font-size: 17px; color: hsl(var(--primary-dark)); margin-top: auto; padding-top: 8px; }
+.result-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+.no-results { background: #fff; border: 1px solid hsl(var(--border)); border-radius: 20px; padding: 44px 28px; text-align: center; }
+.no-results h2 { font-size: 28px; margin-bottom: 10px; }
+.no-results p { color: hsl(var(--muted-foreground)); font-weight: 300; margin: 0 auto 8px; max-width: 520px; }
+.no-results .tips { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 16px 0 22px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.popular-grid { margin-top: 44px; }
+.popular-grid h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 18px; }
+
+.checkout-foot { border-top: 1px solid hsl(var(--border)); padding: 26px 32px 34px; }
+.checkout-foot .inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; color: hsl(var(--muted-foreground)); font-size: 13px; font-weight: 300; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 80px);
+  background: hsl(var(--foreground)); color: #fff; border-radius: 999px; padding: 12px 22px;
+  font-size: 14px; font-weight: 500; opacity: 0; transition: transform .25s ease, opacity .25s ease; z-index: 90; max-width: 92vw; text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .filters-toggle { display: inline-flex; }
+  .filters-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 80;
+    max-height: 86dvh; overflow-y: auto; border-radius: 20px 20px 0 0;
+    transform: translateY(105%); transition: transform .3s ease; border-bottom: 0;
+  }
+  .filters-panel.open { transform: translateY(0); }
+  #filtersClose { display: inline-flex; }
+  .filters-backdrop {
+    display: block; position: fixed; inset: 0; background: rgba(12,26,20,.55); z-index: 70;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .filters-backdrop.show { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 24px 18px 70px; }
+  .search-hero { padding: 44px 20px 38px; }
+  .big-search-row { flex-wrap: wrap; }
+  .big-search-row .btn { width: 100%; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .result-body { padding: 14px; }
+  .result-body h3 { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="mini-head">
+  <a class="brand" href="/">
+    <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+    <span class="brand-name">Camdev Pro</span>
+  </a>
+  <nav class="head-links" aria-label="Secondary">
+    <a href="/#products">Shop</a>
+    <a href="/wishlist">Wishlist</a>
+    <a href="/track">Track Order</a>
+    <a href="/account">My Account</a>
+  </nav>
+</header>
+
+<section class="search-hero">
+  <h1>Find your <em>formula</em></h1>
+  <p>Search by product, benefit, category or ingredient — results update as you type.</p>
+  <form class="big-search" id="bigSearchForm" role="search">
+    <div class="big-search-row">
+      <div class="big-search-inputwrap">
+        <label class="sr-only" for="bigSearchInput" style="position:absolute;left:-9999px">Search products</label>
+        <span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);color:hsl(var(--muted-foreground));pointer-events:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input id="bigSearchInput" type="search" placeholder="Search products..." autocomplete="off" style="padding-left:48px">
+        <button type="button" class="clear-x" id="clearSearchBtn" aria-label="Clear search">×</button>
+      </div>
+      <button type="button" class="voice-btn" id="voiceBtn" aria-label="Voice search" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+      <button class="btn" type="submit" style="background:hsl(var(--accent-pink));color:hsl(var(--dark-green))">Search</button>
+    </div>
+    <div class="chip-row" id="recentChipsRow" hidden><span class="chip-label">Recent</span><span id="recentChips" style="display:contents"></span></div>
+    <div class="chip-row" id="popularChipsRow" hidden><span class="chip-label">Popular</span><span id="popularChips" style="display:contents"></span></div>
+  </form>
+</section>
+
+<div class="wrap">
+  <div class="results-head">
+    <div>
+      <h2 id="resultsTitle">All Products</h2>
+      <p class="count" id="resultsCount"></p>
+    </div>
+  </div>
+  <p class="did-you-mean" id="didYouMean" hidden></p>
+
+  <div class="layout">
+    <aside class="filters-panel" id="filtersPanel" aria-label="Search filters">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Filters</h2>
+        <button type="button" class="btn btn-ghost btn-small" id="filtersClose" style="padding:7px 14px">Close</button>
+      </div>
+      <div class="filter-group">
+        <h3>Category</h3>
+        <div id="catFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h3>Pack Size</h3>
+        <div id="packFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h3>Brand</h3>
+        <label class="check-row"><input type="checkbox" id="brandFilter" checked> Camdev Pro <span class="cnt" id="brandCount"></span></label>
+      </div>
+      <div class="filter-group">
+        <h3>Price (₹)</h3>
+        <div class="price-range">
+          <input id="priceMin" type="number" min="0" placeholder="Min" aria-label="Minimum price">
+          <span aria-hidden="true">–</span>
+          <input id="priceMax" type="number" min="0" placeholder="Max" aria-label="Maximum price">
+        </div>
+        <p class="filter-note">Products priced on request are excluded while a price range is set.</p>
+      </div>
+      <div class="filter-group">
+        <h3>Rating</h3>
+        <label class="radio-row"><input type="radio" name="minRating" value="0" checked> Any rating</label>
+        <label class="radio-row"><input type="radio" name="minRating" value="3"> 3★ &amp; up</label>
+        <label class="radio-row"><input type="radio" name="minRating" value="4"> 4★ &amp; up</label>
+        <label class="radio-row"><input type="radio" name="minRating" value="4.5"> 4.5★ &amp; up</label>
+      </div>
+      <div style="margin-top:20px"><button type="button" class="btn btn-ghost btn-small" id="clearFiltersBtn2" style="width:100%">Clear All Filters</button></div>
+    </aside>
+
+    <div>
+      <div class="sort-row">
+        <button type="button" class="btn btn-ghost filters-toggle" id="filtersToggle" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>
+          Filters <span id="filtersActiveCount"></span>
+        </button>
+        <span></span>
+        <label>Sort
+          <select id="sortSelect" aria-label="Sort results">
+            <option value="relevance">Relevance</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+            <option value="best-selling">Best Selling</option>
+          </select>
+        </label>
+      </div>
+      <div class="tags-row" id="tagsRow"></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="no-results" id="noResults" hidden>
+        <h2 id="noResultsTitle">No results found</h2>
+        <p id="noResultsText"></p>
+        <div class="tips">
+          <span>Check your spelling, or try fewer, broader terms.</span>
+          <span>Try searching for a benefit — immunity, stamina, vitality — or an ingredient like Ashwagandha.</span>
+        </div>
+        <div class="chip-row" id="noResultsChips" style="justify-content:center"></div>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" id="noResultsBrowse">Browse All Products</button>
+          <a class="btn" href="/#products">Shop Categories in Store</a>
+        </div>
+      </div>
+      <div class="popular-grid" id="popularSection" hidden>
+        <h2>Popular right now</h2>
+        <div class="grid" id="popularGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-backdrop" id="filtersBackdrop"></div>
+
+<footer class="checkout-foot">
+  <div class="inner">
+    <span>© <span id="year"></span> Camdev Pro</span>
+    <span>Need help? WhatsApp us at +91 97797 18814</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CART_KEY = "camdev_cart_v1";
+const GUEST_WISH_KEY = "camdev_guest_wishlist";
+const RECENT_KEY = "camdev_recent_searches";
+let products = [];
+let reviewAgg = {}; // id -> {average,count}
+let wishCounts = {};
+let user = null;
+let wishlistIds = new Set();
+let query = "";
+let sortMode = "relevance";
+let debounceTimer = null;
+let analyticsSentFor = "";
+
+const filters = { excludeCats: new Set(), excludePacks: new Set(), brand: true, minPrice: "", maxPrice: "", minRating: 0 };
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format((Number(paise) || 0) / 100);
+const priceLabel = (p) => (p && p.priceConfigured ? money(p.pricePaise) : "Price on request");
+const packLabel = (p) => p.packSize || "Wellness Pack";
+const productById = (id) => products.find((p) => p.id === id);
+const starsText = (r) => { const f = Math.round(Number(r) || 0); return "★★★★★".slice(0, f) + "☆☆☆☆☆".slice(0, 5 - f); };
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+}
+async function api(path, options = {}) {
+  const res = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...options });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+function trackAnalytics(type, q, resultCount, productId) {
+  try {
+    fetch("/api/search-analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, query: q || "", resultCount: resultCount ?? null, productId: productId || "" }),
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+
+/* Recents */
+function getRecents() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => typeof x === "string").slice(0, 8) : [];
+  } catch { return []; }
+}
+function saveRecent(q) {
+  const term = q.trim();
+  if (!term) return;
+  const next = [term, ...getRecents().filter((x) => x.toLowerCase() !== term.toLowerCase())].slice(0, 8);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch {}
+  renderRecentChips();
+}
+function renderRecentChips() {
+  const recents = getRecents();
+  $("#recentChipsRow").hidden = recents.length === 0;
+  $("#recentChips").innerHTML = recents.map((r) => `<button type="button" class="chip" data-chip="${esc(r)}">${esc(r)}</button>`).join("");
+}
+async function renderPopularChips() {
+  let terms = [];
+  try {
+    const data = await (await fetch("/api/search/popular")).json();
+    terms = (data.terms || []).map((t) => t.query).filter(Boolean);
+  } catch {}
+  if (terms.length < 3) terms = ["ALFA PLUS", "Ashwagandha", "Immunity", "CAMDEV PRO", "Kiran"];
+  $("#popularChipsRow").hidden = false;
+  $("#popularChips").innerHTML = terms.slice(0, 6).map((t) => `<button type="button" class="chip" data-chip="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#noResultsChips").innerHTML = terms.slice(0, 5).map((t) => `<button type="button" class="chip" data-chip="${esc(t)}" style="color:hsl(var(--primary-dark));border-color:hsl(var(--border))">${esc(t)}</button>`).join("");
+}
+
+/* Matching + highlighting */
+function queryTerms(q) {
+  return q.toLowerCase().split(/\s+/).filter((w) => w.length >= 2);
+}
+function haystack(p) {
+  return [p.name, p.category, p.tagline, p.packSize, p.description, ...(p.details || []), ...((p.ingredients || []).flatMap((i) => [i.name, i.benefits]))].join(" ").toLowerCase();
+}
+function matchesQuery(p, q) {
+  if (!q.trim()) return true;
+  const hay = haystack(p);
+  return queryTerms(q).every((t) => hay.includes(t));
+}
+function relevanceScore(p, q) {
+  const terms = queryTerms(q);
+  if (!terms.length) return 0;
+  let score = 0;
+  terms.forEach((t) => {
+    if (p.name.toLowerCase().includes(t)) score += 3;
+    if (p.category.toLowerCase().includes(t)) score += 2;
+    if ((p.tagline || "").toLowerCase().includes(t)) score += 2;
+    if ((p.packSize || "").toLowerCase().includes(t)) score += 1;
+    if ((p.description || "").toLowerCase().includes(t)) score += 1;
+    if ((p.details || []).join(" ").toLowerCase().includes(t)) score += 1;
+    if ((p.ingredients || []).map((i) => i.name).join(" ").toLowerCase().includes(t)) score += 2;
+  });
+  return score;
+}
+function highlight(text, q) {
+  let out = esc(text);
+  queryTerms(q).forEach((t) => {
+    const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+    out = out.replace(re, "<mark>$1</mark>");
+  });
+  return out;
+}
+function levenshtein(a, b) {
+  const m = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= b.length; j++) m[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return m[a.length][b.length];
+}
+function didYouMean(q) {
+  const terms = queryTerms(q);
+  if (!terms.length) return "";
+  const vocab = new Set();
+  products.forEach((p) => {
+    [p.name, p.category, ...((p.ingredients || []).map((i) => i.name))].join(" ").split(/\s+/).forEach((w) => {
+      const clean = w.replace(/[^a-z0-9+-]/gi, "");
+      if (clean.length >= 3) vocab.add(clean);
+    });
+  });
+  let best = "", bestDist = Infinity;
+  terms.forEach((t) => {
+    vocab.forEach((v) => {
+      const d = levenshtein(t, v.toLowerCase());
+      if (d < bestDist) { bestDist = d; best = v; }
+    });
+  });
+  const threshold = terms.some((t) => t.length <= 4) ? 1 : 2;
+  // Replace the closest query term with the suggestion
+  if (best && bestDist <= threshold && best.toLowerCase() !== q.trim().toLowerCase()) {
+    const words = q.trim().split(/\s+/);
+    const idx = words.findIndex((w) => levenshtein(w.toLowerCase(), best.toLowerCase()) === bestDist);
+    if (idx >= 0) words[idx] = best;
+    return words.join(" ");
+  }
+  return "";
+}
+
+/* Filters */
+function packOf(p) { return p.packSize || "Wellness Pack"; }
+function facetCounts(base) {
+  const cats = {}, packs = {};
+  base.forEach((p) => {
+    cats[p.category] = (cats[p.category] || 0) + 1;
+    packs[packOf(p)] = (packs[packOf(p)] || 0) + 1;
+  });
+  return { cats, packs };
+}
+function renderFacets(base) {
+  const { cats, packs } = facetCounts(base);
+  $("#catFilters").innerHTML = Object.keys(cats).sort().map((c) => `
+    <label class="check-row"><input type="checkbox" data-facet-cat="${esc(c)}" ${!filters.excludeCats.has(c) ? "checked" : ""}> ${esc(c)} <span class="cnt">(${cats[c]})</span></label>`).join("");
+  $("#packFilters").innerHTML = Object.keys(packs).sort().map((c) => `
+    <label class="check-row"><input type="checkbox" data-facet-pack="${esc(c)}" ${!filters.excludePacks.has(c) ? "checked" : ""}> ${esc(c)} <span class="cnt">(${packs[c]})</span></label>`).join("");
+  $("#brandCount").textContent = `(${base.length})`;
+}
+function activeTagCount() {
+  let n = filters.excludeCats.size + filters.excludePacks.size;
+  if (!filters.brand) n += 1;
+  if (filters.minPrice) n += 1;
+  if (filters.maxPrice) n += 1;
+  if (filters.minRating > 0) n += 1;
+  return n;
+}
+function renderTags() {
+  const tags = [];
+  filters.excludeCats.forEach((c) => tags.push({ type: "cat", value: c, label: `Exclude: ${c}` }));
+  filters.excludePacks.forEach((c) => tags.push({ type: "pack", value: c, label: `Exclude: ${c}` }));
+  if (!filters.brand) tags.push({ type: "brand", value: "Camdev Pro", label: "Brand: Camdev Pro removed" });
+  if (filters.minPrice) tags.push({ type: "minPrice", value: filters.minPrice, label: `Min ₹${filters.minPrice}` });
+  if (filters.maxPrice) tags.push({ type: "maxPrice", value: filters.maxPrice, label: `Max ₹${filters.maxPrice}` });
+  if (filters.minRating > 0) tags.push({ type: "rating", value: String(filters.minRating), label: `${filters.minRating}★ & up` });
+  $("#tagsRow").innerHTML = tags.length
+    ? tags.map((t) => `<span class="tag">${esc(t.label)}<button type="button" data-clear-tag="${esc(t.type)}|${esc(t.value)}" aria-label="Remove filter ${esc(t.label)}">×</button></span>`).join("") +
+      `<button type="button" class="clear-all" id="clearAllTags">Clear all filters</button>`
+    : "";
+  const n = activeTagCount();
+  $("#filtersActiveCount").textContent = n ? `(${n})` : "";
+  $("#clearAllTags")?.addEventListener("click", clearAllFilters);
+}
+function clearAllFilters() {
+  filters.excludeCats.clear(); filters.excludePacks.clear();
+  filters.brand = true; filters.minPrice = ""; filters.maxPrice = ""; filters.minRating = 0;
+  $("#brandFilter").checked = true;
+  $("#priceMin").value = ""; $("#priceMax").value = "";
+  const r0 = document.querySelector('input[name="minRating"][value="0"]');
+  if (r0) r0.checked = true;
+  runSearch(false);
+}
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-chip]");
+  if (chip) {
+    query = chip.dataset.chip;
+    $("#bigSearchInput").value = query;
+    submitSearch(query);
+    return;
+  }
+  const clearTag = e.target.closest("[data-clear-tag]");
+  if (clearTag) {
+    const [type, value] = clearTag.dataset.clearTag.split("|");
+    if (type === "cat") filters.excludeCats.delete(value);
+    if (type === "pack") filters.excludePacks.delete(value);
+    if (type === "brand") { filters.brand = true; $("#brandFilter").checked = true; }
+    if (type === "minPrice") { filters.minPrice = ""; $("#priceMin").value = ""; }
+    if (type === "maxPrice") { filters.maxPrice = ""; $("#priceMax").value = ""; }
+    if (type === "rating") { filters.minRating = 0; const r0 = document.querySelector('input[name="minRating"][value="0"]'); if (r0) r0.checked = true; }
+    runSearch(false);
+    return;
+  }
+  const wish = e.target.closest("[data-wish-card]");
+  if (wish) { toggleCardWishlist(wish.dataset.wishCard, wish); return; }
+  const add = e.target.closest("[data-add-result]");
+  if (add) { addToCartLocal(add.dataset.addResult, 1); const p = productById(add.dataset.addResult); if (p) toast(`Added ${p.name} to your bag`); }
+});
+document.addEventListener("change", (e) => {
+  const cat = e.target.closest("[data-facet-cat]");
+  if (cat) { cat.checked ? filters.excludeCats.delete(cat.dataset.facetCat) : filters.excludeCats.add(cat.dataset.facetCat); runSearch(false); return; }
+  const pack = e.target.closest("[data-facet-pack]");
+  if (pack) { pack.checked ? filters.excludePacks.delete(pack.dataset.facetPack) : filters.excludePacks.add(pack.dataset.facetPack); runSearch(false); }
+});
+$("#brandFilter").addEventListener("change", (e) => { filters.brand = e.target.checked; runSearch(false); });
+$("#priceMin").addEventListener("change", (e) => { filters.minPrice = e.target.value; runSearch(false); });
+$("#priceMax").addEventListener("change", (e) => { filters.maxPrice = e.target.value; runSearch(false); });
+document.querySelectorAll('input[name="minRating"]').forEach((r) => r.addEventListener("change", () => { filters.minRating = Number(r.value); runSearch(false); }));
+$("#sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; runSearch(false); });
+$("#clearFiltersBtn2").addEventListener("click", clearAllFilters);
+$("#noResultsBrowse").addEventListener("click", () => {
+  query = "";
+  $("#bigSearchInput").value = "";
+  clearAllFilters();
+});
+
+/* Mobile filter sheet */
+function setFiltersOpen(open) {
+  $("#filtersPanel").classList.toggle("open", open);
+  $("#filtersBackdrop").classList.toggle("show", open);
+  $("#filtersToggle").setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open && window.innerWidth <= 900 ? "hidden" : "";
+}
+$("#filtersToggle").addEventListener("click", () => setFiltersOpen(true));
+$("#filtersClose").addEventListener("click", () => setFiltersOpen(false));
+$("#filtersBackdrop").addEventListener("click", () => setFiltersOpen(false));
+
+/* Cards */
+function starsFor(p) {
+  const agg = reviewAgg[p.id];
+  if (!agg || !agg.count) return "";
+  const full = Math.round(agg.average);
+  return `<div class="stars" aria-label="Rated ${agg.average.toFixed(1)} out of 5">${"★★★★★".slice(0, full)}${"☆☆☆☆☆".slice(0, 5 - full)} <span class="rev">${agg.average.toFixed(1)} (${agg.count})</span></div>`;
+}
+function resultCardHtml(p) {
+  return `<article class="result-card">
+    <a class="media" href="/product/${encodeURIComponent(p.id)}" aria-label="View ${esc(p.name)}">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+    </a>
+    <button type="button" class="wish-btn ${wishlistIds.has(p.id) ? "on" : ""}" data-wish-card="${esc(p.id)}" aria-label="Toggle ${esc(p.name)} in wishlist" aria-pressed="${wishlistIds.has(p.id)}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    </button>
+    <div class="result-body">
+      <span class="cat">${esc(p.category)}</span>
+      <h3><a href="/product/${encodeURIComponent(p.id)}">${highlight(p.name, query)}</a></h3>
+      <span class="pack">${esc(packLabel(p))}</span>
+      ${starsFor(p)}
+      <span class="price-now">${priceLabel(p)}</span>
+      <div class="result-actions">
+        <button type="button" class="btn btn-small" data-add-result="${esc(p.id)}">Add to Cart</button>
+        <a class="btn btn-ghost btn-small" href="/product/${encodeURIComponent(p.id)}" style="text-decoration:none">View</a>
+      </div>
+    </div>
+  </article>`;
+}
+function sortedResults(list) {
+  const indexed = list.map((p, i) => ({ p, i }));
+  if (sortMode === "price-asc") indexed.sort((a, b) => ((a.p.priceConfigured ? a.p.pricePaise : Infinity) - (b.p.priceConfigured ? b.p.pricePaise : Infinity)) || a.i - b.i);
+  else if (sortMode === "price-desc") indexed.sort((a, b) => ((b.p.priceConfigured ? b.p.pricePaise : -1) - (a.p.priceConfigured ? a.p.pricePaise : -1)) || a.i - b.i);
+  else if (sortMode === "newest") indexed.sort((a, b) => b.i - a.i);
+  else if (sortMode === "best-selling") indexed.sort((a, b) => (((wishCounts[b.p.id] || 0) * 2 + (reviewAgg[b.p.id]?.count || 0)) - ((wishCounts[a.p.id] || 0) * 2 + (reviewAgg[a.p.id]?.count || 0))) || a.i - b.i);
+  else indexed.sort((a, b) => (relevanceScore(b.p, query) - relevanceScore(a.p, query)) || a.i - b.i);
+  return indexed.map((x) => x.p);
+}
+function applyFilters(list) {
+  return list.filter((p) => {
+    if (!filters.brand) return false;
+    if (filters.excludeCats.has(p.category)) return false;
+    if (filters.excludePacks.has(packOf(p))) return false;
+    if (filters.minPrice || filters.maxPrice) {
+      if (!p.priceConfigured) return false;
+      const min = filters.minPrice ? Number(filters.minPrice) * 100 : 0;
+      const max = filters.maxPrice ? Number(filters.maxPrice) * 100 : Infinity;
+      if (p.pricePaise < min || p.pricePaise > max) return false;
+    }
+    if (filters.minRating > 0) {
+      const agg = reviewAgg[p.id];
+      if (!agg || !agg.count || agg.average < filters.minRating) return false;
+    }
+    return true;
+  });
+}
+function runSearch(recordAnalytics = false) {
+  const base = products.filter((p) => matchesQuery(p, query));
+  renderFacets(base);
+  const results = sortedResults(applyFilters(base));
+  const grid = $("#resultsGrid");
+  grid.innerHTML = results.map(resultCardHtml).join("");
+  const hasQuery = query.trim().length > 0;
+  $("#resultsTitle").textContent = hasQuery ? "Search Results" : "All Products";
+  $("#resultsCount").textContent = hasQuery
+    ? `${results.length} result${results.length === 1 ? "" : "s"} for “${query.trim()}”`
+    : `${results.length} product${results.length === 1 ? "" : "s"}`;
+  const noRes = results.length === 0;
+  $("#noResults").hidden = !noRes;
+  $("#popularSection").hidden = !noRes;
+  if (noRes) {
+    $("#noResultsTitle").textContent = hasQuery ? `No results found for “${query.trim()}”` : "No products match those filters";
+    $("#noResultsText").textContent = hasQuery
+      ? "Try checking your spelling or using fewer, broader terms."
+      : "Try removing a filter or two to see more products.";
+    const suggestion = hasQuery ? didYouMean(query) : "";
+    const dym = $("#didYouMean");
+    if (suggestion) {
+      dym.hidden = false;
+      dym.innerHTML = `Did you mean <button type="button" id="dymBtn">${esc(suggestion)}</button>?`;
+      $("#dymBtn").addEventListener("click", () => {
+        query = suggestion;
+        $("#bigSearchInput").value = suggestion;
+        updateClearBtn();
+        const url = new URL(location.href);
+        url.searchParams.set("q", suggestion);
+        history.replaceState({}, "", url);
+        runSearch(true);
+      });
+    } else {
+      dym.hidden = true;
+      dym.innerHTML = "";
+    }
+    $("#popularGrid").innerHTML = products.map(resultCardHtml).join("");
+  } else {
+    $("#didYouMean").hidden = true;
+  }
+  renderTags();
+  if (recordAnalytics && query.trim()) {
+    const key = `${query.trim().toLowerCase()}|${results.length}`;
+    if (analyticsSentFor !== key) {
+      analyticsSentFor = key;
+      saveRecent(query);
+      trackAnalytics(noRes ? "no_result" : "search", query.trim(), results.length, "");
+      if (noRes) trackAnalytics("search", query.trim(), 0, "");
+    }
+  }
+}
+function submitSearch(q) {
+  query = q;
+  const url = new URL(location.href);
+  if (q.trim()) url.searchParams.set("q", q.trim()); else url.searchParams.delete("q");
+  history.replaceState({}, "", url);
+  runSearch(true);
+}
+
+/* Search input behavior, clear + voice */
+function updateClearBtn() {
+  $("#clearSearchBtn").classList.toggle("show", $("#bigSearchInput").value.length > 0);
+}
+$("#bigSearchInput").addEventListener("input", (e) => {
+  query = e.target.value;
+  updateClearBtn();
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => runSearch(false), 80);
+});
+$("#bigSearchInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); submitSearch(e.target.value); }
+});
+$("#bigSearchForm").addEventListener("submit", (e) => { e.preventDefault(); submitSearch($("#bigSearchInput").value); });
+$("#clearSearchBtn").addEventListener("click", () => {
+  $("#bigSearchInput").value = "";
+  query = "";
+  updateClearBtn();
+  const url = new URL(location.href);
+  url.searchParams.delete("q");
+  history.replaceState({}, "", url);
+  runSearch(false);
+  $("#bigSearchInput").focus();
+});
+(function initVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $("#voiceBtn");
+  if (!SR) return;
+  btn.hidden = false;
+  btn.addEventListener("click", () => {
+    const rec = new SR();
+    rec.lang = "en-IN";
+    rec.interimResults = false;
+    btn.classList.add("listening");
+    rec.onresult = (ev) => {
+      const text = ev.results[0][0].transcript;
+      $("#bigSearchInput").value = text;
+      updateClearBtn();
+      submitSearch(text);
+    };
+    rec.onerror = () => toast("Voice search didn't catch that — please type instead");
+    rec.onend = () => btn.classList.remove("listening");
+    try { rec.start(); } catch { btn.classList.remove("listening"); }
+  });
+})();
+
+/* Cart + wishlist */
+function getCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => x && typeof x.id === "string") : [];
+  } catch { return []; }
+}
+function addToCartLocal(id, quantity = 1) {
+  const cart = getCart();
+  const row = cart.find((x) => x.id === id);
+  if (row) row.quantity = Math.min(20, (Number(row.quantity) || 1) + quantity);
+  else cart.push({ id, quantity });
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+}
+function getGuestWishlist() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("camdev_guest_wishlist") || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => x && typeof x.productId === "string") : [];
+  } catch { return []; }
+}
+function saveGuestWishlist(list) {
+  try { localStorage.setItem("camdev_guest_wishlist", JSON.stringify(list)); } catch {}
+}
+async function toggleCardWishlist(id, btn) {
+  if (user) {
+    try {
+      if (wishlistIds.has(id)) {
+        await api(`/api/account/wishlist/${encodeURIComponent(id)}`, { method: "DELETE" });
+        wishlistIds.delete(id);
+        toast("Removed from wishlist");
+      } else {
+        await api("/api/account/wishlist", { method: "POST", body: JSON.stringify({ productId: id }) });
+        wishlistIds.add(id);
+        toast("Saved to your wishlist");
+      }
+    } catch (err) { toast(err.message); return; }
+  } else {
+    const list = getGuestWishlist();
+    if (list.some((x) => x.productId === id)) {
+      saveGuestWishlist(list.filter((x) => x.productId !== id));
+      wishlistIds.delete(id);
+      toast("Removed from wishlist");
+    } else {
+      saveGuestWishlist([...list, { productId: id, addedAt: new Date().toISOString(), priceAlert: false }]);
+      wishlistIds.add(id);
+      toast("Saved on this device — sign in to sync");
+    }
+  }
+  btn.classList.toggle("on", wishlistIds.has(id));
+  btn.setAttribute("aria-pressed", String(wishlistIds.has(id)));
+}
+document.addEventListener("click", (e) => {
+  const cardLink = e.target.closest('a[href^="/product/"]');
+  if (cardLink) {
+    const id = cardLink.getAttribute("href").split("/").pop();
+    trackAnalytics("click", query, null, id);
+  }
+});
+
+/* Init */
+(async function init() {
+  $("#year").textContent = new Date().getFullYear();
+  try { products = await (await fetch("/api/products")).json(); } catch { products = []; }
+  try { wishCounts = (await (await fetch("/api/wishlist/counts")).json()).counts || {}; } catch { wishCounts = {}; }
+  await Promise.all(products.map(async (p) => {
+    try {
+      const data = await (await fetch(`/api/products/${encodeURIComponent(p.id)}/reviews`)).json();
+      reviewAgg[p.id] = { average: data.average || 0, count: data.count || 0 };
+    } catch { reviewAgg[p.id] = { average: 0, count: 0 }; }
+  }));
+  try {
+    const me = await api("/api/account/me");
+    if (me.authenticated) {
+      user = me.customer;
+      const wish = await api("/api/account/wishlist");
+      wishlistIds = new Set((wish.wishlist || []).map((w) => w.productId));
+    }
+  } catch {}
+  if (!user) wishlistIds = new Set(getGuestWishlist().map((x) => x.productId));
+  renderRecentChips();
+  renderPopularChips();
+  const initialQ = new URLSearchParams(location.search).get("q") || "";
+  if (initialQ) {
+    $("#bigSearchInput").value = initialQ;
+    query = initialQ;
+    updateClearBtn();
+  }
+  runSearch(Boolean(initialQ));
+})();
+</script>
+</body>
+</html>

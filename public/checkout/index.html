@@ -1,0 +1,1107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14342a">
+<meta name="description" content="Secure checkout at Camdev Pro.">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkout | Camdev Pro</title>
+<link rel="icon" href="/images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root {
+  --background: 42 38% 95%;
+  --surface: 40 32% 92%;
+  --surface-raised: 40 40% 97%;
+  --border: 40 20% 84%;
+  --foreground: 160 29% 16%;
+  --muted-foreground: 160 12% 40%;
+  --primary: 158 38% 24%;
+  --primary-dark: 158 42% 18%;
+  --primary-light: 150 28% 90%;
+  --accent-pink: 340 72% 86%;
+  --accent-pink-strong: 340 55% 72%;
+  --accent-coral: 8 74% 62%;
+  --dark-green: 158 40% 15%;
+  --ivory: 42 38% 95%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-weight: 400; margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+/* Minimal header */
+.mini-head {
+  position: sticky; top: 0; z-index: 20; background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 32px;
+}
+.mini-head .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-badge { width: 30px; height: 30px; border-radius: 9px; background: hsl(var(--accent-pink)); color: hsl(var(--dark-green)); display: grid; place-items: center; }
+.brand-name { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
+.help-link { font-weight: 600; font-size: 14px; color: hsl(var(--primary-dark)); text-decoration: none; }
+.help-link:hover { text-decoration: underline; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 36px 32px 70px; }
+
+/* Progress */
+.steps { list-style: none; display: flex; gap: 0; margin: 0 0 32px; padding: 0; }
+.steps li { flex: 1; }
+.step-btn {
+  width: 100%; background: none; border: 0; padding: 0 6px 12px; text-align: center;
+  font-weight: 600; font-size: 13px; color: hsl(var(--muted-foreground));
+  border-bottom: 3px solid hsl(var(--border)); position: relative;
+}
+.step-btn .n {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid hsl(var(--border)); background: #fff; margin-bottom: 6px; font-size: 13px;
+}
+.step-btn .lbl { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+.steps li.current .step-btn { color: hsl(var(--foreground)); border-color: hsl(var(--primary)); }
+.steps li.current .n { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: #fff; }
+.steps li.done .step-btn { color: hsl(var(--primary-dark)); border-color: hsl(var(--primary)); cursor: pointer; }
+.steps li.done .n { background: hsl(var(--primary-light)); border-color: hsl(var(--primary)); color: hsl(var(--primary-dark)); }
+.steps li.todo .step-btn { cursor: default; }
+
+.layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: start; }
+.panel { background: #fff; border: 1px solid hsl(var(--border)); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+.step-panel h2 { font-size: 26px; margin-bottom: 6px; }
+.step-panel .lede { color: hsl(var(--muted-foreground)); font-weight: 300; margin: 0 0 22px; font-size: 15px; }
+.form-error { display: none; background: hsl(8 74% 62% / .12); color: hsl(8 60% 38%); border: 1px solid hsl(8 74% 62% / .4); border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 18px; }
+.form-error.show { display: block; }
+
+.seg { display: flex; gap: 8px; background: hsl(var(--surface)); border-radius: 999px; padding: 5px; margin-bottom: 22px; max-width: 420px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 10px 14px; font-weight: 600; font-size: 14px; color: hsl(var(--muted-foreground)); }
+.seg button.active { background: hsl(var(--primary)); color: #fff; }
+.account-chip { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: hsl(var(--primary-light)); border: 1px solid hsl(var(--primary-muted, 150 22% 78%)); border-radius: 14px; padding: 13px 16px; margin-bottom: 22px; font-size: 14.5px; }
+.field { margin-bottom: 16px; }
+.field label, .fld-label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 7px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 12px 16px; border: 1.5px solid hsl(var(--border)); border-radius: 12px;
+  background: #fff; color: hsl(var(--foreground)); font-size: 15px; outline: none;
+}
+.field textarea { min-height: 92px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: hsl(var(--primary)); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-row3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; margin: 10px 0; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
+.check-row .hint { display: block; font-size: 13px; color: hsl(var(--muted-foreground)); font-weight: 300; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; padding: 13px 28px; font-weight: 600; font-size: 14.5px;
+  border: 1.5px solid transparent; text-decoration: none; background: hsl(var(--primary)); color: #fff;
+  transition: background .18s ease, transform .18s ease;
+}
+.btn:hover { background: hsl(var(--primary-dark)); }
+.btn:active { transform: scale(.98); }
+.btn-ghost { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+.btn-ghost:hover { background: transparent; border-color: hsl(var(--foreground)); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+.btn-row .spacer { flex: 1; }
+
+.radio-card {
+  display: flex; gap: 14px; align-items: flex-start; border: 1.5px solid hsl(var(--border));
+  border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; cursor: pointer; background: #fff;
+}
+.radio-card:hover { border-color: hsl(var(--primary)); }
+.radio-card input { width: 19px; height: 19px; margin-top: 3px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
+.radio-card.selected { border-color: hsl(var(--primary)); background: hsl(var(--surface-raised)); }
+.radio-card.disabled { opacity: .55; cursor: not-allowed; }
+.radio-card .r-title { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.radio-card .r-sub { color: hsl(var(--muted-foreground)); font-weight: 300; font-size: 14px; margin-top: 2px; }
+.radio-card .r-price { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.radio-card .r-date { color: hsl(var(--primary-dark)); font-weight: 600; font-size: 13.5px; }
+.soon-badge { background: hsl(var(--accent-pink)); color: hsl(340 45% 32%); border-radius: 999px; padding: 2px 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.pay-note { display: none; background: hsl(var(--surface)); border: 1px solid hsl(var(--border)); border-radius: 14px; padding: 14px 16px; font-size: 14px; font-weight: 300; color: hsl(var(--muted-foreground)); margin: 4px 0 18px 33px; }
+.pay-note.show { display: block; }
+.pay-accept { margin-bottom: 22px; }
+.pay-accept .pa-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.pay-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pay-badges span { border: 1.5px solid hsl(var(--border)); background: #fff; border-radius: 10px; padding: 7px 14px; font-size: 13px; font-weight: 700; color: hsl(var(--foreground)); }
+.summary .pay-badges span { border-color: rgba(247,241,229,.4); background: transparent; color: hsl(var(--ivory)); }
+
+/* Summary sidebar */
+.summary { position: sticky; top: 96px; background: hsl(var(--dark-green)); color: hsl(var(--ivory)); border-radius: 20px; padding: 26px; }
+.summary h2 { font-size: 22px; margin-bottom: 18px; }
+.summary-toggle { display: none; }
+.sum-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.sum-item:first-of-type { border-top: 0; }
+.sum-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; }
+.sum-item .grow { flex: 1; min-width: 0; }
+.sum-item .nm { font-weight: 600; font-size: 14px; }
+.sum-item .meta { font-size: 12.5px; opacity: .7; font-weight: 300; }
+.sum-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 14.5px; border-top: 1px solid rgba(255,255,255,.14); }
+.sum-row.total { font-size: 18px; font-weight: 700; border-top: 2px solid rgba(255,255,255,.3); margin-top: 6px; padding-top: 14px; }
+.sum-note { font-size: 12.5px; opacity: .7; font-weight: 300; margin-top: 12px; }
+.trust-badges { display: flex; flex-direction: column; gap: 9px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; font-weight: 600; }
+.trust-badges span { display: inline-flex; gap: 9px; align-items: center; }
+.trust-badges svg { width: 16px; height: 16px; color: hsl(var(--accent-pink)); flex-shrink: 0; }
+
+/* Review */
+.review-block { border: 1px solid hsl(var(--border)); border-radius: 16px; padding: 20px; margin-bottom: 14px; background: hsl(var(--surface-raised)); }
+.review-block .rb-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.review-block h3 { font-size: 17px; }
+.review-block .rb-body { font-weight: 300; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.review-block .rb-body strong { color: hsl(var(--foreground)); font-weight: 600; }
+.edit-link { background: none; border: 0; padding: 0; color: hsl(var(--primary-dark)); font-weight: 700; font-size: 13.5px; }
+.edit-link:hover { text-decoration: underline; }
+.terms-row { font-size: 14.5px; }
+.terms-row button.linklike { background: none; border: 0; padding: 0; color: hsl(var(--primary-dark)); font-weight: 600; text-decoration: underline; font-size: inherit; }
+dialog.policy { border: 1px solid hsl(var(--border)); border-radius: 20px; padding: 30px; max-width: 560px; width: calc(100vw - 40px); background: hsl(var(--background)); color: hsl(var(--foreground)); }
+dialog.policy::backdrop { background: rgba(18, 38, 30, .55); }
+dialog.policy h2 { font-size: 24px; margin-bottom: 12px; }
+dialog.policy p, dialog.policy li { font-weight: 300; font-size: 15px; }
+dialog.policy ul { padding-left: 20px; }
+
+/* Confirmation */
+.confirm-hero { text-align: center; padding: 20px 0 8px; }
+.confirm-hero .check-ring { width: 74px; height: 74px; margin: 0 auto 18px; border-radius: 50%; background: hsl(var(--primary)); color: #fff; display: grid; place-items: center; }
+.confirm-hero h1 { font-size: clamp(32px, 5vw, 52px); }
+.confirm-hero .order-no { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .05em; color: hsl(var(--primary-dark)); margin-top: 8px; }
+.confirm-hero p { color: hsl(var(--muted-foreground)); font-weight: 300; max-width: 560px; margin: 12px auto 0; }
+
+.checkout-foot { border-top: 1px solid hsl(var(--border)); padding: 26px 32px 34px; }
+.checkout-foot .inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; color: hsl(var(--muted-foreground)); font-size: 13px; font-weight: 300; }
+.foot-badges { display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; color: hsl(var(--foreground)); }
+.foot-badges span { display: inline-flex; gap: 8px; align-items: center; }
+.foot-badges svg { width: 16px; height: 16px; color: hsl(var(--accent-pink-strong)); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 80px);
+  background: hsl(var(--foreground)); color: #fff; border-radius: 999px; padding: 12px 22px;
+  font-size: 14px; font-weight: 500; opacity: 0; transition: transform .25s ease, opacity .25s ease; z-index: 60; max-width: 92vw; text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; order: -1; padding: 18px 20px; }
+  .summary-toggle {
+    display: flex; width: 100%; justify-content: space-between; align-items: center;
+    background: none; border: 0; color: hsl(var(--ivory)); font-family: 'Anton', sans-serif;
+    font-size: 18px; letter-spacing: .03em; text-transform: uppercase; padding: 0;
+  }
+  .summary-body { display: none; margin-top: 16px; }
+  .summary.open .summary-body { display: block; }
+  .summary-toggle .chev { transition: transform .2s ease; }
+  .summary.open .summary-toggle .chev { transform: rotate(180deg); }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 24px 18px 56px; }
+  .mini-head { padding: 12px 18px; }
+  .field-row, .field-row3 { grid-template-columns: 1fr; }
+  .panel { padding: 22px 18px; }
+  .steps li .step-btn .lbl { font-size: 10px; }
+  .pay-note { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="mini-head">
+  <a class="brand" href="/">
+    <img class="site-logo-mark" src="/images/logo-mark.png" alt="Camdev Pro logo" style="height:36px;width:auto;display:block">
+    <span class="brand-name">Camdev Pro</span>
+  </a>
+  <a class="help-link" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20need%20help%20with%20my%20checkout." target="_blank" rel="noopener">Need help? WhatsApp us</a>
+</header>
+
+<div class="wrap">
+  <!-- Empty cart -->
+  <div id="emptyView" class="panel" hidden style="text-align:center;padding:56px 28px">
+    <h2 style="font-size:30px;margin-bottom:10px">Your bag is empty</h2>
+    <p style="color:hsl(var(--muted-foreground));font-weight:300;margin:0 0 24px">Add CAMDEV PRO, KIRAN PLUS, or ALFA PLUS to start checkout.</p>
+    <a class="btn" href="/#products">Start Shopping</a>
+  </div>
+
+  <div id="checkoutApp" hidden>
+    <ol class="steps" aria-label="Checkout progress">
+      <li data-step-dot="1"><button type="button" class="step-btn" data-goto="1"><span class="n">1</span><span class="lbl">Information</span></button></li>
+      <li data-step-dot="2"><button type="button" class="step-btn" data-goto="2"><span class="n">2</span><span class="lbl">Shipping</span></button></li>
+      <li data-step-dot="3"><button type="button" class="step-btn" data-goto="3"><span class="n">3</span><span class="lbl">Payment</span></button></li>
+      <li data-step-dot="4"><button type="button" class="step-btn" data-goto="4"><span class="n">4</span><span class="lbl">Review</span></button></li>
+    </ol>
+
+    <div class="layout">
+      <main>
+        <div class="form-error" id="stepError" role="alert"></div>
+
+        <!-- STEP 1 -->
+        <section class="step-panel panel active" id="step1" aria-labelledby="step1Title">
+          <h2 id="step1Title">Your Information</h2>
+          <p class="lede">Checkout as a guest, sign in, or create an account on the way.</p>
+
+          <div id="guestControls">
+            <div class="seg" role="group" aria-label="Guest or account">
+              <button type="button" id="segGuest" class="active">Checkout as guest</button>
+              <button type="button" id="segSignin">Sign in</button>
+            </div>
+            <form id="signinForm" novalidate hidden>
+              <div class="field-row">
+                <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="email"></div>
+                <div class="field"><label for="siPassword">Password</label><input id="siPassword" type="password" autocomplete="current-password"></div>
+              </div>
+              <button class="btn btn-ghost btn-small" type="submit" style="margin-bottom:18px">Sign In</button>
+            </form>
+            <label class="check-row">
+              <input type="checkbox" id="createAccount">
+              <span>Create an account for faster tracking and checkout<span class="hint">Optional — we’ll create it with the details below when you place your order.</span></span>
+            </label>
+            <div class="field" id="guestPasswordWrap" hidden>
+              <label for="guestPassword">Choose a password</label>
+              <input id="guestPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+            </div>
+          </div>
+
+          <div class="account-chip" id="accountChip" hidden>
+            <span id="accountChipText">Signed in</span>
+            <button type="button" class="btn btn-ghost btn-small" id="signOutBtn">Sign out</button>
+          </div>
+
+          <h3 style="font-size:19px;margin:24px 0 14px">Contact Information</h3>
+          <div class="field-row">
+            <div class="field"><label for="fEmail">Email address</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+91"></div>
+          </div>
+          <p style="font-weight:300;color:hsl(var(--muted-foreground));font-size:13.5px;margin:-4px 0 18px">Used for your order confirmation and delivery updates.</p>
+
+          <h3 style="font-size:19px;margin:6px 0 14px">Shipping Address</h3>
+          <div class="field" id="savedAddrWrap" hidden>
+            <label for="savedAddressSelect">Use a saved address</label>
+            <select id="savedAddressSelect"><option value="">Enter a new address below</option></select>
+          </div>
+          <div class="field"><label for="fName">Full name</label><input id="fName" autocomplete="name"></div>
+          <div class="field"><label for="fLine1">Address line 1</label><input id="fLine1" autocomplete="address-line1" placeholder="Street address, building, flat"></div>
+          <div class="field"><label for="fLine2">Address line 2 (optional)</label><input id="fLine2" autocomplete="address-line2" placeholder="Landmark, floor, etc."></div>
+          <div class="field-row3">
+            <div class="field"><label for="fCity">City</label><input id="fCity" autocomplete="address-level2"></div>
+            <div class="field"><label for="fState">State / Province</label><select id="fState"><option value="">Select state</option></select></div>
+            <div class="field"><label for="fPostal">Postal code</label><input id="fPostal" autocomplete="postal-code" placeholder="PIN code"></div>
+          </div>
+          <div class="field"><label for="fCountry">Country</label>
+            <select id="fCountry">
+              <option value="India" selected>India</option>
+              <option>United Arab Emirates</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <label class="check-row"><input type="checkbox" id="saveAddress"><span>Save this address<span class="hint" id="saveAddressHint">Save to your account for next time.</span></span></label>
+
+          <div class="btn-row"><span class="spacer"></span><button type="button" class="btn" id="toStep2">Continue to Shipping</button></div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-panel panel" id="step2" aria-labelledby="step2Title">
+          <h2 id="step2Title">Shipping Method</h2>
+          <p class="lede">Choose how quickly your order reaches you. Estimated dates are from today.</p>
+
+          <label class="radio-card selected" data-ship-card="standard">
+            <input type="radio" name="shipping" value="standard" checked>
+            <span style="flex:1"><span class="r-title">Standard Shipping</span><span class="r-sub" style="display:block">5–7 business days</span><span class="r-date" data-ship-dates="standard"></span></span>
+            <span class="r-price">Free</span>
+          </label>
+          <label class="radio-card" data-ship-card="express">
+            <input type="radio" name="shipping" value="express">
+            <span style="flex:1"><span class="r-title">Express Shipping</span><span class="r-sub" style="display:block">2–3 business days</span><span class="r-date" data-ship-dates="express"></span></span>
+            <span class="r-price">₹499</span>
+          </label>
+          <label class="radio-card" data-ship-card="nextday">
+            <input type="radio" name="shipping" value="nextday">
+            <span style="flex:1"><span class="r-title">Next Day</span><span class="r-sub" style="display:block">Next business day</span><span class="r-date" data-ship-dates="nextday"></span></span>
+            <span class="r-price">₹999</span>
+          </label>
+
+          <h3 style="font-size:19px;margin:26px 0 12px">Delivery Instructions <span style="font-family:'Inter';font-size:13px;text-transform:none;color:hsl(var(--muted-foreground));font-weight:300">(optional)</span></h3>
+          <div class="field"><label for="shipInstructions">Anything we should know?</label><textarea id="shipInstructions" placeholder="e.g. Ring the bell, deliver after 5pm…"></textarea></div>
+          <label class="check-row"><input type="checkbox" id="leaveAtDoor"><span>Leave at door<span class="hint">If nobody is home, the courier may leave the parcel safely at your door.</span></span></label>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" data-goto="1">← Back</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn" id="toStep3">Continue to Payment</button>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-panel panel" id="step3" aria-labelledby="step3Title">
+          <h2 id="step3Title">Payment</h2>
+          <p class="lede">Choose how you’d like to pay. Card details are always entered securely with our payment provider — never on this page.</p>
+
+          <div class="pay-accept">
+            <span class="pa-label">We accept</span>
+            <div class="pay-badges" aria-label="Accepted payment methods">
+              <span>Razorpay</span><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>WhatsApp Order</span>
+            </div>
+          </div>
+
+          <label class="radio-card selected" data-pay-card="whatsapp">
+            <input type="radio" name="payment" value="whatsapp" checked>
+            <span style="flex:1"><span class="r-title">Order via WhatsApp</span><span class="r-sub" style="display:block">Confirm products, delivery and payment directly with our team at +91 97797 18814.</span></span>
+          </label>
+          <div class="pay-note show" id="note-whatsapp">Press “Place Order via WhatsApp” on the next step and we’ll open WhatsApp with your full order ready to send.</div>
+
+          <label class="radio-card" data-pay-card="razorpay">
+            <input type="radio" name="payment" value="razorpay">
+            <span style="flex:1"><span class="r-title">Credit / Debit Card or UPI <span class="soon-badge" id="razorpaySoon" hidden>Coming soon</span></span><span class="r-sub" style="display:block">Secure payment via Razorpay.</span></span>
+          </label>
+          <div class="pay-note" id="note-razorpay">You’ll enter your card or UPI details in Razorpay’s secure window.</div>
+
+          <label class="radio-card disabled" data-pay-card="paypal">
+            <input type="radio" name="payment" value="paypal" disabled>
+            <span style="flex:1"><span class="r-title">PayPal <span class="soon-badge">Coming soon</span></span></span>
+          </label>
+          <label class="radio-card disabled" data-pay-card="wallets">
+            <input type="radio" name="payment" value="wallets" disabled>
+            <span style="flex:1"><span class="r-title">Apple Pay / Google Pay <span class="soon-badge">Coming soon</span></span></span>
+          </label>
+          <label class="radio-card disabled" data-pay-card="bnpl">
+            <input type="radio" name="payment" value="bnpl" disabled>
+            <span style="flex:1"><span class="r-title">Klarna / Afterpay <span class="soon-badge">Coming soon</span></span><span class="r-sub" style="display:block">Buy now, pay later.</span></span>
+          </label>
+
+          <label class="check-row" style="margin-top:18px"><input type="checkbox" id="saveCard"><span>Save card for future purchases<span class="hint">With Razorpay tokenisation — full card numbers are never stored on this site.</span></span></label>
+
+          <h3 style="font-size:19px;margin:26px 0 12px">Billing Address</h3>
+          <label class="check-row"><input type="checkbox" id="billingSame" checked><span>Same as shipping</span></label>
+          <div id="billingForm" hidden>
+            <div class="field"><label for="bName">Name on card / billing name</label><input id="bName"></div>
+            <div class="field"><label for="bLine1">Billing address line 1</label><input id="bLine1"></div>
+            <div class="field-row">
+              <div class="field"><label for="bCity">City</label><input id="bCity"></div>
+              <div class="field"><label for="bPostal">Postal code</label><input id="bPostal"></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" data-goto="2">← Back</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn" id="toStep4">Review Order</button>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-panel panel" id="step4" aria-labelledby="step4Title">
+          <h2 id="step4Title">Review &amp; Place Order</h2>
+          <p class="lede">Check everything looks right, accept the terms, and place your order.</p>
+
+          <div class="review-block">
+            <div class="rb-head"><h3>Items</h3></div>
+            <div id="reviewItems"></div>
+          </div>
+          <div class="review-block">
+            <div class="rb-head"><h3>Shipping Address</h3><button type="button" class="edit-link" data-goto="1">Edit</button></div>
+            <div class="rb-body" id="reviewAddress"></div>
+          </div>
+          <div class="review-block">
+            <div class="rb-head"><h3>Shipping Method</h3><button type="button" class="edit-link" data-goto="2">Edit</button></div>
+            <div class="rb-body" id="reviewShipping"></div>
+          </div>
+          <div class="review-block">
+            <div class="rb-head"><h3>Payment Method</h3><button type="button" class="edit-link" data-goto="3">Edit</button></div>
+            <div class="rb-body" id="reviewPayment"></div>
+          </div>
+
+          <label class="check-row terms-row">
+            <input type="checkbox" id="acceptTerms">
+            <span>I agree to the <button type="button" class="linklike" data-open-dialog="termsDialog">Terms of Service</button> and <button type="button" class="linklike" data-open-dialog="privacyDialog">Privacy Policy</button>.</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" data-goto="3">← Back</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn" id="placeOrderBtn" disabled>Place Order via WhatsApp</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Order summary -->
+      <aside class="summary" id="summaryBox" aria-label="Order summary">
+        <button type="button" class="summary-toggle" id="summaryToggle" aria-expanded="false">
+          <span>Order Summary</span><span id="summaryToggleTotal"></span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="summary-body" id="summaryBody">
+          <h2 class="hidden-mobile" style="font-size:22px;margin-bottom:14px">Order Summary</h2>
+          <div id="summaryItems"></div>
+          <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">—</span></div>
+          <div class="sum-row"><span>Shipping</span><span id="sumShipping">Free</span></div>
+          <div class="sum-row"><span>Tax</span><span id="sumTax">To be confirmed</span></div>
+          <div class="sum-row"><span>Discount</span><span>—</span></div>
+          <div class="sum-row total"><span>Total</span><span id="sumTotal">—</span></div>
+          <p class="sum-note" id="sumNote">Product prices are confirmed on WhatsApp before dispatch.</p>
+          <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,241,229,.7);margin:18px 0 0">We accept</p>
+          <div class="pay-badges" aria-label="Accepted payment methods">
+            <span>Razorpay</span><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>WhatsApp Order</span>
+          </div>
+          <div class="trust-badges">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Secure checkout powered by Razorpay</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Direct WhatsApp support</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Prices confirmed before dispatch</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div id="confirmationView" hidden>
+    <div class="confirm-hero">
+      <div class="check-ring" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h1>Thank you for your order!</h1>
+      <div class="order-no" id="confirmOrderNo"></div>
+      <p id="confirmMessage"></p>
+    </div>
+    <div class="layout" style="margin-top:26px">
+      <div class="panel">
+        <h2 style="font-size:22px;margin-bottom:14px">Order Summary</h2>
+        <div id="confirmItems"></div>
+        <div id="confirmTotals" style="margin-top:10px"></div>
+        <div class="btn-row">
+          <a class="btn" href="/account">Track Order</a>
+          <a class="btn btn-ghost" href="/">Continue Shopping</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:22px;margin-bottom:12px">Delivery</h2>
+        <p id="confirmDelivery" style="font-weight:300;color:hsl(var(--muted-foreground));margin:0"></p>
+        <div id="confirmAccountPrompt" style="margin-top:22px;border-top:1px solid hsl(var(--border));padding-top:20px">
+          <h3 style="font-size:17px;margin-bottom:8px">Create an account to track faster</h3>
+          <p style="font-weight:300;color:hsl(var(--muted-foreground));margin:0 0 16px;font-size:14.5px">Save your addresses, wishlist and order history in one place.</p>
+          <form id="confirmRegisterForm" novalidate>
+            <div class="field"><label for="crName">Full name</label><input id="crName"></div>
+            <div class="field"><label for="crEmail">Email</label><input id="crEmail" type="email"></div>
+            <div class="field"><label for="crPassword">Password</label><input id="crPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+            <button class="btn" type="submit">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="checkout-foot">
+  <div class="inner">
+    <div class="foot-badges">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure checkout</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp support +91 97797 18814</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Prices confirmed before dispatch</span>
+    </div>
+    <span>© <span id="year"></span> Camdev Pro · Herbal products are not substitutes for medical diagnosis, treatment or prescribed medication.</span>
+  </div>
+</footer>
+
+<dialog class="policy" id="termsDialog" aria-labelledby="termsTitle">
+  <h2 id="termsTitle">Terms of Service</h2>
+  <ul>
+    <li>Orders placed via WhatsApp are confirmed by our team on WhatsApp before dispatch, including final price and delivery details.</li>
+    <li>Online payments are processed securely by Razorpay once product prices are configured.</li>
+    <li>Please consult a qualified healthcare professional before use, especially if pregnant, breastfeeding, taking medication, or managing a medical condition.</li>
+    <li>Herbal products are not substitutes for medical diagnosis, treatment or prescribed medication.</li>
+  </ul>
+  <button type="button" class="btn" data-close-dialog>Close</button>
+</dialog>
+
+<dialog class="policy" id="privacyDialog" aria-labelledby="privacyTitle">
+  <h2 id="privacyTitle">Privacy Policy</h2>
+  <ul>
+    <li>We use your name, email, phone and delivery address only to process your order and arrange delivery updates.</li>
+    <li>Account passwords are stored hashed; saved payment methods store only card type, last 4 digits and expiry.</li>
+    <li>Full card details are entered only with Razorpay checkout and are never stored on this site.</li>
+    <li>Questions about your data: message us on WhatsApp at +91 97797 18814.</li>
+  </ul>
+  <button type="button" class="btn" data-close-dialog>Close</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA_NUMBER = "919779718814";
+const CART_KEY = "camdev_cart_v1";
+const DRAFT_KEY = "camdev_checkout_draft_v1";
+const SHIPPING = {
+  standard: { label: "Standard Shipping", price: 0, priceLabel: "Free", minDays: 5, maxDays: 7, window: "5–7 business days" },
+  express: { label: "Express Shipping", price: 49900, priceLabel: "₹499", minDays: 2, maxDays: 3, window: "2–3 business days" },
+  nextday: { label: "Next Day", price: 99900, priceLabel: "₹999", minDays: 1, maxDays: 1, window: "Next business day" }
+};
+const STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry","Other"];
+
+let products = [];
+let cart = [];
+let user = null;
+let userAddresses = [];
+let step = 1;
+let selectedSavedAddressId = "";
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format((Number(paise) || 0) / 100);
+const productById = (id) => products.find((p) => p.id === id);
+const fmtDay = (d) => d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+function addDays(base, days) { const d = new Date(base); d.setDate(d.getDate() + days); return d; }
+function shipDateText(key) {
+  const s = SHIPPING[key];
+  if (!s) return "";
+  return s.minDays === s.maxDays
+    ? `Estimated delivery ${fmtDay(addDays(new Date(), s.minDays))}`
+    : `Estimated delivery ${fmtDay(addDays(new Date(), s.minDays))} – ${fmtDay(addDays(new Date(), s.maxDays))}`;
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+}
+function showError(msg) {
+  const el = $("#stepError");
+  if (!msg) { el.classList.remove("show"); el.textContent = ""; return; }
+  el.textContent = msg;
+  el.classList.add("show");
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...options });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+
+function getCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => x && typeof x.id === "string") : [];
+  } catch { return []; }
+}
+function setCart(next) {
+  cart = next;
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+}
+function cartItems() {
+  return cart.map((x) => ({ product: productById(x.id), quantity: Math.max(1, Number(x.quantity) || 1) })).filter((x) => x.product);
+}
+function allPriced() {
+  const items = cartItems();
+  return items.length > 0 && items.every((x) => x.product.priceConfigured);
+}
+function subtotalPaise() {
+  return cartItems().reduce((s, x) => s + (x.product.pricePaise || 0) * x.quantity, 0);
+}
+function selectedShipping() {
+  const checked = document.querySelector('input[name="shipping"]:checked');
+  return checked?.value || "standard";
+}
+function selectedPayment() {
+  const checked = document.querySelector('input[name="payment"]:checked');
+  return checked?.value || "whatsapp";
+}
+function totals() {
+  const priced = allPriced();
+  const sub = subtotalPaise();
+  const ship = SHIPPING[selectedShipping()].price;
+  return { priced, subtotal: sub, shipping: ship, total: priced ? sub + ship : null };
+}
+
+/* Summary */
+function renderSummary() {
+  const items = cartItems();
+  $("#summaryItems").innerHTML = items.map(({ product: p, quantity }) => `
+    <div class="sum-item">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}">
+      <div class="grow"><div class="nm">${esc(p.name)}</div><div class="meta">${esc(p.packSize || p.category)} · Qty ${quantity}</div></div>
+      <strong>${p.priceConfigured ? money(p.pricePaise * quantity) : "—"}</strong>
+    </div>`).join("");
+  const t = totals();
+  const ship = SHIPPING[selectedShipping()];
+  $("#sumSubtotal").textContent = t.priced ? money(t.subtotal) : "To be confirmed";
+  $("#sumShipping").textContent = ship.price === 0 ? "Free" : money(ship.price);
+  $("#sumTax").textContent = t.priced ? "Included in total" : "To be confirmed";
+  $("#sumTotal").textContent = t.priced ? money(t.total) : "Confirmed on WhatsApp";
+  $("#summaryToggleTotal").textContent = t.priced ? money(t.total) : "To be confirmed";
+  $("#sumNote").textContent = t.priced
+    ? "Shipping added at checkout. Tax included in product prices."
+    : "Product prices are confirmed on WhatsApp before dispatch. Shipping shown where selected.";
+  const btn = $("#placeOrderBtn");
+  btn.textContent = selectedPayment() === "razorpay" ? "Pay & Place Order" : "Place Order via WhatsApp";
+}
+$("#summaryToggle").addEventListener("click", () => {
+  const box = $("#summaryBox");
+  const open = box.classList.toggle("open");
+  $("#summaryToggle").setAttribute("aria-expanded", String(open));
+});
+
+/* Steps */
+function showStep(n) {
+  step = n;
+  [1, 2, 3, 4].forEach((i) => {
+    $(`#step${i}`).classList.toggle("active", i === n);
+    const dot = document.querySelector(`[data-step-dot="${i}"]`);
+    dot.classList.toggle("current", i === n);
+    dot.classList.toggle("done", i < n);
+    dot.classList.toggle("todo", i > n);
+    const btn = dot.querySelector(".step-btn");
+    btn.querySelector(".n").textContent = i < n ? "✓" : String(i);
+    btn.disabled = i > n;
+  });
+  showError("");
+  if (n === 4) renderReview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.addEventListener("click", (e) => {
+  const goto = e.target.closest("[data-goto]");
+  if (goto && !goto.disabled) showStep(Number(goto.dataset.goto));
+});
+
+/* Step 1 data */
+function collectInfo() {
+  return {
+    email: $("#fEmail").value.trim(),
+    phone: $("#fPhone").value.trim(),
+    name: $("#fName").value.trim(),
+    line1: $("#fLine1").value.trim(),
+    line2: $("#fLine2").value.trim(),
+    city: $("#fCity").value.trim(),
+    state: $("#fState").value,
+    postalCode: $("#fPostal").value.trim(),
+    country: $("#fCountry").value,
+    saveAddress: $("#saveAddress").checked,
+    createAccount: $("#createAccount").checked
+  };
+}
+function applyInfo(info) {
+  if (!info) return;
+  const set = (id, v) => { const el = $(id); if (el && v !== undefined) el.value = v; };
+  set("#fEmail", info.email); set("#fPhone", info.phone); set("#fName", info.name);
+  set("#fLine1", info.line1); set("#fLine2", info.line2); set("#fCity", info.city);
+  set("#fState", info.state); set("#fPostal", info.postalCode); set("#fCountry", info.country);
+  if (info.createAccount) { $("#createAccount").checked = true; $("#guestPasswordWrap").hidden = false; }
+  if (info.saveAddress) $("#saveAddress").checked = true;
+}
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      info: collectInfo(),
+      shipping: selectedShipping(),
+      payment: selectedPayment(),
+      instructions: $("#shipInstructions").value,
+      leaveAtDoor: $("#leaveAtDoor").checked,
+      billingSame: $("#billingSame").checked,
+      billing: { name: $("#bName").value, line1: $("#bLine1").value, city: $("#bCity").value, postalCode: $("#bPostal").value }
+    }));
+  } catch {}
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (!d) return;
+    if (!user) applyInfo(d.info);
+    if (d.shipping && SHIPPING[d.shipping]) {
+      const radio = document.querySelector(`input[name="shipping"][value="${d.shipping}"]`);
+      if (radio) { radio.checked = true; syncShippingCards(); }
+    }
+    if (d.payment) {
+      const radio = document.querySelector(`input[name="payment"][value="${d.payment}"]`);
+      if (radio && !radio.disabled) { radio.checked = true; syncPaymentCards(); }
+    }
+    if (d.instructions) $("#shipInstructions").value = d.instructions;
+    $("#leaveAtDoor").checked = Boolean(d.leaveAtDoor);
+    $("#billingSame").checked = d.billingSame !== false;
+    $("#billingForm").hidden = $("#billingSame").checked;
+    if (d.billing) {
+      $("#bName").value = d.billing.name || ""; $("#bLine1").value = d.billing.line1 || "";
+      $("#bCity").value = d.billing.city || ""; $("#bPostal").value = d.billing.postalCode || "";
+    }
+  } catch {}
+}
+
+function validateStep1() {
+  const info = collectInfo();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email)) return "Please enter a valid email address for your order confirmation.";
+  if ((info.phone.replace(/\D/g, "").length) < 10) return "Please enter a valid phone number for delivery updates.";
+  if (!info.name) return "Please enter your full name.";
+  if (!info.line1) return "Please enter address line 1.";
+  if (!info.city) return "Please enter your city.";
+  if (!info.state) return "Please select your state / province.";
+  if (!info.postalCode) return "Please enter your PIN / postal code.";
+  if (info.createAccount && !user && ($("#guestPassword").value.length < 8)) return "Please choose a password of at least 8 characters, or untick Create account.";
+  return "";
+}
+$("#toStep2").addEventListener("click", () => {
+  const err = validateStep1();
+  if (err) return showError(err);
+  saveDraft();
+  showStep(2);
+});
+
+/* Guest / sign-in toggle */
+$("#segGuest").addEventListener("click", () => {
+  $("#segGuest").classList.add("active"); $("#segSignin").classList.remove("active");
+  $("#signinForm").hidden = true;
+});
+$("#segSignin").addEventListener("click", () => {
+  $("#segSignin").classList.add("active"); $("#segGuest").classList.remove("active");
+  $("#signinForm").hidden = false;
+});
+$("#createAccount").addEventListener("change", (e) => {
+  $("#guestPasswordWrap").hidden = !e.target.checked;
+});
+$("#saveAddress").addEventListener("change", (e) => {
+  if (e.target.checked && !user) {
+    $("#createAccount").checked = true;
+    $("#guestPasswordWrap").hidden = false;
+    $("#saveAddressHint").textContent = "Saving an address needs an account — we’ll create one with the details below.";
+  }
+});
+$("#signinForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const data = await api("/api/account/login", {
+      method: "POST",
+      body: JSON.stringify({ email: $("#siEmail").value, password: $("#siPassword").value })
+    });
+    user = data.customer;
+    await loadUserAddresses();
+    enterLoggedInState();
+    toast(`Welcome back, ${user.name.split(" ")[0]}!`);
+  } catch (err) { showError(err.message); }
+});
+$("#signOutBtn").addEventListener("click", async () => {
+  try { await api("/api/account/logout", { method: "POST", body: "{}" }); } catch {}
+  user = null; userAddresses = [];
+  $("#guestControls").hidden = false;
+  $("#accountChip").hidden = true;
+  $("#savedAddrWrap").hidden = true;
+});
+
+function enterLoggedInState() {
+  $("#guestControls").hidden = true;
+  $("#accountChip").hidden = false;
+  $("#accountChipText").textContent = `Signed in as ${user.name} (${user.email})`;
+  if (!$("#fEmail").value) $("#fEmail").value = user.email || "";
+  if (!$("#fPhone").value) $("#fPhone").value = user.phone || "";
+  if (!$("#fName").value) $("#fName").value = user.name || "";
+  const wrap = $("#savedAddrWrap");
+  const sel = $("#savedAddressSelect");
+  sel.innerHTML = `<option value="">Enter a new address below</option>` + userAddresses.map((a) =>
+    `<option value="${esc(a.id)}">${esc(a.recipientName)} — ${esc(a.line1)}, ${esc(a.city)}${a.isDefault ? " (Default)" : ""}</option>`).join("");
+  wrap.hidden = userAddresses.length === 0;
+}
+$("#savedAddressSelect").addEventListener("change", (e) => {
+  selectedSavedAddressId = e.target.value;
+  const a = userAddresses.find((x) => x.id === selectedSavedAddressId);
+  if (!a) return;
+  $("#fName").value = a.recipientName; $("#fPhone").value = a.phone || $("#fPhone").value;
+  $("#fLine1").value = a.line1; $("#fLine2").value = a.line2 || "";
+  $("#fCity").value = a.city; $("#fState").value = a.state || "";
+  $("#fPostal").value = a.postalCode; $("#fCountry").value = a.country || "India";
+  $("#saveAddress").checked = false;
+});
+async function loadUserAddresses() {
+  if (!user) return;
+  try { userAddresses = (await api("/api/account/addresses")).addresses || []; } catch { userAddresses = []; }
+}
+
+/* Step 2 */
+function syncShippingCards() {
+  const val = selectedShipping();
+  $$("[data-ship-card]").forEach((c) => c.classList.toggle("selected", c.dataset.shipCard === val));
+  renderSummary();
+}
+document.querySelectorAll('input[name="shipping"]').forEach((r) => r.addEventListener("change", syncShippingCards));
+$("#toStep3").addEventListener("click", () => { saveDraft(); showStep(3); });
+
+/* Step 3 */
+function syncPaymentCards() {
+  const val = selectedPayment();
+  $$("[data-pay-card]").forEach((c) => c.classList.toggle("selected", c.dataset.payCard === val));
+  $("#note-whatsapp").classList.toggle("show", val === "whatsapp");
+  $("#note-razorpay").classList.toggle("show", val === "razorpay");
+  renderSummary();
+}
+document.querySelectorAll('input[name="payment"]').forEach((r) => r.addEventListener("change", syncPaymentCards));
+$("#billingSame").addEventListener("change", (e) => { $("#billingForm").hidden = e.target.checked; });
+$("#toStep4").addEventListener("click", () => { saveDraft(); showStep(4); });
+
+/* Step 4 review */
+function paymentLabel() {
+  const v = selectedPayment();
+  if (v === "razorpay") return "Card / UPI via Razorpay (secure payment)";
+  return `WhatsApp order — ${WA_NUMBER.replace("91", "+91 ")}`;
+}
+function renderReview() {
+  const info = collectInfo();
+  $("#reviewItems").innerHTML = cartItems().map(({ product: p, quantity }) => `
+    <div class="line-item" style="border-top:0;padding:8px 0">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" style="width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid hsl(var(--border))">
+      <div style="flex:1;min-width:0"><strong>${esc(p.name)}</strong><div class="order-meta">${esc(p.packSize || p.category)} · Qty ${quantity}</div></div>
+      <strong>${p.priceConfigured ? money(p.pricePaise * quantity) : "Price on request"}</strong>
+    </div>`).join("");
+  const addrLines = [info.name, info.line1, info.line2, `${info.city}${info.state ? `, ${info.state}` : ""}`, `${info.postalCode}, ${info.country}`, info.phone, info.email].filter(Boolean);
+  $("#reviewAddress").innerHTML = `<strong>${esc(info.name)}</strong><br>${addrLines.slice(1).map(esc).join("<br>")}`;
+  const ship = SHIPPING[selectedShipping()];
+  $("#reviewShipping").innerHTML = `<strong>${esc(ship.label)}</strong> — ${esc(ship.priceLabel)}<br>${esc(shipDateText(selectedShipping()))}${$("#shipInstructions").value.trim() ? `<br>Instructions: ${esc($("#shipInstructions").value.trim())}` : ""}${$("#leaveAtDoor").checked ? "<br>Leave at door" : ""}`;
+  $("#reviewPayment").innerHTML = `<strong>${esc(paymentLabel())}</strong>${$("#billingSame").checked ? "<br>Billing address same as shipping" : `<br>Billing: ${esc($("#bName").value)}${$("#bLine1").value ? `, ${esc($("#bLine1").value)}` : ""}${$("#bCity").value ? `, ${esc($("#bCity").value)}` : ""} ${esc($("#bPostal").value)}`}`;
+}
+$("#acceptTerms").addEventListener("change", (e) => { $("#placeOrderBtn").disabled = !e.target.checked; });
+document.addEventListener("click", (e) => {
+  const opener = e.target.closest("[data-open-dialog]");
+  if (opener) { document.getElementById(opener.dataset.openDialog)?.showModal(); return; }
+  if (e.target.closest("[data-close-dialog]")) e.target.closest("dialog")?.close();
+});
+
+/* Place order */
+function orderSnapshot(ref) {
+  const t = totals();
+  return {
+    ref,
+    items: cartItems().map(({ product: p, quantity }) => ({ name: p.name, packSize: p.packSize || p.category, quantity, priceLabel: p.priceConfigured ? money(p.pricePaise * quantity) : "Price on request", image: p.image })),
+    subtotal: t.priced ? money(t.subtotal) : "To be confirmed",
+    shippingLabel: `${SHIPPING[selectedShipping()].label} (${SHIPPING[selectedShipping()].priceLabel})`,
+    shipping: SHIPPING[selectedShipping()].price === 0 ? "Free" : money(SHIPPING[selectedShipping()].price),
+    tax: t.priced ? "Included in total" : "To be confirmed",
+    total: t.priced ? money(t.total) : "Confirmed on WhatsApp",
+    delivery: shipDateText(selectedShipping()),
+    email: $("#fEmail").value.trim()
+  };
+}
+
+function showConfirmation(snap, viaWhatsApp) {
+  $("#checkoutApp").hidden = true;
+  $("#emptyView").hidden = true;
+  const view = $("#confirmationView");
+  view.hidden = false;
+  $("#confirmOrderNo").textContent = `Order ${snap.ref}`;
+  $("#confirmMessage").textContent = viaWhatsApp
+    ? `We've opened WhatsApp with your order ready to send${snap.email ? ` — and a confirmation will be sent to ${snap.email}` : ""}. Send the message to confirm your order with our team.`
+    : `Payment confirmed. A confirmation will be sent to ${snap.email || "your email"}.`;
+  $("#confirmItems").innerHTML = snap.items.map((i) => `
+    <div class="line-item">
+      <img src="${esc(i.image)}" alt="${esc(i.name)}">
+      <div class="grow"><strong>${esc(i.name)}</strong><div class="order-meta">${esc(i.packSize)} · Qty ${i.quantity}</div></div>
+      <strong>${esc(i.priceLabel)}</strong>
+    </div>`).join("");
+  $("#confirmTotals").innerHTML = `
+    <div class="kv"><span class="k">Subtotal</span><span class="v">${esc(snap.subtotal)}</span></div>
+    <div class="kv"><span class="k">Shipping</span><span class="v">${esc(snap.shipping)}</span></div>
+    <div class="kv"><span class="k">Tax</span><span class="v">${esc(snap.tax)}</span></div>
+    <div class="kv"><span class="k">Discount</span><span class="v">—</span></div>
+    <div class="kv"><span class="k">Total</span><span class="v">${esc(snap.total)}</span></div>`;
+  $("#confirmDelivery").innerHTML = `<strong style="color:hsl(var(--foreground))">${esc(snap.shippingLabel)}</strong><br>${esc(snap.delivery)}. We’ll confirm the final price and delivery slot before dispatch.`;
+  $("#confirmAccountPrompt").hidden = Boolean(user);
+  $("#crName").value = $("#fName").value;
+  $("#crEmail").value = snap.email;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("#placeOrderBtn").addEventListener("click", async () => {
+  showError("");
+  const info = collectInfo();
+  if (!$("#acceptTerms").checked) return showError("Please accept the Terms of Service and Privacy Policy to place your order.");
+  const btn = $("#placeOrderBtn");
+  btn.disabled = true;
+  btn.textContent = "Placing your order…";
+  try {
+    // Optional account creation for guests
+    if (!user && info.createAccount) {
+      const data = await api("/api/account/register", {
+        method: "POST",
+        body: JSON.stringify({ name: info.name, email: info.email, phone: info.phone, password: $("#guestPassword").value })
+      });
+      user = data.customer;
+      enterLoggedInState();
+      toast("Account created — welcome!");
+    }
+    // Optional saved address
+    if (user && info.saveAddress && !selectedSavedAddressId) {
+      try {
+        await api("/api/account/addresses", {
+          method: "POST",
+          body: JSON.stringify({
+            recipientName: info.name, phone: info.phone, line1: info.line1, line2: info.line2,
+            city: info.city, state: info.state, postalCode: info.postalCode, country: info.country, isDefault: false
+          })
+        });
+      } catch {}
+    }
+
+    if (selectedPayment() === "razorpay") {
+      await placeRazorpayOrder(info);
+      return;
+    }
+
+    // WhatsApp order (primary path while prices are unconfigured)
+    const ref = `CP-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+    const snap = orderSnapshot(ref);
+    const lines = [
+      `Hello Camdev Pro, I would like to place an order (${ref}).`,
+      "",
+      ...snap.items.map((i) => `- ${i.name} (${i.packSize}) x${i.quantity} — ${i.priceLabel}`),
+      "",
+      `Shipping: ${snap.shippingLabel}`,
+      `Name: ${info.name}`,
+      `Address: ${info.line1}${info.line2 ? `, ${info.line2}` : ""}, ${info.city}${info.state ? `, ${info.state}` : ""} ${info.postalCode}, ${info.country}`,
+      `Phone: ${info.phone}`,
+      `Email: ${info.email}`
+    ];
+    if ($("#shipInstructions").value.trim()) lines.push(`Delivery instructions: ${$("#shipInstructions").value.trim()}`);
+    if ($("#leaveAtDoor").checked) lines.push("Leave at door: Yes");
+    if (!$("#billingSame").checked) lines.push(`Billing: ${$("#bName").value} ${$("#bLine1").value} ${$("#bCity").value} ${$("#bPostal").value}`.trim());
+    lines.push("", "Please confirm price and delivery. Thank you!");
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    setCart([]);
+    try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    showConfirmation(snap, true);
+  } catch (err) {
+    showError(err.message);
+    btn.disabled = false;
+    renderSummary();
+  }
+});
+
+async function placeRazorpayOrder(info) {
+  const created = await api("/api/create-order", {
+    method: "POST",
+    body: JSON.stringify({
+      items: cart.map((x) => ({ id: x.id, quantity: x.quantity })),
+      customer: { name: info.name, email: info.email, phone: info.phone }
+    })
+  });
+  if (!window.Razorpay) throw new Error("Razorpay could not be loaded. Please order via WhatsApp.");
+  const snap = orderSnapshot(`#${String(created.localOrderId || created.orderId).slice(0, 8).toUpperCase()}`);
+  const rzp = new Razorpay({
+    key: created.keyId,
+    amount: created.amount,
+    currency: created.currency,
+    order_id: created.orderId,
+    name: "Camdev Pro",
+    description: "Camdev Pro order",
+    handler: async (result) => {
+      try {
+        const verify = await fetch("/api/verify-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(result)
+        });
+        const outcome = await verify.json();
+        if (!verify.ok || !outcome.verified) {
+          toast(outcome.error || "Payment verification failed.");
+          $("#placeOrderBtn").disabled = !$("#acceptTerms").checked;
+          renderSummary();
+          return;
+        }
+        if (outcome.captured) {
+          setCart([]);
+          try { localStorage.removeItem(DRAFT_KEY); } catch {}
+          showConfirmation(snap, false);
+        } else {
+          toast("Payment verified; capture is pending. We’ll confirm on WhatsApp.");
+          showConfirmation(snap, false);
+        }
+      } catch {
+        toast("Payment verification failed. Please contact us on WhatsApp.");
+        $("#placeOrderBtn").disabled = !$("#acceptTerms").checked;
+        renderSummary();
+      }
+    },
+    modal: {
+      ondismiss: () => {
+        if (!$("#confirmationView").hidden) return;
+        $("#placeOrderBtn").disabled = !$("#acceptTerms").checked;
+        renderSummary();
+        toast("Checkout cancelled — your bag is unchanged.");
+      }
+    }
+  });
+  rzp.open();
+}
+
+/* Confirmation account prompt */
+$("#confirmRegisterForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const data = await api("/api/account/register", {
+      method: "POST",
+      body: JSON.stringify({ name: $("#crName").value, email: $("#crEmail").value, password: $("#crPassword").value })
+    });
+    user = data.customer;
+    $("#confirmAccountPrompt").hidden = true;
+    toast("Account created — you can track this order in My Account.");
+  } catch (err) { toast(err.message); }
+});
+
+/* Init */
+(async function init() {
+  $("#year").textContent = new Date().getFullYear();
+  const stateSel = $("#fState");
+  STATES.forEach((s) => { const o = document.createElement("option"); o.value = s; o.textContent = s; stateSel.appendChild(o); });
+  Object.keys(SHIPPING).forEach((key) => {
+    const el = document.querySelector(`[data-ship-dates="${key}"]`);
+    if (el) el.textContent = shipDateText(key);
+  });
+  try {
+    products = await (await fetch("/api/products")).json();
+  } catch { products = []; }
+  cart = getCart().filter((x) => products.some((p) => p.id === x.id));
+  try {
+    const me = await api("/api/account/me");
+    if (me.authenticated) {
+      user = me.customer;
+      await loadUserAddresses();
+      enterLoggedInState();
+      if (!$("#fEmail").value) $("#fEmail").value = user.email || "";
+      if (!$("#fPhone").value) $("#fPhone").value = user.phone || "";
+      if (!$("#fName").value) $("#fName").value = user.name || "";
+    }
+  } catch {}
+  if (!cartItems().length) {
+    $("#emptyView").hidden = false;
+    return;
+  }
+  $("#checkoutApp").hidden = false;
+  const priced = allPriced();
+  const rzpRadio = document.querySelector('input[name="payment"][value="razorpay"]');
+  const rzpCard = document.querySelector('[data-pay-card="razorpay"]');
+  if (!priced) {
+    rzpRadio.disabled = true;
+    rzpCard.classList.add("disabled");
+    $("#razorpaySoon").hidden = false;
+    $("#note-razorpay").textContent = "Available once product prices are configured. Please order via WhatsApp meanwhile — we’ll confirm the price with you before dispatch.";
+  }
+  loadDraft();
+  if (selectedPayment() === "razorpay" && !priced) {
+    document.querySelector('input[name="payment"][value="whatsapp"]').checked = true;
+  }
+  syncShippingCards();
+  syncPaymentCards();
+  renderSummary();
+  showStep(1);
+})();
+</script>
+</body>
+</html>

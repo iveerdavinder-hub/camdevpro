@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14342a">
+<meta name="description" content="Camdev Pro Wellness Offers — explore CAMDEV PRO, KIRAN PLUS, and ALFA PLUS curated bundles and WhatsApp-exclusive combo enquiry offers.">
+<title>Wellness Offers &amp; Bundles | Camdev Pro</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2d9a4e;
+  --primary-dark: #1e7a3c;
+  --primary-light: #edf7ed;
+  --dark: #14342a;
+  --ink: #0c170c;
+  --muted: #5b6d5f;
+  --border: #dce8dc;
+  --bg: #f6faf5;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.announce {
+  background: var(--dark);
+  color: #f7f1e5;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.announce a { color: #f5b942; text-decoration: underline; font-weight: 600; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+}
+.nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.logo img { height: 34px; width: auto; display: block; }
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  transition: background 0.18s ease;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-outline {
+  background: #fff;
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--ink); background: #fff; }
+.bag-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #0c1f0e 0%, #14342a 60%, #1e4d3c 100%);
+  color: #fff;
+  padding: 64px 24px;
+}
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #f5b942;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.hero p {
+  margin: 0 0 26px;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 520px;
+}
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.cd-box {
+  background: var(--amber);
+  color: #1f2937;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  min-width: 48px;
+  text-align: center;
+}
+.cd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.75; margin-top: 4px; text-align: center; }
+
+.section { padding: 56px 0; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.section-head h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.03em; }
+.section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; font-weight: 300; }
+
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.cat-tab {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.cat-tab.active, .cat-tab:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.deal-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.deal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 32px rgba(45, 154, 78, 0.1);
+}
+.deal-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+  overflow: hidden;
+}
+.deal-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deal-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.deal-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.deal-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.deal-body h3 { margin: 0 0 8px; font-size: 20px; }
+.deal-body p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.deal-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.deal-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+}
+.deal-price { color: var(--primary); font-weight: 600; }
+.deal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.deal-actions .btn { flex: 1; white-space: nowrap; }
+
+.bundle-banner {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.bundle-banner h3 { margin: 0 0 6px; font-size: 22px; }
+.bundle-banner p { margin: 0; color: var(--muted); font-size: 14px; max-width: 560px; }
+
+footer {
+  background: var(--ink);
+  color: #fff;
+  padding: 40px 24px 24px;
+  margin-top: 24px;
+}
+.foot-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot-links a:hover { color: #fff; text-decoration: underline; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 80px);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 13px;
+  z-index: 90;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 900px) {
+  .hero-inner, .deals-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  Free standard shipping on every order · <a href="/">Return to Camdev Pro Home</a>
+</div>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="/">
+      <img src="/images/logo-mark.png" alt="Camdev Pro logo">
+      <span>Camdev Pro</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/deals" class="active" aria-current="page">Wellness Offers</a>
+      <a href="/search">Search</a>
+      <a href="/wishlist">Wishlist</a>
+      <a href="/track">Track Order</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="/checkout">Bag <span class="bag-pill" id="bagCount">0</span></a>
+      <a class="btn" href="https://wa.me/919779718814?text=Hello%20Camdev%20Pro%2C%20I%20would%20like%20to%20know%20about%20current%20combo%20offers." target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Camdev Pro · Herbal Wellness Offers</div>
+      <h1>Curated wellness packs &amp; combo offers.</h1>
+      <p>Explore bundle enquiries across CAMDEV PRO (20 capsules), KIRAN PLUS, and ALFA PLUS (30 capsules). Add products to your bag or message +91 97797 18814 on WhatsApp to confirm pricing and delivery.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="#offers">View Offers</a>
+        <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="/search">Browse Catalogue</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:.12em;opacity:.75;margin-bottom:10px">Daily Offer Window</div>
+      <div class="countdown" role="timer" aria-label="Time left in today's offer window">
+        <div><div class="cd-box" id="cdH">00</div><div class="cd-lbl">HRS</div></div>
+        <span style="font-weight:700;font-size:20px">:</span>
+        <div><div class="cd-box" id="cdM">00</div><div class="cd-lbl">MIN</div></div>
+        <span style="font-weight:700;font-size:20px">:</span>
+        <div><div class="cd-box" id="cdS">00</div><div class="cd-lbl">SEC</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section" id="offers">
+    <div class="section-head">
+      <div>
+        <h2>Featured Formulations &amp; Offers</h2>
+        <p>Select individual packs or add multiple formulas to your bag for a WhatsApp combo quote.</p>
+      </div>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="deals-grid" id="dealsGrid"></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="bundle-banner">
+      <div>
+        <h3>Complete 3-Formula Wellness Routine</h3>
+        <p>Combine CAMDEV PRO (20 capsules), KIRAN PLUS, and ALFA PLUS (30 capsules) in one bag and confirm bundle pricing directly with our team on WhatsApp.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn" id="addAllComboBtn">Add All 3 to Bag</button>
+        <a class="btn btn-outline" href="/checkout">Go to Checkout →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© <span id="year"></span> Camdev Pro. All rights reserved.</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/search">Catalogue</a>
+      <a href="/wishlist">Wishlist</a>
+      <a href="/account">Account</a>
+      <a href="/track">Track Order</a>
+      <a href="https://wa.me/919779718814" target="_blank" rel="noopener">WhatsApp +91 97797 18814</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA_NUMBER = "919779718814";
+const CART_KEY = "camdev_cart_v1";
+let products = [];
+let activeCat = "all";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(paise / 100);
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((x) => x && typeof x.id === "string").map((x) => ({ id: x.id, quantity: Math.max(1, Number(x.quantity) || 1) })) : [];
+  } catch { return []; }
+}
+function saveCart(cart) {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+  updateBagCount();
+}
+function updateBagCount() {
+  const count = loadCart().reduce((s, x) => s + x.quantity, 0);
+  document.getElementById("bagCount").textContent = count;
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+function addToCart(id) {
+  const p = products.find((x) => x.id === id);
+  if (!p) return;
+  const cart = loadCart();
+  const row = cart.find((x) => x.id === id);
+  if (row) row.quantity++;
+  else cart.push({ id, quantity: 1 });
+  saveCart(cart);
+  toast(`Added ${p.name} to your bag`);
+}
+
+function renderTabs() {
+  const cats = ["all", ...new Set(products.map((p) => p.category))];
+  document.getElementById("catTabs").innerHTML = cats.map((c) => `
+    <button type="button" class="cat-tab ${activeCat === c ? "active" : ""}" data-cat="${esc(c)}">${c === "all" ? "All Offers" : esc(c)}</button>
+  `).join("");
+}
+
+function renderDeals() {
+  const list = products.filter((p) => activeCat === "all" || p.category === activeCat);
+  const badges = {
+    "camdev-pro": "20 Capsules · Flagship",
+    "kiran-plus": "Immunity Offer",
+    "alfa-plus": "30 Capsules · 6 Herbs"
+  };
+  document.getElementById("dealsGrid").innerHTML = list.map((p) => `
+    <article class="deal-card">
+      <div class="deal-img">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}">
+        <span class="deal-badge">${esc(badges[p.id] || p.category)}</span>
+      </div>
+      <div class="deal-body">
+        <div class="deal-cat">${esc(p.category)}${p.tagline ? ` · ${esc(p.tagline)}` : ""}</div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description)}</p>
+        <div class="deal-meta">
+          <div class="deal-price-row">
+            <span class="deal-price">${p.priceConfigured ? money(p.pricePaise) : "Price on request"}</span>
+            <span>${esc(p.packSize || "Wellness Pack")}</span>
+          </div>
+          <div class="deal-actions">
+            <button type="button" class="btn" data-add="${esc(p.id)}">Add to Bag</button>
+            <a class="btn btn-outline" href="/product/${encodeURIComponent(p.id)}">Details →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("catTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  renderTabs();
+  renderDeals();
+});
+
+document.getElementById("dealsGrid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-add]");
+  if (btn) addToCart(btn.dataset.add);
+});
+
+document.getElementById("addAllComboBtn").addEventListener("click", () => {
+  const cart = loadCart();
+  products.forEach((p) => {
+    const row = cart.find((x) => x.id === p.id);
+    if (row) row.quantity++;
+    else cart.push({ id: p.id, quantity: 1 });
+  });
+  saveCart(cart);
+  toast("Added all 3 formulations to your bag");
+});
+
+function tickClock() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(23, 59, 59, 999);
+  const ms = Math.max(0, end - now);
+  const pad = (n) => String(n).padStart(2, "0");
+  document.getElementById("cdH").textContent = pad(Math.floor(ms / 36e5));
+  document.getElementById("cdM").textContent = pad(Math.floor(ms / 6e4) % 60);
+  document.getElementById("cdS").textContent = pad(Math.floor(ms / 1e3) % 60);
+}
+
+async function init() {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  updateBagCount();
+  tickClock();
+  setInterval(tickClock, 1000);
+  try {
+    const res = await fetch("/api/products");
+    if (res.ok) {
+      products = await res.json();
+      renderTabs();
+      renderDeals();
+    }
+  } catch {
+    toast("Unable to load offers. Please refresh.");
+  }
+}
+
+init();
+</script>
+</body>
+</html>
