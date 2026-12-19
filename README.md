@@ -77,6 +77,24 @@ invalidated automatically).
 Order timestamps are stored in UTC; the "today" figures use
 `STORE_UTC_OFFSET_MINUTES` (default `330`, i.e. IST).
 
+### Botanicals backend
+
+Botanicals (the homepage “six botanicals” carousel) are stored in the `botanicals` SQLite table and seeded on first run with the existing six records — Triphala, Ashwagandha, Dalchini, Guduchi, Kaunch Beej, and Shilajit — including their cinematic images, parts used, and ALFA PLUS benefit text.
+
+Public read endpoints:
+
+- `GET /api/botanicals` — active botanicals in carousel order
+- `GET /api/botanicals/:slugOrId` — one active botanical by slug or id
+
+Admin-protected endpoints (same `ADMIN_PASSWORD` session as the orders console):
+
+- `GET /api/admin/botanicals` — all records, including hidden ones
+- `POST /api/admin/botanicals` — create
+- `PUT /api/admin/botanicals/:id` — update (partial updates supported)
+- `DELETE /api/admin/botanicals/:id` — delete
+
+The storefront fetches `/api/botanicals` and rebuilds the About carousel from the response; if the API is unavailable or empty, the hardcoded fallback slides in `public/index.html` are used instead. The admin console (**Botanicals** in the sidebar) supports add/edit/delete, active/inactive visibility, and sort order. Image values must be site paths (`/images/...`) or `https://` URLs.
+
 Security notes:
 
 - The password is compared in constant time and the session is an `HttpOnly`,

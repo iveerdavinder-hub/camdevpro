@@ -115,6 +115,23 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (customer_id, product_id)
   );
+  CREATE TABLE IF NOT EXISTS botanicals (
+    id TEXT PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    name TEXT NOT NULL,
+    scientific_name TEXT NOT NULL DEFAULT '',
+    part_used TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    benefits TEXT NOT NULL DEFAULT '',
+    image TEXT NOT NULL,
+    alt_text TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE INDEX IF NOT EXISTS idx_botanicals_active_order
+    ON botanicals(is_active, sort_order, name);
 `);
 db.pragma("foreign_keys = ON");
 const orderColumns = db.prepare("PRAGMA table_info(orders)").all().map((c) => c.name);
@@ -126,10 +143,141 @@ if (!wishlistColumns.includes("list_id")) {
   db.exec("ALTER TABLE customer_wishlist ADD COLUMN list_id TEXT");
 }
 
+/* Botanicals catalogue (backs the homepage “six botanicals” carousel) */
+const DEFAULT_BOTANICALS = [
+  {
+    slug: "triphala",
+    name: "Triphala",
+    scientific_name: "",
+    part_used: "Fruit",
+    description: "",
+    benefits: "Supports digestion and regular bowel movements. Provides natural antioxidants that support general wellness.",
+    image: "/images/about/triphala-cinematic.jpg",
+    alt_text: "Triphala fruits and seeds in a stone bowl on dark wood",
+    sort_order: 10
+  },
+  {
+    slug: "ashwagandha",
+    name: "Ashwagandha",
+    scientific_name: "Withania somnifera",
+    part_used: "Root",
+    description: "",
+    benefits: "Supports stress management, relaxation and mental well-being. Helps support sleep quality, physical performance and overall vitality.",
+    image: "/images/about/ashwagandha-cinematic.jpg",
+    alt_text: "Ashwagandha roots with fresh green leaves on a stone surface",
+    sort_order: 20
+  },
+  {
+    slug: "dalchini",
+    name: "Dalchini",
+    scientific_name: "",
+    part_used: "Bark",
+    description: "",
+    benefits: "Supports digestive health. Contains antioxidant compounds and may support healthy blood sugar regulation.",
+    image: "/images/about/dalchini-cinematic.jpg",
+    alt_text: "Cinnamon bark quills and ground cinnamon on dark wood",
+    sort_order: 30
+  },
+  {
+    slug: "guduchi",
+    name: "Guduchi",
+    scientific_name: "",
+    part_used: "Stem",
+    description: "",
+    benefits: "Supports general health and overall well-being. Contains plant compounds with antioxidant properties.",
+    image: "/images/about/guduchi-cinematic.jpg",
+    alt_text: "Guduchi stems and heart-shaped leaves with dew drops",
+    sort_order: 40
+  },
+  {
+    slug: "kaunch-beej",
+    name: "Kaunch Beej",
+    scientific_name: "",
+    part_used: "Seed",
+    description: "",
+    benefits: "Supports vitality and physical well-being. Contains naturally occurring L-DOPA, which plays a role in dopamine production.",
+    image: "/images/about/kaunch-beej-cinematic.jpg",
+    alt_text: "Kaunch Beej seeds piled on a dark stone surface",
+    sort_order: 50
+  },
+  {
+    slug: "shilajit",
+    name: "Shilajit",
+    scientific_name: "",
+    part_used: "Resin",
+    description: "",
+    benefits: "Supports vitality, stamina and energy. Contains fulvic acid and other naturally occurring compounds.",
+    image: "/images/about/shilajit-cinematic.jpg",
+    alt_text: "Shilajit resin rock with smaller pieces on a rocky surface",
+    sort_order: 60
+  }
+];
+
+function seedBotanicals() {
+  if (!dbAvailable) return;
+  const insert = db.prepare(`
+    INSERT INTO botanicals
+      (id, slug, name, scientific_name, part_used, description, benefits, image, alt_text, sort_order)
+    VALUES (@id, @slug, @name, @scientific_name, @part_used, @description, @benefits, @image, @alt_text, @sort_order)
+    ON CONFLICT(slug) DO NOTHING
+  `);
+  const run = db.transaction((items) => {
+    items.forEach((item) => insert.run({ id: crypto.randomUUID(), ...item }));
+  });
+  run(DEFAULT_BOTANICALS);
+}
+seedBotanicals();
+
+function serializeBotanical(row, { includeInactive = false } = {}) {
+  const botanical = {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    scientificName: row.scientific_name || "",
+    partUsed: row.part_used || "",
+    description: row.description || "",
+    benefits: row.benefits || "",
+    image: row.image || "",
+    altText: row.alt_text || row.name,
+    sortOrder: Number(row.sort_order) || 0,
+    createdAt: toIsoUtc(row.created_at),
+    updatedAt: toIsoUtc(row.updated_at)
+  };
+  if (includeInactive) botanical.isActive = Boolean(row.is_active);
+  return botanical;
+}
+
+function listBotanicals({ includeInactive = false } = {}) {
+  if (!dbAvailable) {
+    return DEFAULT_BOTANICALS.map((item) => ({
+      id: item.slug,
+      slug: item.slug,
+      name: item.name,
+      scientificName: item.scientific_name || "",
+      partUsed: item.part_used || "",
+      description: item.description || "",
+      benefits: item.benefits || "",
+      image: item.image || "",
+      altText: item.alt_text || item.name,
+      sortOrder: Number(item.sort_order) || 0,
+      createdAt: null,
+      updatedAt: null,
+      ...(includeInactive ? { isActive: true } : {})
+    }));
+  }
+  const rows = db.prepare(`
+    SELECT * FROM botanicals
+    ${includeInactive ? "" : "WHERE is_active = 1"}
+    ORDER BY sort_order ASC, name ASC, slug ASC
+  `).all();
+  return rows.map((row) => serializeBotanical(row, { includeInactive }));
+}
+
 if (!dbAvailable) {
   app.use((req, res, next) => {
     if (
       req.path.startsWith("/api/admin/orders") ||
+      req.path.startsWith("/api/admin/botanicals") ||
       req.path.startsWith("/api/account") ||
       req.path === "/api/track" ||
       req.path === "/api/create-order" ||
@@ -1372,6 +1520,153 @@ app.get("/api/search/popular", accountLimiter, (req, res) => {
   `).all();
   res.set("Cache-Control", "no-store");
   res.json({ terms: rows.map((r) => ({ query: r.term, count: r.total })) });
+});
+
+/* ------------------------------------------------------------------ *
+ * Botanicals catalogue API
+ * ------------------------------------------------------------------ */
+
+function slugifyBotanical(value) {
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+}
+
+function validateBotanicalInput(body) {
+  const name = cleanText(body?.name, 80);
+  const scientificName = cleanText(body?.scientificName, 120);
+  const partUsed = cleanText(body?.partUsed, 60);
+  const description = cleanText(body?.description, 2000);
+  const benefits = cleanText(body?.benefits, 2000);
+  const image = cleanText(body?.image, 500);
+  const altText = cleanText(body?.altText, 300);
+  let sortOrder = Math.trunc(Number(body?.sortOrder) || 0);
+  if (!Number.isFinite(sortOrder)) sortOrder = 0;
+  sortOrder = Math.max(-10000, Math.min(10000, sortOrder));
+  const isActive = body?.isActive === undefined ? 1 : (body.isActive ? 1 : 0);
+  const slug = slugifyBotanical(body?.slug) || slugifyBotanical(name);
+
+  const errors = [];
+  if (name.length < 2) errors.push("Name is required (at least 2 characters).");
+  if (!partUsed) errors.push("Part used is required (for example Root, Fruit or Bark).");
+  if (!image) errors.push("Image URL is required.");
+  else if (!(image.startsWith("/") || image.startsWith("https://"))) {
+    errors.push("Image must be a site path (/images/...) or an https:// URL.");
+  }
+  if (!slug) errors.push("A valid slug could not be derived — check the name or slug.");
+  if (errors.length) return { error: errors.join(" ") };
+
+  return {
+    value: {
+      slug,
+      name,
+      scientificName,
+      partUsed,
+      description,
+      benefits,
+      image,
+      altText: altText || name,
+      sortOrder,
+      isActive
+    }
+  };
+}
+
+function botanicalSlugTaken(slug, excludeId = null) {
+  if (!dbAvailable) return false;
+  const row = db.prepare("SELECT id FROM botanicals WHERE lower(slug) = lower(?)").get(slug);
+  return Boolean(row && row.id !== excludeId);
+}
+
+app.get("/api/botanicals", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ botanicals: listBotanicals() });
+});
+
+app.get("/api/botanicals/:slugOrId", (req, res) => {
+  const key = String(req.params.slugOrId || "");
+  const row = dbAvailable
+    ? db.prepare("SELECT * FROM botanicals WHERE is_active = 1 AND (id = ? OR lower(slug) = lower(?))").get(key, key)
+    : null;
+  if (!row) return res.status(404).json({ error: "Botanical not found." });
+  res.set("Cache-Control", "no-store");
+  res.json({ botanical: serializeBotanical(row) });
+});
+
+app.get("/api/admin/botanicals", requireAdmin, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ botanicals: listBotanicals({ includeInactive: true }) });
+});
+
+app.post("/api/admin/botanicals", requireAdmin, (req, res) => {
+  if (!dbAvailable) return res.status(503).json({ error: "Database is unavailable on this deployment." });
+  const { error, value } = validateBotanicalInput(req.body || {});
+  if (error) return res.status(400).json({ error });
+  if (botanicalSlugTaken(value.slug)) {
+    return res.status(409).json({ error: "A botanical with that slug already exists." });
+  }
+  const id = crypto.randomUUID();
+  db.prepare(`
+    INSERT INTO botanicals
+      (id, slug, name, scientific_name, part_used, description, benefits, image, alt_text, sort_order, is_active)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    id, value.slug, value.name, value.scientificName, value.partUsed,
+    value.description, value.benefits, value.image, value.altText,
+    value.sortOrder, value.isActive
+  );
+  const row = db.prepare("SELECT * FROM botanicals WHERE id = ?").get(id);
+  res.status(201).json({ botanical: serializeBotanical(row, { includeInactive: true }) });
+});
+
+app.put("/api/admin/botanicals/:id", requireAdmin, (req, res) => {
+  if (!dbAvailable) return res.status(503).json({ error: "Database is unavailable on this deployment." });
+  const existing = db.prepare("SELECT * FROM botanicals WHERE id = ?").get(req.params.id);
+  if (!existing) return res.status(404).json({ error: "Botanical not found." });
+
+  const body = req.body || {};
+  const merged = {
+    slug: body.slug !== undefined ? body.slug : existing.slug,
+    name: body.name !== undefined ? body.name : existing.name,
+    scientificName: body.scientificName !== undefined ? body.scientificName : existing.scientific_name,
+    partUsed: body.partUsed !== undefined ? body.partUsed : existing.part_used,
+    description: body.description !== undefined ? body.description : existing.description,
+    benefits: body.benefits !== undefined ? body.benefits : existing.benefits,
+    image: body.image !== undefined ? body.image : existing.image,
+    altText: body.altText !== undefined ? body.altText : existing.alt_text,
+    sortOrder: body.sortOrder !== undefined ? body.sortOrder : existing.sort_order,
+    isActive: body.isActive !== undefined ? body.isActive : Boolean(existing.is_active)
+  };
+  const { error, value } = validateBotanicalInput(merged);
+  if (error) return res.status(400).json({ error });
+  if (botanicalSlugTaken(value.slug, existing.id)) {
+    return res.status(409).json({ error: "A botanical with that slug already exists." });
+  }
+  db.prepare(`
+    UPDATE botanicals
+    SET slug = ?, name = ?, scientific_name = ?, part_used = ?, description = ?,
+        benefits = ?, image = ?, alt_text = ?, sort_order = ?, is_active = ?,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `).run(
+    value.slug, value.name, value.scientificName, value.partUsed, value.description,
+    value.benefits, value.image, value.altText, value.sortOrder, value.isActive,
+    existing.id
+  );
+  const row = db.prepare("SELECT * FROM botanicals WHERE id = ?").get(existing.id);
+  res.json({ botanical: serializeBotanical(row, { includeInactive: true }) });
+});
+
+app.delete("/api/admin/botanicals/:id", requireAdmin, (req, res) => {
+  if (!dbAvailable) return res.status(503).json({ error: "Database is unavailable on this deployment." });
+  const result = db.prepare("DELETE FROM botanicals WHERE id = ?").run(req.params.id);
+  if (!result.changes) return res.status(404).json({ error: "Botanical not found." });
+  res.json({ ok: true });
 });
 
 const publicApiLimiter = rateLimit({

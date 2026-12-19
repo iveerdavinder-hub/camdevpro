@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -411,9 +411,7 @@ button { cursor: pointer; }
 }
 .hero-image > img {
   width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 @keyframes heroImageReveal {
@@ -2460,7 +2458,7 @@ body.bag-open .mini-cart { opacity: 0 !important; pointer-events: none !importan
 
   <div class="hero-right">
     <div class="hero-image">
-      <img src="/images/alfa-plus-hd.jpg" alt="ALFA PLUS — 30 capsules" width="814" height="410" loading="eager" decoding="async" draggable="false">
+      <img src="/images/camdev-pro/product-bottle.jpg" alt="CAMDEV PRO capsule box and bottle with a golden capsule" width="419" height="375" loading="eager" decoding="async" draggable="false">
       <div class="hero-thumbs" aria-hidden="true">
         <img src="/images/camdev-pro/product-bottle.jpg" alt="" width="419" height="375" loading="eager" decoding="async" draggable="false">
         <img src="/images/kiran-plus/product-box-sachet.jpg" alt="" width="600" height="531" loading="eager" decoding="async" draggable="false">
@@ -3717,7 +3715,42 @@ function initAboutCarousel() {
   setActive(0, false);
 }
 
-initAboutCarousel();
+(async function initAboutFromApi() {
+  try {
+    const res = await fetch("/api/botanicals");
+    if (!res.ok) throw new Error("Botanicals API unavailable");
+    const data = await res.json();
+    const root = document.getElementById("aboutCarousel");
+    const previousSlides = root ? [...root.querySelectorAll(".about-slide")] : [];
+    const items = Array.isArray(data.botanicals) ? data.botanicals.filter(b => b && b.image) : [];
+    if (root && items.length) {
+      previousSlides.forEach(slide => slide.remove());
+      const caption = root.querySelector(".about-caption");
+      const live = root.querySelector(".sr-only");
+      items.forEach((botanical, index) => {
+        const figure = document.createElement("figure");
+        figure.className = "about-slide" + (index === 0 ? " is-active" : "");
+        figure.dataset.name = botanical.name || "";
+        figure.dataset.part = botanical.partUsed || "";
+        figure.setAttribute("aria-roledescription", "slide");
+        figure.setAttribute("aria-label", `${index + 1} of ${items.length}: ${botanical.name || ""}`);
+        figure.setAttribute("aria-hidden", index === 0 ? "false" : "true");
+        const img = document.createElement("img");
+        img.src = botanical.image;
+        img.alt = botanical.altText || botanical.name || "";
+        img.width = 1200;
+        img.height = 670;
+        img.loading = index === 0 ? "eager" : "lazy";
+        img.decoding = "async";
+        img.draggable = false;
+        figure.appendChild(img);
+        root.insertBefore(figure, caption);
+      });
+      root.setAttribute("aria-label", items.length === 1 ? items[0].name : `${items.length} key botanicals`);
+    }
+  } catch {}
+  initAboutCarousel();
+})();
 init();
 </script>
 <script>

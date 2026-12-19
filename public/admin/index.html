@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1120,7 +1120,15 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
 
     <p class="nav-label">Menu</p>
     <nav class="nav" aria-label="Admin">
-      <a href="/admin" class="active" aria-current="page">
+      <a href="/admin#botanicals" data-admin-view="botanicals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        Botanicals
+        <span class="count" id="nav-botanicals-count">—</span>
+      </a>
+      <a href="/admin" class="active" aria-current="page" data-admin-view="orders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
           <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
@@ -1159,6 +1167,72 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
 
   <div class="main-wrap">
     <main class="main">
+      <section id="botanicals-panel" hidden aria-labelledby="botanicals-title">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Catalogue</p>
+            <h1 id="botanicals-title">Botanicals</h1>
+            <p class="page-sub">Manage the homepage “six botanicals” carousel. Active records appear on the storefront in sort order.</p>
+          </div>
+          <div class="head-actions">
+            <span class="updated" id="botanicals-updated">—</span>
+            <button type="button" class="btn btn-ghost icon-btn" id="refresh-botanicals-btn" aria-label="Refresh botanicals" title="Refresh botanicals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-primary" id="new-botanical-btn">Add Botanical</button>
+          </div>
+        </header>
+
+        <form class="panel" id="botanical-form" hidden novalidate style="padding:18px">
+          <input type="hidden" id="botanical-id">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+            <label>Name *<input id="botanical-name" required style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></label>
+            <label>Slug<input id="botanical-slug" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px" placeholder="derived from name"></label>
+            <label>Scientific name<input id="botanical-scientific" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></label>
+            <label>Part used *<input id="botanical-part" required style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px" placeholder="Root / Fruit / Bark…"></label>
+            <label>Sort order<input id="botanical-sort" type="number" value="0" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></label>
+            <label>Image URL *<input id="botanical-image" required style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px" placeholder="/images/about/…"></label>
+            <label>Alt text<input id="botanical-alt" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></label>
+          </div>
+          <label style="display:block;margin-top:14px">Description<textarea id="botanical-description" rows="2" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></textarea></label>
+          <label style="display:block;margin-top:14px">Benefits<textarea id="botanical-benefits" rows="2" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px"></textarea></label>
+          <label style="display:inline-flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="botanical-active" checked> Active (shown on storefront)</label>
+          <p class="form-error" id="botanical-form-error" role="alert" hidden></p>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary" id="botanical-save-btn">Save Botanical</button>
+            <button type="button" class="btn btn-ghost" id="botanical-cancel-btn">Cancel</button>
+          </div>
+        </form>
+
+        <section class="panel" aria-label="Botanical list">
+          <div class="table-wrap">
+            <table id="botanicals-table">
+              <caption class="sr-only">Botanicals in the catalogue</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Botanical</th>
+                  <th scope="col">Part used</th>
+                  <th scope="col">Sort</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="botanicals-body"></tbody>
+            </table>
+            <div class="empty" id="botanicals-empty" hidden>
+              <h2 id="botanicals-empty-title">No botanicals yet</h2>
+              <p id="botanicals-empty-text">Add your first botanical to populate the homepage carousel.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <p class="range-label" id="botanicals-range">—</p>
+          </footer>
+        </section>
+      </section>
+
+      <div id="orders-view">
       <header class="page-head">
         <div>
           <p class="eyebrow">Operations</p>
@@ -1236,6 +1310,7 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
           </div>
         </footer>
       </section>
+      </div>
     </main>
   </div>
 </div>
@@ -1459,6 +1534,7 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
 
   /* ---------- auth ---------- */
   function showLogin(message = "") {
+    state.authenticated = false;
     appEl.hidden = true;
     loginScreen.hidden = false;
     closeDrawer();
@@ -1478,13 +1554,17 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
   async function checkSession() {
     try {
       const { authenticated } = await api("/api/admin/me");
+      state.authenticated = Boolean(authenticated);
       if (!authenticated) {
         showLogin();
         return;
       }
       showApp();
+      if (location.hash === "#botanicals") showAdminView("botanicals");
       await loadOrders({ initial: true });
+      loadBotanicals();
     } catch (error) {
+      state.authenticated = false;
       showLogin(error.unauthorized ? "" : "Could not reach the server. Make sure it is running, then reload.");
     }
   }
@@ -1508,8 +1588,11 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
         method: "POST",
         body: JSON.stringify({ password })
       });
+      state.authenticated = true;
       showApp();
+      if (location.hash === "#botanicals") showAdminView("botanicals");
       await loadOrders({ initial: true });
+      loadBotanicals();
     } catch (error) {
       loginError.hidden = false;
       loginError.textContent = error.unauthorized || /incorrect/i.test(error.message)
@@ -1975,7 +2058,220 @@ tbody td { padding: 13px 16px; vertical-align: middle; }
   });
 
   renderChips(null);
+
+  /* ---------- Botanicals admin ---------- */
+  const botanicalsPanel = $("#botanicals-panel");
+  const ordersView = $("#orders-view");
+  const botanicalsBody = $("#botanicals-body");
+  const botanicalsTable = $("#botanicals-table");
+  const botanicalsEmpty = $("#botanicals-empty");
+  const botanicalsForm = $("#botanical-form");
+  const botanicalFormError = $("#botanical-form-error");
+  let botanicalsState = { items: [], loading: false };
+
+  function showAdminView(view) {
+    const isBotanicals = view === "botanicals";
+    botanicalsPanel.hidden = !isBotanicals;
+    ordersView.hidden = isBotanicals;
+    $$("[data-admin-view]").forEach(link => {
+      const active = link.dataset.adminView === view;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    if (isBotanicals && state.authenticated) loadBotanicals();
+  }
+
+  $$("[data-admin-view]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showAdminView(link.dataset.adminView);
+      history.replaceState({}, "", link.dataset.adminView === "botanicals" ? "/admin#botanicals" : "/admin");
+    });
+  });
+
+  function resetBotanicalForm() {
+    botanicalFormError.hidden = true;
+    botanicalFormError.textContent = "";
+    $("#botanical-id").value = "";
+    ["name", "slug", "scientific", "part", "image", "alt", "description", "benefits"].forEach(key => {
+      $(`#botanical-${key}`).value = "";
+    });
+    $("#botanical-sort").value = "0";
+    $("#botanical-active").checked = true;
+    $("#botanical-save-btn").textContent = "Save Botanical";
+  }
+
+  function botanicalPayload() {
+    return {
+      name: $("#botanical-name").value.trim(),
+      slug: $("#botanical-slug").value.trim(),
+      scientificName: $("#botanical-scientific").value.trim(),
+      partUsed: $("#botanical-part").value.trim(),
+      description: $("#botanical-description").value.trim(),
+      benefits: $("#botanical-benefits").value.trim(),
+      image: $("#botanical-image").value.trim(),
+      altText: $("#botanical-alt").value.trim(),
+      sortOrder: Number($("#botanical-sort").value || 0),
+      isActive: $("#botanical-active").checked
+    };
+  }
+
+  function renderBotanicals() {
+    const items = botanicalsState.items;
+    $("#nav-botanicals-count").textContent = items.filter(item => item.isActive).length;
+    $("#botanicals-range").textContent = items.length
+      ? `${items.length} botanical${items.length === 1 ? "" : "s"} · ${items.filter(item => item.isActive).length} active`
+      : "No botanicals";
+    botanicalsTable.hidden = items.length === 0;
+    botanicalsEmpty.hidden = items.length > 0;
+    botanicalsBody.innerHTML = items.map(item => `
+      <tr>
+        <td data-label="Botanical">
+          <div style="display:flex;gap:10px;align-items:center">
+            <img src="${esc(item.image)}" alt="" style="width:44px;height:34px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+            <span>
+              <span class="cust-name">${esc(item.name)}</span>
+              <span class="cust-contact">${esc(item.slug)}${item.scientificName ? ` · ${esc(item.scientificName)}` : ""}</span>
+            </span>
+          </div>
+        </td>
+        <td data-label="Part used">${esc(item.partUsed || "—")}</td>
+        <td data-label="Sort">${esc(item.sortOrder)}</td>
+        <td data-label="Status">${item.isActive
+          ? '<span class="badge paid"><i aria-hidden="true"></i>Active</span>'
+          : '<span class="badge neutral"><i aria-hidden="true"></i>Hidden</span>'}</td>
+        <td class="cell-action" data-label="Actions">
+          <span style="display:flex;gap:6px;justify-content:flex-end">
+            <button type="button" class="row-open" data-edit-botanical="${esc(item.id)}">Edit</button>
+            <button type="button" class="row-open" data-delete-botanical="${esc(item.id)}">Delete</button>
+          </span>
+        </td>
+      </tr>`).join("");
+    $("#botanicals-updated").textContent = items.length
+      ? "Updated " + new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })
+      : "—";
+  }
+
+  async function loadBotanicals() {
+    if (botanicalsState.loading) return;
+    botanicalsState.loading = true;
+    $("#refresh-botanicals-btn").classList.add("is-spinning");
+    try {
+      const data = await api("/api/admin/botanicals");
+      botanicalsState.items = data.botanicals || [];
+      renderBotanicals();
+    } catch (error) {
+      if (error.unauthorized) {
+        showLogin("Your session expired. Please sign in again.");
+        return;
+      }
+      botanicalsBody.innerHTML = "";
+      botanicalsTable.hidden = true;
+      botanicalsEmpty.hidden = false;
+      $("#botanicals-empty-title").textContent = "Could not load botanicals";
+      $("#botanicals-empty-text").textContent = error.message;
+    } finally {
+      botanicalsState.loading = false;
+      $("#refresh-botanicals-btn").classList.remove("is-spinning");
+    }
+  }
+
+  $("#new-botanical-btn").addEventListener("click", () => {
+    resetBotanicalForm();
+    botanicalsForm.hidden = false;
+    $("#botanical-name").focus();
+  });
+  $("#botanical-cancel-btn").addEventListener("click", () => {
+    botanicalsForm.hidden = true;
+    resetBotanicalForm();
+  });
+  $("#refresh-botanicals-btn").addEventListener("click", () => loadBotanicals());
+
+  botanicalsForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    botanicalFormError.hidden = true;
+    const id = $("#botanical-id").value;
+    const saveBtn = $("#botanical-save-btn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving…";
+    try {
+      const payload = botanicalPayload();
+      if (id) {
+        await api(`/api/admin/botanicals/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) });
+      } else {
+        await api("/api/admin/botanicals", { method: "POST", body: JSON.stringify(payload) });
+      }
+      botanicalsForm.hidden = true;
+      resetBotanicalForm();
+      await loadBotanicals();
+      showToast(id ? "Botanical updated" : "Botanical added");
+    } catch (error) {
+      if (error.unauthorized) {
+        showLogin("Your session expired. Please sign in again.");
+        return;
+      }
+      botanicalFormError.hidden = false;
+      botanicalFormError.textContent = error.message;
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = id ? "Update Botanical" : "Save Botanical";
+    }
+  });
+
+  botanicalsBody.addEventListener("click", async event => {
+    const editBtn = event.target.closest("[data-edit-botanical]");
+    if (editBtn) {
+      const item = botanicalsState.items.find(entry => entry.id === editBtn.dataset.editBotanical);
+      if (!item) return;
+      $("#botanical-id").value = item.id;
+      $("#botanical-name").value = item.name || "";
+      $("#botanical-slug").value = item.slug || "";
+      $("#botanical-scientific").value = item.scientificName || "";
+      $("#botanical-part").value = item.partUsed || "";
+      $("#botanical-sort").value = item.sortOrder ?? 0;
+      $("#botanical-image").value = item.image || "";
+      $("#botanical-alt").value = item.altText || "";
+      $("#botanical-description").value = item.description || "";
+      $("#botanical-benefits").value = item.benefits || "";
+      $("#botanical-active").checked = Boolean(item.isActive);
+      $("#botanical-save-btn").textContent = "Update Botanical";
+      botanicalsForm.hidden = false;
+      botanicalsForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#botanical-name").focus();
+      return;
+    }
+
+    const deleteBtn = event.target.closest("[data-delete-botanical]");
+    if (deleteBtn) {
+      const item = botanicalsState.items.find(entry => entry.id === deleteBtn.dataset.deleteBotanical);
+      if (!item) return;
+      if (deleteBtn.dataset.confirm !== "1") {
+        deleteBtn.dataset.confirm = "1";
+        deleteBtn.textContent = "Confirm?";
+        setTimeout(() => { deleteBtn.dataset.confirm = ""; deleteBtn.textContent = "Delete"; }, 3000);
+        return;
+      }
+      try {
+        await api(`/api/admin/botanicals/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+        await loadBotanicals();
+        showToast("Botanical deleted");
+      } catch (error) {
+        if (error.unauthorized) showLogin("Your session expired. Please sign in again.");
+        else showToast(error.message);
+      }
+    }
+  });
+
+  if (location.hash === "#botanicals") showAdminView("botanicals");
   checkSession();
+  const botanicalsSessionObserver = new MutationObserver(() => {
+    if (!appEl.hidden) {
+      loadBotanicals();
+      botanicalsSessionObserver.disconnect();
+    }
+  });
+  botanicalsSessionObserver.observe(appEl, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
 </body>
